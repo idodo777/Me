@@ -1,0 +1,46 @@
+# 京东 wskey 同步（Egern 版，独立模块）
+# 从 JDjf 1.3 分离出来（2026-11-29 用户令）：只做一件事——打开京东 App 即抓 wskey，自动同步到青龙
+#   触发：京东 App 16.1.90 不调 newUserInfo，改盯 api.m.jd.com + api-dd.jd.com 全站，
+#   请求 Cookie 里有 wskey 即抓；pin 从响应体取（userInfoSns / "pin":"xxx" / $pin=xxx）
+#   上游 boxjs 说明：上游 jfCookie 与 TG 配置均为 BoxJS 里用户手填，不靠实时请求抓 Cookie；
+#   本模块 wskey 走实时请求 Cookie（HAR 证实 11/20 个首页请求都带 wskey）
+# 上游参照：githubdulong/Script JDWSKey.js（Surge 版，更新 2024-04-28）
+# 拦截数量：2（api.m.jd.com、api-dd.jd.com）
+# 脚本数量：1（jd-wskey.js wskey 捕获 + 自动同步青龙）
+# 上游来源：https://github.com/githubdulong/Script/blob/master/Surge/JDWSKey.sgmodule
+# 注意：同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）
+name: 京东 wskey 同步
+description: 京东 wskey 同步青龙 0.3
+author: githubdulong
+homepage: https://github.com/githubdulong/Script/blob/master/Surge/JDWSKey.sgmodule
+env_schema:
+  JDWSKEY:
+    name: "京东 wskey 同步"
+    description: "打开京东 App 即抓 wskey，自动同步到青龙"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  CK_SYNC_URL:
+    name: "同步服务器地址"
+    description: "wskey 接收器地址，在模块设置里填"
+    default_value: ""
+  CK_SYNC_TOKEN:
+    name: "同步口令"
+    description: "服务器 /opt/jd-wskey/token 里的口令，填一次即可"
+    default_value: ""
+scriptings:
+  - http_response:
+      name: 京东 wskey 同步
+      match: '^https?://api\.m\.jd\.com/'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDwskey-v03/jd-wskey.js?v=3
+      body_required: true
+  - http_response:
+      name: 京东 wskey 同步 api-dd
+      match: '^https://api-dd\.jd\.com/'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDwskey-v03/jd-wskey.js?v=3
+      body_required: true
+mitm:
+  hostnames:
+    - api.m.jd.com
+    - api-dd.jd.com
