@@ -1,4 +1,4 @@
-// 京东 wskey 同步（独立模块 JDwskey）0.1
+// 京东 wskey 同步（独立模块 JDwskey）0.2
 // 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
@@ -15,11 +15,15 @@
 //      newUserInfo 的写法永远触发不了。现改盯 api.m.jd.com 全站请求，
 //      只要请求 Cookie 里有 wskey 就抓；pin 从响应体里取（userInfoSns 或
 //      "pin":"xxx" / $pin=xxx），取不到先存 wskey 待匹配。
-//   6. 提醒节流：wskey 没变 / 没抓到 / 只有 wskey 没 pin 时，每小时最多提醒一次，
+//   6. 提醒节流：wskey 没变 / 没抓到 / 只有 wskey 没 pin 时，每 5 分钟最多提醒一次，
 //      避免每个请求都弹。上传成功/失败每次都提醒（只在 wskey 变化时才上传）。
+//      未填服务器地址/口令时每次都提醒（不节流），直到填好为止。
 //   7. 跨请求自己凑齐（2026-11-27 用户令）：wskey 和 pin 不必出现在同一次请求里，
 //      各自抓到就分别存起来（jd_wskey_piece / jd_pin_piece），两边齐了就自动
 //      拼成 pin=...;wskey=...; 上传；wskey 轮换时新值覆盖旧值，pin 不变一直复用。
+//   8. 0.2 修复（2026-11-29 用户报“没通知”）：未填 CK_SYNC_URL / CK_SYNC_TOKEN
+//      时，以前藏在“wskey 未变”分支后面，wskey 没变就直接 return，永远不提醒
+//      用户没填；现改成先检查配置，没填就每次都弹提醒，直到填好。
 // 触发: 打开京东 App 即抓（首页请求就带 wskey）；wskey 没变不重复传。
 // 注意: 同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）。
 export default async function (ctx) {
@@ -29,7 +33,7 @@ export default async function (ctx) {
   const TOKEN = ctx.env.CK_SYNC_TOKEN || "";
 
   const now = Date.now();
-  const NOTIFY_GAP = 3600000; // 1 小时
+  const NOTIFY_GAP = 300000; // 5 分钟
   function throttled(kind) {
     try {
       const last = Number(ctx.storage.get("jd_wskey_notify_" + kind) || 0);
@@ -56,7 +60,7 @@ export default async function (ctx) {
   // ---- 本次请求里能拿到什么 ----
   let cookie = "";
   try {
-    cookie = ctx.request.headers.get("cookie") || ctx.request.headers.get("Cookie") || "";
+    cookie = ctx.request.headers.get("Cookie") || ctx.request.headers.get("cookie") || "";
   } catch (e) {}
 
   let wskey = "";
@@ -124,6 +128,16 @@ export default async function (ctx) {
 
   // ---- 齐了就上传 ----
   if (savedWskey && savedPin) {
+    // 0.2：先检查配置，没填就每次都提醒，不藏在“未变”分支后面
+    if (!SYNC_URL) {
+      ctx.notify({ title: "京东 wskey 已抓取", body: "账号 " + savedPin + " 的 wskey 已抓到，但未填同步服务器地址，请在模块设置里填 CK_SYNC_URL" });
+      return {};
+    }
+    if (!TOKEN) {
+      ctx.notify({ title: "京东 wskey 已抓取", body: "账号 " + savedPin + " 的 wskey 已抓到，但未填同步口令，请在模块设置里填 CK_SYNC_TOKEN" });
+      return {};
+    }
+
     const value = "pin=" + savedPin + ";wskey=" + savedWskey + ";";
     const storeKey = "jd_wskey_" + savedPin;
     let old = null;
@@ -132,23 +146,13 @@ export default async function (ctx) {
     } catch (e) {}
     if (old === value) {
       if (!throttled("same")) {
-        ctx.notify({ title: "京东 wskey 已是最新", body: "账号 " + savedPin + " 的 wskey 未变，无需同步" });
+        ctx.notify({ title: "京东 wskey 已是最新", body: "账号 " + savedPin + " 的 wskey 未变，已同步过，无需重复同步" });
       }
       return {};
     }
     try {
       ctx.storage.set(storeKey, value);
     } catch (e) {}
-
-    if (!SYNC_URL) {
-      ctx.notify({ title: "京东 wskey 已抓取", body: "未填同步服务器地址，请在模块设置里填 CK_SYNC_URL" });
-      return {};
-    }
-
-    if (!TOKEN) {
-      ctx.notify({ title: "京东 wskey 已抓取", body: "未填同步口令，请在模块设置里填 CK_SYNC_TOKEN" });
-      return {};
-    }
 
     try {
       const res = await ctx.http.post(SYNC_URL + "/jd-wskey", {
@@ -177,7 +181,7 @@ export default async function (ctx) {
     return {};
   }
 
-  // ---- 还没齐：报一半的进度（节流 1 小时） ----
+  // ---- 还没齐：报一半的进度（节流 5 分钟） ----
   if (savedWskey && !savedPin) {
     if (!throttled("half_wskey")) {
       ctx.notify({ title: "京东 wskey 已抓取", body: "wskey 已抓到，正在等带 pin 的请求来凑齐账号" });
