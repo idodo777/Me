@@ -7,7 +7,7 @@
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 3.3
+description: 京东商品一键转京粉返利链接 3.4
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -29,7 +29,7 @@ scriptings:
   - http_response:
       name: 京粉全功能
       match: '^https?://api\.m\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf-v17.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=16
       body_required: true
       timeout: 30
       max_size: 8388608
@@ -46,19 +46,19 @@ scriptings:
   - http_request:
       name: H5 商品页转链
       match: '^https?://item\.m\.jd\.com/product/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v7.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v8.js
   - http_request:
       name: H5 商品页转链（桌面版）
       match: '^https?://item\.jd\.com/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v7.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v8.js
   - http_request:
       name: H5 商品页转链（微信 view.action）
       match: '^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v7.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v8.js
   - http_request:
       name: 京粉 H5 点击转链
       match: '^https?://ccc-x\.jd\.com/dsp/nc'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v7.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v8.js
 mitm:
   hostnames:
     - api.m.jd.com
