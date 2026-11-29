@@ -32,7 +32,8 @@ export default async function (ctx) {
   const isHealth = rawFid === "wareBusiness.style";
   const isWare =
     rawFid === "wareBusiness" || rawFid === "lite_wareBusiness" || isPingou || isHealth;
-  if ((ctx.env.JF_CONVERT ?? "true") === "false") return;
+  const jfSw = ctx.env ? ctx.env.JF_CONVERT : undefined;
+  if (jfSw === "false" || jfSw === false) return; // 只有明确关才停，undefined 当开（Egern 有时不传 env，旧写法 ctx.env 未定义会直接抛错静默）
 
   let obj;
   try {
