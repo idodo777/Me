@@ -113,8 +113,8 @@ export default async function (ctx) {
         } catch (e) {}
       }
     } catch (e) {}
-    // 2. 响应体里的 pin 字段（HAR 实锤：secondFloor 响应 "pin":"393222200"，
-    //    uniformRecommend9c 响应 $pin=393222200；secondFloor 那份是双重转义的，
+    // 2. 响应体里的 pin 字段（secondFloor 响应 "pin":"<pin>"，
+    //    uniformRecommend9c 响应 $pin=<pin>；secondFloor 那份是双重转义的，
     //    先在原文里找，找不到再去掉反斜杠找）
     if (!pin) {
       const tryPin = (t) => {
