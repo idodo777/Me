@@ -1,5 +1,4 @@
 # 京东 wskey 同步（Egern 版，独立模块）
-# 从 JDjf 1.3 分离出来（2026-11-29 用户令）：只做一件事——打开京东 App 即抓 wskey，自动同步到青龙
 #   触发：京东 App 16.1.90 不调 newUserInfo，改盯 api.m.jd.com + api-dd.jd.com 全站，
 #   请求 Cookie 里有 wskey 即抓；pin 从响应体取（userInfoSns / "pin":"xxx" / $pin=xxx）
 #   上游 boxjs 说明：上游 jfCookie 与 TG 配置均为 BoxJS 里用户手填，不靠实时请求抓 Cookie；

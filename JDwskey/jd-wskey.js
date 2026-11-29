@@ -1,51 +1,14 @@
 // 京东 wskey 同步（独立模块 JDwskey）0.7
-// 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
+// 打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
 // 上游参照: githubdulong/Script JDWSKey.js（Surge 版，更新 2024-04-28）
-// 改动:
-//   1. Surge Env 桥接改写为 Egern 原生 ctx 写法；
-//   2. 上传目标由 Telegram Bot 改为自家服务器接收器（POST /jd-wskey），
-//      服务器收到后自动写青龙 JD_WSCK 并触发 wskey 转换；
-//   3. pin 优先取响应体 userInfoSns.pin，取不到再用 unickName（上游原法）。
-//      响应里没有 pt_pin（App Cookie 只有 wskey），pin 只能从响应体拿。
-//   4. 每次触发都有通知：抓到/未变/未抓到/同步成功/同步失败，绝不静默。
-//   5. 触发改宽（2026-11-27 HAR 实锤）：京东 App 16.1.90 启动/首页全程没调
-//      newUserInfo（只在 basicConfig 响应里出现过这个名字），原先只盯
-//      newUserInfo 的写法永远触发不了。现改盯 api.m.jd.com 全站请求，
-//      只要请求 Cookie 里有 wskey 就抓；pin 从响应体里取（userInfoSns 或
-//      "pin":"xxx" / $pin=xxx），取不到先存 wskey 待匹配。
-//   6. 提醒节流：wskey 没变 / 没抓到 / 只有 wskey 没 pin 时，每 5 分钟最多提醒一次，
-//      避免每个请求都弹。上传成功/失败每次都提醒（只在 wskey 变化时才上传）。
-//      未填服务器地址/口令时每次都提醒（不节流），直到填好为止。
-//   7. 跨请求自己凑齐（2026-11-27 用户令）：wskey 和 pin 不必出现在同一次请求里，
-//      各自抓到就分别存起来（jd_wskey_piece / jd_pin_piece），两边齐了就自动
-//      拼成 pin=...;wskey=...; 上传；wskey 轮换时新值覆盖旧值，pin 不变一直复用。
-//   8. 0.2 修复（2026-11-29 用户报“没通知”）：未填 CK_SYNC_URL / CK_SYNC_TOKEN
-//      时，以前藏在“wskey 未变”分支后面，wskey 没变就直接 return，永远不提醒
-//      用户没填；现改成先检查配置，没填就每次都弹提醒，直到填好。
-//   9. 0.3 诊断（2026-11-29 用户试 0.2 仍无通知）：加“模块已加载”首跑提醒，
-//      更新到 0.3 后第一次打开京东必弹一次，证明脚本确实在跑；若连这条都
-//      没有，说明模块根本没触发（Egern 没加载新脚本 / mitm 没拦到京东请求）。
-//   10. 0.4 修复（2026-11-29 用户确认模块开/代理连/证书有，0.3 打开京东仍
-//      啥也不弹）：开关判断放宽——JDWSKEY 可能是字符串 "true"、布尔 true，
-//      旧写法只认字符串 "true"，布尔 true 会直接 return 静默；现三种都认。
-//      另：开关若真是关的，弹一次“开关未开”提醒，不再静默。
-//   11. 0.5 修复（2026-11-29 用户保存并开启后，脚本仍报 JDWSKEY=undefined）：
-//      Egern 没把开关值传进脚本（ctx.env 里根本没有 JDWSKEY 这个键），
-//      哪怕界面上开关是开着的、也点了保存。改成：只有明确写了 "false"/false
-//      才算关，其余一律当开（undefined/空值也当开，因为 default_value 就是
-//      "true"，用户界面上也是开的）。不再依赖 Egern 传值。
-//   12. 0.6 修复（2026-11-29 用户报“先说已是最新、几分钟后又说已同步”）：
-//       根因之一是先存后传——传失败了也已标记“已同步”，下次再来就误报
-//       “已是最新”、再也不重试。改成传成功了才存，失败不存，下次重试。
-//       另：本模块只能比“变没变”，比不出 wskey 有没有过期；App 刚重登时
-//       头几分钟请求里可能还是旧 wskey，先报“已是最新”、新 wskey 到了
-//       再报“已同步”，属正常时序，不是重复同步。
+// pin 从响应体取（userInfoSns / "pin":"xxx" / $pin=xxx），wskey 与 pin 可分两次请求凑齐。
+// 本模块只比变没变，比不出 wskey 是否过期。
 // 触发: 打开京东 App 即抓（首页请求就带 wskey）；wskey 没变不重复传。
 // 注意: 同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）。
 export default async function (ctx) {
-  // 0.5：只有明确关了才算关，其余一律当开（Egern 传不过来值时也不静默）
+  // 只有明确关了才算关，其余一律当开（Egern 传不过来值时也不静默）
   const sw = ctx.env ? ctx.env.JDWSKEY : undefined;
   const disabled = sw === "false" || sw === false || sw === 0 || sw === "0" || sw === "off";
   if (disabled) {
@@ -157,7 +120,7 @@ export default async function (ctx) {
 
   // ---- 齐了就上传 ----
   if (savedWskey && savedPin) {
-    // 0.2：先检查配置，没填就每次都提醒，不藏在“未变”分支后面
+    // 先检查配置，没填就每次都提醒，不藏在“未变”分支后面
     if (!SYNC_URL) {
       ctx.notify({ title: "京东 wskey 已抓取", body: "账号 " + savedPin + " 的 wskey 已抓到，但未填同步服务器地址，请在模块设置里填 CK_SYNC_URL" });
       return {};
@@ -179,9 +142,7 @@ export default async function (ctx) {
       }
       return {};
     }
-    // 0.6 修复（2026-11-29 用户报“先说已是最新、几分钟后又说已同步”）：
-    // 旧写法先存后传——传失败了也已标记“已同步”，下次再来就误报“已是最新”、
-    // 再也不重试，青龙里留的还是旧 wskey。改成传成功了才存，失败不存，下次重试。
+    // 传成功了才存，失败不存，下次重试。
     try {
       const res = await ctx.http.post(SYNC_URL + "/jd-wskey", {
         headers: { "Content-Type": "application/json" },
