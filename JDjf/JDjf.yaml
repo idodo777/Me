@@ -4,30 +4,6 @@
 # 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union.js CK 自动捕获 + 失效提醒；jd-h5.js H5 商品页 + 京粉 H5 点击转链）
 # 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 # 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
-# 2.1（2026-11-29 用户令：自动返利跳转要保留）：2.0 误删转链，本版恢复；
-#   京粉联盟 ID / 京粉 Cookie 两个手动字段已删，转链只用已捕获的 CK；
-#   没抓到 CK 时提示去联盟站抓；jd-union.js 保留 CK 失效提醒。
-# 2.2（2026-11-29 用户报“有些链接没返利通知，微信跳过来的也没有”）：
-#   ① jdjf.js 加内容兜底：白名单外的 functionId 也看响应体，是商品详情结构
-#      （有 floors 且抠得出 shareUrl）就照样转，不是详情结构才静默；
-#   ② jd-h5.js 加桌面版商品页 item.jd.com/<id>.html（微信里有时跳这个）。
-# 2.3（2026-11-29 用户发 HAR 实锤，微信链接的商品 10097473736820）：
-#   ① jdjf.js 的 shareUrl 不在最后一层，实际在 commonBaseInfo.data.property.shareUrl，
-#      补上该位置 + 全文正则兜底（搜 "shareUrl":"https://item.m.jd.com/product/<id>.html"）；
-#   ② jd-h5.js 加微信 H5 商品页 item.m.jd.com/ware/view.action?wareId=<id>，
-#      convert 与 sku 提取同步认 wareId。注：HAR 里全程无 ConvertSuperLink 请求，
-#      说明旧版根本没走到转链那一步（shareUrl 取不到就停了）。
-# 2.4（2026-11-29 用户报“更新 2.3 还是 11 条通知，内容也没改”）：
-#   根因找错地方了——弹 11 条的不是 jd-union.js，是 jdjf.js 自己的 saveUnionCookie，
-#   它还拿整条 Cookie 逐字比对（每条请求 Cookie 都略有不同，每次都判“变了”），
-#   通知还是老文案“京粉 CK 已捕获”。改成与 jd-union.js 4.1 同款：
-#   只比身份字段（pt_key/pt_pin/wskey），三样没变不存不弹；新 CK 才存，
-#   通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
-# 2.5（2026-11-29 用户问“注释是方便你查阅吗”）：三个 JS 文件瘦注释，
-#   删变更史叙述与长段说明，只留短功能注释；改动只在注释，逻辑未动。
-# 2.6（2026-11-29 用户令“把多余内容去掉”）：删 jdjf.js 里重复的抓 CK 代码
-#   （saveUnionCookie，跟 jd-union.js 干同一件事，还是 11 条通知的祸根）；
-#   抓 CK 只留 jd-union.js 一个入口。jdjf.js 只做转链。
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
