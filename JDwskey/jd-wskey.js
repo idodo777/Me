@@ -1,4 +1,4 @@
-// 京东 wskey 同步（独立模块 JDwskey）0.5
+// 京东 wskey 同步（独立模块 JDwskey）0.6
 // 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
@@ -36,6 +36,12 @@
 //      哪怕界面上开关是开着的、也点了保存。改成：只有明确写了 "false"/false
 //      才算关，其余一律当开（undefined/空值也当开，因为 default_value 就是
 //      "true"，用户界面上也是开的）。不再依赖 Egern 传值。
+//   12. 0.6 修复（2026-11-29 用户报“先说已是最新、几分钟后又说已同步”）：
+//       根因之一是先存后传——传失败了也已标记“已同步”，下次再来就误报
+//       “已是最新”、再也不重试。改成传成功了才存，失败不存，下次重试。
+//       另：本模块只能比“变没变”，比不出 wskey 有没有过期；App 刚重登时
+//       头几分钟请求里可能还是旧 wskey，先报“已是最新”、新 wskey 到了
+//       再报“已同步”，属正常时序，不是重复同步。
 // 触发: 打开京东 App 即抓（首页请求就带 wskey）；wskey 没变不重复传。
 // 注意: 同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）。
 export default async function (ctx) {
@@ -54,9 +60,9 @@ export default async function (ctx) {
 
   // 首跑提醒，证明脚本在跑（只弹一次，存版本号标记）
   try {
-    if (ctx.storage.get("jd_wskey_ver") !== "0.5") {
-      ctx.storage.set("jd_wskey_ver", "0.5");
-      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.5 已生效，打开京东 App 即抓 wskey" });
+    if (ctx.storage.get("jd_wskey_ver") !== "0.6") {
+      ctx.storage.set("jd_wskey_ver", "0.6");
+      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.6 已生效，打开京东 App 即抓 wskey" });
     }
   } catch (e) {}
 
@@ -181,10 +187,9 @@ export default async function (ctx) {
       }
       return {};
     }
-    try {
-      ctx.storage.set(storeKey, value);
-    } catch (e) {}
-
+    // 0.6 修复（2026-11-29 用户报“先说已是最新、几分钟后又说已同步”）：
+    // 旧写法先存后传——传失败了也已标记“已同步”，下次再来就误报“已是最新”、
+    // 再也不重试，青龙里留的还是旧 wskey。改成传成功了才存，失败不存，下次重试。
     try {
       const res = await ctx.http.post(SYNC_URL + "/jd-wskey", {
         headers: { "Content-Type": "application/json" },
@@ -192,6 +197,9 @@ export default async function (ctx) {
       });
       const data = JSON.parse(await res.text());
       if (data && data.ok) {
+        try {
+          ctx.storage.set(storeKey, value);
+        } catch (e) {}
         ctx.notify({
           title: "京东 wskey 已同步",
           body:
