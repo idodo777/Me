@@ -167,12 +167,38 @@ function withTimeout(p, ms, fallback) {
 
 // ---------- 京粉 CK 捕获（联盟接口请求顺手抓） ----------
 
+// 2.4（2026-11-29 用户报“更新 2.3 还是 11 条通知，内容也没改”）：
+//   根因找错地方了——弹 11 条的不是 jd-union.js，是 jdjf.js 自己的 saveUnionCookie，
+//   它还拿整条 Cookie 逐字比对（每条请求 Cookie 都略有不同，每次都判“变了”），
+//   通知还是老文案“京粉 CK 已捕获”。改成与 jd-union.js 4.1 同款：
+//   只比身份字段（pt_key/pt_pin/wskey），三样没变就当同一份，不存不弹；
+//   新 CK 才存，通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
 function saveUnionCookie(ctx, cookie) {
   try {
     const old = ctx.storage.get("jd_union_cookie") || "";
-    if (old === cookie) return;
+    const idOf = (c) => {
+      const parts = [];
+      try {
+        for (const k of ["pt_key", "pt_pin", "wskey"]) {
+          const m = c.match(new RegExp(k + "=([^;]+)"));
+          if (m) parts.push(k + "=" + m[1]);
+        }
+      } catch (e) {}
+      return parts.join(";");
+    };
+    if (old && idOf(old) && idOf(old) === idOf(cookie)) return;
     ctx.storage.set("jd_union_cookie", cookie);
-    ctx.notify({ title: "京粉 CK 已捕获", body: "已存好，转链会优先用这份 Cookie" });
+    try {
+      const last = Number(ctx.storage.get("jd_union_notify_captured") || 0);
+      if (Date.now() - last < 300000) return;
+      ctx.storage.set("jd_union_notify_captured", String(Date.now()));
+    } catch (e) {}
+    let pin = "";
+    try {
+      const m = cookie.match(/pt_pin=([^;]+)/);
+      if (m) pin = decodeURIComponent(m[1]);
+    } catch (e) {}
+    ctx.notify({ title: "京粉Cookie已获取", body: pin ? "账号：" + pin : "已存好，失效时会自动提醒" });
   } catch (e) {}
 }
 

@@ -17,10 +17,16 @@
 #   ② jd-h5.js 加微信 H5 商品页 item.m.jd.com/ware/view.action?wareId=<id>，
 #      convert 与 sku 提取同步认 wareId。注：HAR 里全程无 ConvertSuperLink 请求，
 #      说明旧版根本没走到转链那一步（shareUrl 取不到就停了）。
+# 2.4（2026-11-29 用户报“更新 2.3 还是 11 条通知，内容也没改”）：
+#   根因找错地方了——弹 11 条的不是 jd-union.js，是 jdjf.js 自己的 saveUnionCookie，
+#   它还拿整条 Cookie 逐字比对（每条请求 Cookie 都略有不同，每次都判“变了”），
+#   通知还是老文案“京粉 CK 已捕获”。改成与 jd-union.js 4.1 同款：
+#   只比身份字段（pt_key/pt_pin/wskey），三样没变不存不弹；新 CK 才存，
+#   通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 2.3
+description: 京东商品一键转京粉返利链接 2.4
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -42,7 +48,7 @@ scriptings:
   - http_response:
       name: 京粉全功能
       match: '^https?://api\.m\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=12
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=13
       body_required: true
       timeout: 30
       max_size: 8388608
