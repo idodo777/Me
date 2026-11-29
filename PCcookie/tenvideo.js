@@ -1,5 +1,3 @@
-// 【改版 2026-11-27】抓到 CK 即上传青龙接收器（POST /ck，全部上传）；原版只存手机本地。
-// 【改版 2026-11-27】每次抓取都有提醒：成功/失败/未变/未填地址口令（绝不静默）。
 // tenvideo · Cookie 抓取（Egern 移植版）
 // 原作: MaYIHEI
 // 上游来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js
@@ -56,7 +54,7 @@ export default async function (ctx) {
     })();
   };
   globalThis.$httpClient = { get: __mk("GET"), post: __mk("POST"), put: __mk("PUT"), delete: __mk("DELETE"), head: __mk("HEAD"), options: __mk("OPTIONS"), patch: __mk("PATCH") };
-  // ---------- CK 同步改版：抓到即上传青龙接收器（只留改版，原版无此段） ----------
+  // ---------- CK 同步：抓到即上传青龙接收器 ----------
   const __CK_APP = "tenvideo";
   const __CK_NAME = "腾讯视频";
   const __CK_SYNC_URL = (ctx.env && ctx.env.CK_SYNC_URL ? String(ctx.env.CK_SYNC_URL) : "").replace(/\/+$/, "");
