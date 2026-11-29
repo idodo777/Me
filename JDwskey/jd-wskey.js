@@ -1,4 +1,4 @@
-// 京东 wskey 同步（独立模块 JDwskey）0.6
+// 京东 wskey 同步（独立模块 JDwskey）0.7
 // 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
@@ -50,21 +50,13 @@ export default async function (ctx) {
   const disabled = sw === "false" || sw === false || sw === 0 || sw === "0" || sw === "off";
   if (disabled) {
     try {
-      if (ctx.storage.get("jd_wskey_ver") !== "0.5-off") {
-        ctx.storage.set("jd_wskey_ver", "0.5-off");
+      if (ctx.storage.get("jd_wskey_ver") !== "0.7-off") {
+        ctx.storage.set("jd_wskey_ver", "0.7-off");
         ctx.notify({ title: "京东 wskey 开关未开", body: "模块里“京东 wskey 同步”开关是关的，打开后才抓" });
       }
     } catch (e) {}
     return {};
   }
-
-  // 首跑提醒，证明脚本在跑（只弹一次，存版本号标记）
-  try {
-    if (ctx.storage.get("jd_wskey_ver") !== "0.6") {
-      ctx.storage.set("jd_wskey_ver", "0.6");
-      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.6 已生效，打开京东 App 即抓 wskey" });
-    }
-  } catch (e) {}
 
   const SYNC_URL = (ctx.env.CK_SYNC_URL || "").replace(/\/+$/, "");
   const TOKEN = ctx.env.CK_SYNC_TOKEN || "";
