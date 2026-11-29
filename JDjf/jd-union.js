@@ -7,7 +7,8 @@ export default async function (ctx) {
   if (sw === "false" || sw === false || sw === 0 || sw === "0" || sw === "off") return {};
 
   const now = Date.now();
-  const GAP = 3600000; // 1 小时（“已是最新 / 未抓到”类提醒）
+  const GAP = 3600000; // 1 小时（“未抓到 / 已失效”类提醒）
+  const SAME_GAP = 5000; // 5 秒（“已是最新”提醒，用户要求每次打开都看得到）
   const CAPTURE_GAP = 300000; // 5 分钟（“已捕获”兜底节流）
   function throttled(kind, gap) {
     try {
@@ -104,7 +105,7 @@ export default async function (ctx) {
   const newId = identity(cookie);
   const oldId = identity(stored);
   if (oldId && newId && oldId === newId) {
-    if (!throttled("same", GAP)) {
+    if (!throttled("same", SAME_GAP)) {
       const pin = getPin(cookie);
       ctx.notify({ title: "京粉Cookie已是最新", body: pin ? "账号：" + pin : "联盟站 Cookie 未变，继续用它" });
     }

@@ -7,7 +7,7 @@
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 2.8
+description: 京东商品一键转京粉返利链接 2.9
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -36,12 +36,12 @@ scriptings:
   - http_response:
       name: CK 自动捕获
       match: '^https?://union\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=7
       body_required: true
   - http_response:
       name: CK 自动捕获（京粉 App）
       match: '^https?://api\.m\.jd\.com/.*functionId=union_message'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=7
       body_required: true
   - http_request:
       name: H5 商品页转链
