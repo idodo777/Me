@@ -39,7 +39,7 @@ scriptings:
   - http_response:
       name: CK 自动捕获
       match: '^https?://union\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=3
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=4
       body_required: true
   - http_request:
       name: H5 商品页转链
