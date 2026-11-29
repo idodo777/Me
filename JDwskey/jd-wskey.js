@@ -1,4 +1,4 @@
-// 京东 wskey 同步（独立模块 JDwskey）0.3
+// 京东 wskey 同步（独立模块 JDwskey）0.4
 // 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
@@ -27,16 +27,31 @@
 //   9. 0.3 诊断（2026-11-29 用户试 0.2 仍无通知）：加“模块已加载”首跑提醒，
 //      更新到 0.3 后第一次打开京东必弹一次，证明脚本确实在跑；若连这条都
 //      没有，说明模块根本没触发（Egern 没加载新脚本 / mitm 没拦到京东请求）。
+//   10. 0.4 修复（2026-11-29 用户确认模块开/代理连/证书有，0.3 打开京东仍
+//      啥也不弹）：开关判断放宽——JDWSKEY 可能是字符串 "true"、布尔 true，
+//      旧写法只认字符串 "true"，布尔 true 会直接 return 静默；现三种都认。
+//      另：开关若真是关的，弹一次“开关未开”提醒，不再静默。
 // 触发: 打开京东 App 即抓（首页请求就带 wskey）；wskey 没变不重复传。
 // 注意: 同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）。
 export default async function (ctx) {
-  if (!(ctx.env && ctx.env.JDWSKEY === "true")) return {};
+  // 0.4：开关判断放宽，字符串 "true" / 布尔 true / 数字 1 都认
+  const sw = ctx.env ? ctx.env.JDWSKEY : undefined;
+  const enabled = sw === "true" || sw === true || sw === 1 || sw === "1";
+  if (!enabled) {
+    try {
+      if (ctx.storage.get("jd_wskey_ver") !== "0.4-off") {
+        ctx.storage.set("jd_wskey_ver", "0.4-off");
+        ctx.notify({ title: "京东 wskey 开关未开", body: "模块里“京东 wskey 同步”开关是关的（当前值：" + String(sw) + "），打开后才抓" });
+      }
+    } catch (e) {}
+    return {};
+  }
 
   // 0.3：首跑提醒，证明脚本在跑（只弹一次，存版本号标记）
   try {
-    if (ctx.storage.get("jd_wskey_ver") !== "0.3") {
-      ctx.storage.set("jd_wskey_ver", "0.3");
-      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.3 已生效，打开京东 App 即抓 wskey" });
+    if (ctx.storage.get("jd_wskey_ver") !== "0.4") {
+      ctx.storage.set("jd_wskey_ver", "0.4");
+      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.4 已生效，打开京东 App 即抓 wskey" });
     }
   } catch (e) {}
 
