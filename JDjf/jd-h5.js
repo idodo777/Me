@@ -22,6 +22,10 @@ export default async function (ctx) {
   else if (/^https?:\/\/item\.jd\.com\/\d+\.html/.test(url)) {
     productUrl = url;
   }
+  // ①c 微信 H5 商品页（用户 HAR 实锤：item.m.jd.com/ware/view.action?wareId=）
+  else if (/^https?:\/\/item\.m\.jd\.com\/ware\/view\.action\?wareId=\d+/.test(url)) {
+    productUrl = url;
+  }
   // ② 京粉 H5 页点商品：只发 ccc-x/dsp/nc 追踪，ext 是 base64 的商品链接
   else if (/^https?:\/\/ccc-x\.jd\.com\/dsp\/nc/.test(url)) {
     try {
@@ -43,7 +47,8 @@ export default async function (ctx) {
   }
 
   // 同一商品 30 秒内只转一次（追踪可能连发两次）
-  const skuM = productUrl.match(/\/(\d+)\.html/);
+  let skuM = productUrl.match(/\/(\d+)\.html/);
+  if (!skuM) skuM = productUrl.match(/wareId=(\d+)/);
   const sku = skuM ? skuM[1] : productUrl;
   try {
     const last = ctx.storage.get("jd_h5_last") || "";
@@ -124,7 +129,8 @@ async function convert(ctx, url, cookie, autoScheme, isOriginJXURL) {
   if (!cookie) return "转链无完整 Cookie：请先打开京粉/联盟站抓取 CK";
   let id;
   if (url.includes("item.m.jd") || url.includes("item.jd")) {
-    const m = url.match(/(\d+)\.html/);
+    let m = url.match(/(\d+)\.html/);
+    if (!m) m = url.match(/wareId=(\d+)/);
     if (!m) return "";
     id = m[1];
     url = `https://item.m.jd.com/product/${id}.html`;

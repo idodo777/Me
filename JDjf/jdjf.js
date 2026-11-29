@@ -104,6 +104,20 @@ export default async function (ctx) {
         domain.h5Url ||
         "";
     }
+    // 2.3（2026-11-29 用户发 HAR 实锤）：微信跳过来的商品，shareUrl 不在最后一层，
+    //   在 commonBaseInfo.data.property.shareUrl；再加正则是最后兜底。
+    if (!shareUrl) {
+      try {
+        const cb = (obj && obj.commonBaseInfo && obj.commonBaseInfo.data && obj.commonBaseInfo.data.property) || {};
+        shareUrl = cb.shareUrl || "";
+      } catch (e) {}
+    }
+    if (!shareUrl) {
+      try {
+        const rm = bodyText.match(/"shareUrl"\s*:\s*"(https:\/\/item\.m\.jd\.com\/product\/\d+\.html)"/);
+        if (rm) shareUrl = rm[1];
+      } catch (e) {}
+    }
   } catch (e) {
     shareUrl = "";
   }
@@ -180,7 +194,8 @@ async function convert(ctx, url, cookie, autoScheme, isOriginJXURL) {
   if (!cookie) return "转链无完整 Cookie：请先打开京粉/联盟站抓取 CK";
   let id;
   if (url.includes("item.m.jd") || url.includes("item.jd")) {
-    const m = url.match(/(\d+)\.html/);
+    let m = url.match(/(\d+)\.html/);
+    if (!m) m = url.match(/wareId=(\d+)/); // 微信 H5 是 /ware/view.action?wareId=
     if (!m) return "";
     id = m[1];
     url = `https://item.m.jd.com/product/${id}.html`;
