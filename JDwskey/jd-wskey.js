@@ -1,4 +1,4 @@
-// 京东 wskey 同步（独立模块 JDwskey）0.4
+// 京东 wskey 同步（独立模块 JDwskey）0.5
 // 2026-11-29 从 JDjf 1.3 分离出来，只做一件事：打开京东 App 即抓 wskey，自动同步到青龙
 // 触发：盯 api.m.jd.com + api-dd.jd.com 全站请求，请求 Cookie 里有 wskey 即抓
 // 京东 wskey 抓取 + 自动同步到青龙（Egern 原生版）
@@ -31,27 +31,32 @@
 //      啥也不弹）：开关判断放宽——JDWSKEY 可能是字符串 "true"、布尔 true，
 //      旧写法只认字符串 "true"，布尔 true 会直接 return 静默；现三种都认。
 //      另：开关若真是关的，弹一次“开关未开”提醒，不再静默。
+//   11. 0.5 修复（2026-11-29 用户保存并开启后，脚本仍报 JDWSKEY=undefined）：
+//      Egern 没把开关值传进脚本（ctx.env 里根本没有 JDWSKEY 这个键），
+//      哪怕界面上开关是开着的、也点了保存。改成：只有明确写了 "false"/false
+//      才算关，其余一律当开（undefined/空值也当开，因为 default_value 就是
+//      "true"，用户界面上也是开的）。不再依赖 Egern 传值。
 // 触发: 打开京东 App 即抓（首页请求就带 wskey）；wskey 没变不重复传。
 // 注意: 同步服务器地址与口令不在本文件里，由用户在模块设置页填写（CK_SYNC_URL / CK_SYNC_TOKEN）。
 export default async function (ctx) {
-  // 0.4：开关判断放宽，字符串 "true" / 布尔 true / 数字 1 都认
+  // 0.5：只有明确关了才算关，其余一律当开（Egern 传不过来值时也不静默）
   const sw = ctx.env ? ctx.env.JDWSKEY : undefined;
-  const enabled = sw === "true" || sw === true || sw === 1 || sw === "1";
-  if (!enabled) {
+  const disabled = sw === "false" || sw === false || sw === 0 || sw === "0" || sw === "off";
+  if (disabled) {
     try {
-      if (ctx.storage.get("jd_wskey_ver") !== "0.4-off") {
-        ctx.storage.set("jd_wskey_ver", "0.4-off");
-        ctx.notify({ title: "京东 wskey 开关未开", body: "模块里“京东 wskey 同步”开关是关的（当前值：" + String(sw) + "），打开后才抓" });
+      if (ctx.storage.get("jd_wskey_ver") !== "0.5-off") {
+        ctx.storage.set("jd_wskey_ver", "0.5-off");
+        ctx.notify({ title: "京东 wskey 开关未开", body: "模块里“京东 wskey 同步”开关是关的，打开后才抓" });
       }
     } catch (e) {}
     return {};
   }
 
-  // 0.3：首跑提醒，证明脚本在跑（只弹一次，存版本号标记）
+  // 首跑提醒，证明脚本在跑（只弹一次，存版本号标记）
   try {
-    if (ctx.storage.get("jd_wskey_ver") !== "0.4") {
-      ctx.storage.set("jd_wskey_ver", "0.4");
-      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.4 已生效，打开京东 App 即抓 wskey" });
+    if (ctx.storage.get("jd_wskey_ver") !== "0.5") {
+      ctx.storage.set("jd_wskey_ver", "0.5");
+      ctx.notify({ title: "京东 wskey 模块已加载", body: "0.5 已生效，打开京东 App 即抓 wskey" });
     }
   } catch (e) {}
 
