@@ -1,19 +1,7 @@
-// 京东京粉转链（Egern 版）1.4
-// 上游作者：Tartarus2014（脚本）/ sempliciy（Surge 模块）；unionId 写法参照 x-dr/ntchat_code api/jd.py
-// 上游更新：脚本 2021-11-03；模块 2022-06-08
-// 拦截数量：1（api.m.jd.com）
-// 脚本数量：2（本文件：一键转京粉返利链接；jd-union.js 京粉 CK 捕获）
-// 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
-// 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
-//          https://github.com/x-dr/ntchat_code/blob/main/api/jd.py（unionId 写法）
-// 用法：打开京东商品详情，弹一条返利通知，点通知一键跳转到返利后的商品页；
-//   打开京东联盟（京粉 App / union.jd.com）即抓京粉 CK 供转链用。
-// Cookie：转链只用已捕获的完整 Cookie（jd_union_cookie），从不用请求里的 wskey。
-// 联盟 ID：2.1 已删 JD_UNION_ID 手动字段，unionId 不传，靠服务器从 Cookie 反查账号。
-// 注意：转链只对已开通京东联盟（京粉）的账号生效；未开通会提示“暂无返利信息”。
-// 2.1（2026-11-29 用户令：自动返利跳转要保留）：2.0 误删转链，本版恢复；
-//   京粉联盟 ID / 京粉 Cookie 两个手动字段已删，转链只用已捕获的 CK；
-//   没抓到 CK 时提示去联盟站抓，不再让填 JD_COOKIE。
+// 京东京粉转链（Egern 版）
+// 上游：Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
+// 用法：打开京东商品详情，弹一条返利通知，点通知一键跳转到返利后的商品页；打开京粉 App 即抓 CK 供转链用
+// 转链只用已捕获的完整 Cookie（jd_union_cookie），从不用请求里的 wskey；未开通京粉的账号会提示“暂无返利信息”
 
 export default async function (ctx) {
   const url = String((ctx.request && ctx.request.url) || "");
@@ -37,11 +25,8 @@ export default async function (ctx) {
     saveUnionCookie(ctx, cookie);
   }
 
-  // ② 商品页才转链（上游写法：只认 functionId 精确等于 wareBusiness / lite_wareBusiness /
-  //    wareBusiness.style / pingou_item；子串匹配会误触别的接口——0.9 两条“解析失败”就是这么来的）
-  //    2.2 补漏（用户报“有些链接没返利通知，微信跳过来的也没有”）：
-  //    有些商品详情走别的 functionId，不在白名单里，旧写法直接 return 静默，
-  //    用户就看不到任何通知。现加内容兜底：白名单外的请求也看一眼响应体，
+  // 商品页才转链：只认 functionId 精确等于 wareBusiness / lite_wareBusiness / wareBusiness.style / pingou_item；
+  // 白名单外的也看响应体，是商品详情结构（有 floors 且抠得出 shareUrl）就照样转，否则静默
   //    只要是商品详情结构（有 floors 且能抠出 shareUrl）就照样转；
   //    不是详情结构就静默返回，不弹、不转。
   let rawFid = "";
@@ -96,7 +81,7 @@ export default async function (ctx) {
       shareUrl =
         (commodity && commodity.data && commodity.data.property && commodity.data.property.shareUrl) || "";
     }
-    // 2.2 兜底：白名单外的也试着从详情结构里抠 shareUrl
+    // 白名单外的也从详情结构里抠 shareUrl
     if (!shareUrl && !isWare) {
       shareUrl =
         (commodity && commodity.data && commodity.data.property && commodity.data.property.shareUrl) ||
@@ -104,8 +89,7 @@ export default async function (ctx) {
         domain.h5Url ||
         "";
     }
-    // 2.3（2026-11-29 用户发 HAR 实锤）：微信跳过来的商品，shareUrl 不在最后一层，
-    //   在 commonBaseInfo.data.property.shareUrl；再加正则是最后兜底。
+    // shareUrl 也可能在 commonBaseInfo.data.property.shareUrl；再加全文正则兜底
     if (!shareUrl) {
       try {
         const cb = (obj && obj.commonBaseInfo && obj.commonBaseInfo.data && obj.commonBaseInfo.data.property) || {};
@@ -165,14 +149,7 @@ function withTimeout(p, ms, fallback) {
   ]);
 }
 
-// ---------- 京粉 CK 捕获（联盟接口请求顺手抓） ----------
-
-// 2.4（2026-11-29 用户报“更新 2.3 还是 11 条通知，内容也没改”）：
-//   根因找错地方了——弹 11 条的不是 jd-union.js，是 jdjf.js 自己的 saveUnionCookie，
-//   它还拿整条 Cookie 逐字比对（每条请求 Cookie 都略有不同，每次都判“变了”），
-//   通知还是老文案“京粉 CK 已捕获”。改成与 jd-union.js 4.1 同款：
-//   只比身份字段（pt_key/pt_pin/wskey），三样没变就当同一份，不存不弹；
-//   新 CK 才存，通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
+// CK 捕获：只比身份字段（pt_key/pt_pin/wskey），三样没变不存不弹；新 CK 才存并通知，5 分钟节流
 function saveUnionCookie(ctx, cookie) {
   try {
     const old = ctx.storage.get("jd_union_cookie") || "";
@@ -202,9 +179,7 @@ function saveUnionCookie(ctx, cookie) {
   } catch (e) {}
 }
 
-// ---------- 转链 Cookie 优先级（上游写法：只用 BoxJS 里存好的完整 Cookie，从不用请求里带的 Cookie；
-//   京东 App 请求里只有 wskey，ConvertSuperLink 不认 wskey，拿去撞只会 403） ----------
-//   只用已捕获的 CK（jd_union_cookie）；没抓到就返回 ""，convert() 会提示去联盟站抓。
+// 转链只用已捕获的 CK（jd_union_cookie）；京东 App 请求里只有 wskey，ConvertSuperLink 不认，拿去撞只会 403
 
 function getConvertCookie(ctx) {
   try {
@@ -214,7 +189,7 @@ function getConvertCookie(ctx) {
   return "";
 }
 
-// ---------- 京粉转链 ----------
+// 转链（ConvertSuperLink）
 
 async function convert(ctx, url, cookie, autoScheme, isOriginJXURL) {
   if (!cookie) return "转链无完整 Cookie：请先打开京粉/联盟站抓取 CK";

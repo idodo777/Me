@@ -1,32 +1,25 @@
-// 京东 H5 商品页转链（Egern 版）1.3 新加
-// 拦截：item.m.jd.com 商品页 + ccc-x.jd.com/dsp/nc 点击追踪（ext 里 base64 的商品链接）
-// 2026-11-28 抓包实锤：京东 16.1.90 的商品详情不再走原生 wareBusiness，
-//   京粉 H5 页里点商品只发 ccc-x/dsp/nc 追踪（ext=base64 的 item.m.jd.com 商品链接），
-//   商品页本身不走 item.m.jd.com 直连；所以只拦原生接口的 1.1/1.2 永远触发不了，
-//   必须从点击追踪里把商品链接抠出来再转。
-// 用法：京粉 H5 页 / H5 商品页点开商品，弹一条返利通知，点通知一键跳转到返利后的商品页。
-// 转链逻辑与 jdjf.js 的 convert() 同款（ConvertSuperLink），Cookie 只用已捕获的 CK。
-// 注意：ccc-x 是广告追踪接口，只认 ext 解出来是 item.m.jd.com 商品链接的才转；
-//   同一商品 30 秒内只转一次，防重复弹。
+// 京东 H5 商品页转链：拦截 item.m.jd.com 商品页 / item.jd.com 桌面版 / ware/view.action / ccc-x/dsp/nc 点击追踪
+// 点开商品弹一条返利通知，点通知一键跳转到返利后的商品页；Cookie 只用已捕获的 CK
+// 同一商品 30 秒内只转一次，防重复弹；ccc-x 只认 ext 解出来是商品链接的才转
 
 export default async function (ctx) {
   if ((ctx.env.JF_CONVERT ?? "true") === "false") return;
   const url = String((ctx.request && ctx.request.url) || "");
   let productUrl = "";
 
-  // ① H5 商品页直链（从微信/外链/搜索结果点进来的 H5 商品页）
+  // ① H5 商品页直链
   if (/^https?:\/\/item\.m\.jd\.com\/product\/\d+\.html/.test(url)) {
     productUrl = url;
   }
-  // ①b 桌面版商品页（微信里有时跳这个：item.jd.com/<id>.html）
+  // ①b 桌面版商品页
   else if (/^https?:\/\/item\.jd\.com\/\d+\.html/.test(url)) {
     productUrl = url;
   }
-  // ①c 微信 H5 商品页（用户 HAR 实锤：item.m.jd.com/ware/view.action?wareId=）
+  // ①c 微信 H5 商品页（ware/view.action?wareId=）
   else if (/^https?:\/\/item\.m\.jd\.com\/ware\/view\.action\?wareId=\d+/.test(url)) {
     productUrl = url;
   }
-  // ② 京粉 H5 页点商品：只发 ccc-x/dsp/nc 追踪，ext 是 base64 的商品链接
+  // ② 京粉 H5 页点商品：ccc-x/dsp/nc 追踪，ext 是 base64 的商品链接
   else if (/^https?:\/\/ccc-x\.jd\.com\/dsp\/nc/.test(url)) {
     try {
       const m = url.match(/[?&]ext=([^&]+)/);
@@ -83,7 +76,7 @@ export default async function (ctx) {
   // http_request 脚本不返回内容，原请求原样放行
 }
 
-// base64 解码（纯 JS，不依赖 atob；容忍缺 padding 与 URL-safe 字符；解出来是 ASCII 链接）
+// base64 解码（纯 JS，不依赖 atob）
 function b64decode(input) {
   let s = String(input || "").replace(/-/g, "+").replace(/_/g, "/");
   while (s.length % 4) s += "=";
@@ -111,9 +104,7 @@ function withTimeout(p, ms, fallback) {
   ]);
 }
 
-// ---------- 转链 Cookie 优先级（与 jdjf.js 同款：只用存好的完整 Cookie，从不用请求里带的 Cookie；
-//   京东 App 请求里只有 wskey，ConvertSuperLink 不认 wskey，拿去撞只会 403） ----------
-//   只用已捕获的 CK（jd_union_cookie）；没抓到就返回 ""，convert() 会提示去联盟站抓。
+// 转链只用已捕获的 CK（jd_union_cookie）；京东 App 请求里只有 wskey，ConvertSuperLink 不认
 
 function getConvertCookie(ctx) {
   try {

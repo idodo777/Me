@@ -23,10 +23,12 @@
 #   通知还是老文案“京粉 CK 已捕获”。改成与 jd-union.js 4.1 同款：
 #   只比身份字段（pt_key/pt_pin/wskey），三样没变不存不弹；新 CK 才存，
 #   通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
+# 2.5（2026-11-29 用户问“注释是方便你查阅吗”）：三个 JS 文件瘦注释，
+#   删变更史叙述与长段说明，只留短功能注释；改动只在注释，逻辑未动。
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 2.4
+description: 京东商品一键转京粉返利链接 2.5
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -48,31 +50,31 @@ scriptings:
   - http_response:
       name: 京粉全功能
       match: '^https?://api\.m\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=13
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=14
       body_required: true
       timeout: 30
       max_size: 8388608
   - http_response:
       name: CK 自动捕获
       match: '^https?://union\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=5
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=6
       body_required: true
   - http_request:
       name: H5 商品页转链
       match: '^https?://item\.m\.jd\.com/product/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=4
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=5
   - http_request:
       name: H5 商品页转链（桌面版）
       match: '^https?://item\.jd\.com/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=4
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=5
   - http_request:
       name: H5 商品页转链（微信 view.action）
       match: '^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=4
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=5
   - http_request:
       name: 京粉 H5 点击转链
       match: '^https?://ccc-x\.jd\.com/dsp/nc'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=4
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=5
 mitm:
   hostnames:
     - api.m.jd.com
