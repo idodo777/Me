@@ -1,29 +1,57 @@
-# 京东 CK 自动捕获（Egern 版）
-# 2.0（2026-11-29 用户令）：去掉京粉相关内容，只保留自动捕获，并加 CK 失效提醒。
-#   删：京粉转链（jdjf.js、jd-h5.js 已删）、京粉联盟 ID、京粉 Cookie、JF_CONVERT；
-#   留：jd-union.js 自动捕获（打开联盟站 union.jd.com 即抓 Cookie 存起来）；
-#   加：CK 失效提醒——存量有 CK 但请求里没凭证了，或响应提示未登录，即弹“CK 已失效”。
-# 上游参照：无（BoxJS 的 jfCookie / lkJdHelperCk 都是手填，本捕获是新增的）
-# 拦截数量：1（union.jd.com）
-# 脚本数量：1（jd-union.js CK 自动捕获 + 失效提醒）
-# 注意：本模块只抓存 Cookie，不转链、不上传服务器；wskey 自动同步走独立的 JDwskey 模块。
-name: 京东 CK 自动捕获
-description: 京东 CK 自动捕获 2.0
-author: 豆豆大人
+# 京东京粉（Egern 版）
+# 京粉转链：上游作者 Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
+# 拦截数量：4（api.m.jd.com、union.jd.com、item.m.jd.com、ccc-x.jd.com）
+# 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union.js CK 自动捕获 + 失效提醒；jd-h5.js H5 商品页 + 京粉 H5 点击转链）
+# 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
+# 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
+# 2.1（2026-11-29 用户令：自动返利跳转要保留）：2.0 误删转链，本版恢复；
+#   京粉联盟 ID / 京粉 Cookie 两个手动字段已删，转链只用已捕获的 CK；
+#   没抓到 CK 时提示去联盟站抓；jd-union.js 保留 CK 失效提醒。
+# 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
+#   wskey 自动同步走独立的 JDwskey 模块。
+name: 京东京粉
+description: 京东商品一键转京粉返利链接 2.1
+author: Tartarus2014
+homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
+  JF_CONVERT:
+    name: "京粉转链"
+    description: "打开商品自动转京粉返利链接，点通知一键跳转"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
   JDUNION:
     name: "CK 自动捕获"
-    description: "打开京粉/联盟站即抓 Cookie 存起来；CK 失效时自动提醒"
+    description: "打开京粉/联盟站即抓 Cookie 供转链用；CK 失效时自动提醒"
     default_value: "true"
     options:
       - "true"
       - "false"
 scriptings:
   - http_response:
+      name: 京粉全功能
+      match: '^https?://api\.m\.jd\.com/'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=10
+      body_required: true
+      timeout: 30
+      max_size: 8388608
+  - http_response:
       name: CK 自动捕获
       match: '^https?://union\.jd\.com/'
       script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-union.js?v=3
       body_required: true
+  - http_request:
+      name: H5 商品页转链
+      match: '^https?://item\.m\.jd\.com/product/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=2
+  - http_request:
+      name: 京粉 H5 点击转链
+      match: '^https?://ccc-x\.jd\.com/dsp/nc'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=2
 mitm:
   hostnames:
+    - api.m.jd.com
     - union.jd.com
+    - item.m.jd.com
+    - ccc-x.jd.com
