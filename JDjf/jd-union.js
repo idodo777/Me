@@ -4,6 +4,8 @@
 //   JF_CONVERT 三个参数；本模块只做一件事——打开京东联盟站 union.jd.com 即抓
 //   Cookie 存起来，并提醒 CK 是否失效。
 //   2.1（用户令：自动返利跳转要保留）：恢复转链，本文件不变。
+//   4.1（用户令：通知改成“京粉Cookie已获取”换行“账号：Xxxxxxx”）：捕获提醒显示账号
+//   （从 Cookie 里取 pt_pin）。
 //   4.0 修复（用户报“每次都会获取 10 次”）：以前拿整条 Cookie 字符串逐字比对，
 //   联盟站一次打开会发十来个请求，每条请求的 Cookie 头都略有不同（多/少几个
 //   字段、顺序不同），逐字比每次都判“变了”，于是连弹 10 条“已捕获”。
@@ -71,6 +73,15 @@ export default async function (ctx) {
     return parts.join(";");
   }
 
+  // ---- 取账号（pt_pin）----
+  function getPin(cookie) {
+    try {
+      const m = cookie.match(/pt_pin=([^;]+)/);
+      if (m) return decodeURIComponent(m[1]);
+    } catch (e) {}
+    return "";
+  }
+
   // ---- 请求里的 Cookie ----
   let cookie = "";
   try {
@@ -114,12 +125,14 @@ export default async function (ctx) {
   const oldId = identity(stored);
   if (oldId && newId && oldId === newId) {
     if (!throttled("same", GAP)) {
-      ctx.notify({ title: "京东 CK 已是最新", body: "联盟站 Cookie 未变，继续用它" });
+      const pin = getPin(cookie);
+      ctx.notify({ title: "京粉Cookie已是最新", body: pin ? "账号：" + pin : "联盟站 Cookie 未变，继续用它" });
     }
     return {};
   }
   saveStored(cookie);
   if (throttled("captured", CAPTURE_GAP)) return {};
-  ctx.notify({ title: "京东 CK 已捕获", body: "已存好，失效时会自动提醒" });
+  const pin = getPin(cookie);
+  ctx.notify({ title: "京粉Cookie已获取", body: pin ? "账号：" + pin : "已存好，失效时会自动提醒" });
   return {};
 }
