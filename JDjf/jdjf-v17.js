@@ -2,6 +2,7 @@
 // 上游：Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
 // 用法：打开京东商品详情，弹一条返利通知，点通知一键跳转到返利后的商品页；打开京粉 App 即抓 CK 供转链用
 // 转链只用已捕获的完整 Cookie（jd_union_cookie），从不用请求里的 wskey；未开通京粉的账号会提示“暂无返利信息”
+// 3.3 诊断：商品详情类响应先弹一条，静默返回改弹诊断，转链步包 try/catch；定位后删除
 
 export default async function (ctx) {
   const url = String((ctx.request && ctx.request.url) || "");
@@ -28,16 +29,6 @@ export default async function (ctx) {
     const fm = url.match(/[?&]functionId=([^&]+)/);
     if (fm) rawFid = decodeURIComponent(fm[1]);
   } catch (e2) {}
-  // 【诊断 3.3】商品相关接口一进来先弹一条：接口名 + 状态 + 长度 + 前 60 字；修好后删掉
-  try {
-    const __hit = /ware|detail|product|sku|item/i.test(rawFid) || bodyText.includes('"floors"') || bodyText.includes('shareUrl');
-    if (__hit) {
-      let __st = "?";
-      try { __st = String(ctx.response && ctx.response.status); } catch (e2) {}
-      const __head = bodyText ? bodyText.replace(/[\r\n\t]+/g, " ").slice(0, 60) : "";
-      ctx.notify({ title: "【诊断】商品接口已触发", body: (rawFid || "?") + " 状态=" + __st + " 长度=" + (bodyText ? bodyText.length : 0) + "「" + (__head || "（空）") + "」" });
-    }
-  } catch (e2) {}
   const isPingou = rawFid === "pingou_item";
   const isHealth = rawFid === "wareBusiness.style";
   const isWare =
@@ -49,11 +40,11 @@ export default async function (ctx) {
   try {
     obj = JSON.parse(bodyText);
   } catch (e) {
-    // 解析失败：白名单外也不再静默，弹诊断报接口名（可能接口改名了）
+    // 解析失败只对白名单内的报；非白名单但响应里有 floors/shareUrl 也报（可能是新结构详情页）
     if (!isWare) {
-      const __len = bodyText ? bodyText.length : 0;
-      const __head = bodyText ? bodyText.replace(/[\r\n\t]+/g, " ").slice(0, 60) : "";
-      try { ctx.notify({ title: "【诊断】解析失败非白名单", body: (rawFid || "?") + " 长度=" + __len + "「" + (__head || "（空）") + "」" }); } catch (e2) {}
+      try {
+        if (bodyText && (bodyText.indexOf("floors") >= 0 || bodyText.indexOf("shareUrl") >= 0)) ctx.notify({ title: "【诊断】解析失败但像商品", body: "functionId=" + (rawFid || "?") + " 长度=" + (bodyText ? bodyText.length : 0) });
+      } catch (e2) {}
       return;
     }
     // 诊断：报清状态码、编码、长度、functionId 与响应头 60 字，定位到底是空响应、验证页还是编码问题
@@ -78,6 +69,8 @@ export default async function (ctx) {
   }
 
   const floors = (obj && obj.floors) || [];
+  // 【诊断 3.3】商品详情类响应先弹一条，证明脚本已跑到这一步
+  try { if (isWare || floors.length > 0 || (bodyText && bodyText.indexOf("shareUrl") >= 0)) ctx.notify({ title: "【诊断】商品详情已触发", body: "functionId=" + (rawFid || "?") + " floors=" + floors.length }); } catch (e) {}
   const commodity = floors[floors.length - 1];
   const others = (obj && obj.others) || {};
   const domain = (obj && obj.domain) || {};
@@ -116,10 +109,9 @@ export default async function (ctx) {
     shareUrl = "";
   }
   if (!shareUrl) {
-    if (!isWare) {
-      try { ctx.notify({ title: "【诊断】无链接非白名单", body: (rawFid || "?") + " floors=" + floors.length + "（接口可能改名或结构变了）" }); } catch (e2) {}
-      return; // 非白名单且无 shareUrl：不是商品详情
-    }
+    if (!isWare && floors.length === 0) return; // 非白名单、无 floors、无 shareUrl：不是商品详情，静默
+    try { ctx.notify({ title: "【诊断】没取到商品链接", body: "functionId=" + (rawFid || "?") + " floors=" + floors.length }); } catch (e) {}
+    if (!isWare) return;
     ctx.notify({ title: "京东京粉转链", body: "没取到商品链接，商品页结构可能变了" });
     return;
   }
@@ -127,10 +119,16 @@ export default async function (ctx) {
   const autoScheme = isHealth ? "openApp.jdHealth" : "openjd";
   const convCookie = getConvertCookie(ctx);
 
-  // 转链 4 秒硬超时：挂住也不拖死通知
-  let conv = await withTimeout(convert(ctx, shareUrl, convCookie, autoScheme, false), 4000, "TIMEOUT");
-  if (conv === "useJXOrigin" && isPingou) {
-    conv = await withTimeout(convert(ctx, shareUrl, convCookie, autoScheme, true), 4000, "TIMEOUT");
+  // 转链 4 秒硬超时：挂住也不拖死通知；转链步包 try/catch，崩了也弹诊断
+  let conv;
+  try {
+    conv = await withTimeout(convert(ctx, shareUrl, convCookie, autoScheme, false), 4000, "TIMEOUT");
+    if (conv === "useJXOrigin" && isPingou) {
+      conv = await withTimeout(convert(ctx, shareUrl, convCookie, autoScheme, true), 4000, "TIMEOUT");
+    }
+  } catch (e) {
+    try { ctx.notify({ title: "【诊断】转链步出错", body: String((e && e.message) || e).slice(0, 120) }); } catch (e2) {}
+    return;
   }
 
   let openUrl = "";
