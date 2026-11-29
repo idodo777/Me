@@ -3,7 +3,8 @@
 // 同一商品 30 秒内只转一次，防重复弹；ccc-x 只认 ext 解出来是商品链接的才转
 
 export default async function (ctx) {
-  if ((ctx.env.JF_CONVERT ?? "true") === "false") return;
+  const jfSw = ctx.env ? ctx.env.JF_CONVERT : undefined;
+  if (jfSw === "false" || jfSw === false) return; // 只有明确关才停，undefined 当开（Egern 有时不传 env，旧写法 ctx.env 未定义会直接抛错静默）
   const url = String((ctx.request && ctx.request.url) || "");
   let productUrl = "";
 
