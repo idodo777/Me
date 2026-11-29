@@ -31,10 +31,7 @@ env_schema:
     - "true"
     - "false"
 # 注: Egern 的 schedule 脚本只认 name/cron/script_url,不认 timeout 字段(上游 Surge/Stash 的 timeout=1200 在此无效);
-# 单请求时限改由脚本桥接层默认 8 秒兜底,见 QQmusic.js 头注。cron 表达式与上游一字不差(2026-11-12 已校对)。
-# 2026-11-21 v9: DAILY/FAVORITE 开关已删（用户：不相关的开关也删）。模块只剩抓 Cookie + 绿钻/金币签到；
-# 每日任务领奖/收藏任务的入口、桥接、taskOff 映射、v6 诊断一并去掉。想恢复加回开关 + dailyEnabled 门控即可。
-# v8: ACTIVITY 开关已删（定时金币/红包雨 schedule 在 v7 已删，开关成了摆设）；活动任务永久关闭。
+# 单请求时限改由脚本桥接层默认 8 秒兜底,见 QQmusic.js 头注。cron 表达式与上游一字不差。
 scriptings:
 - http_request:
     name: QQ音乐 Cookie

@@ -3,7 +3,7 @@
 // 拦截数量：0
 // 脚本数量：1
 // 上游来源：https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/NetRadar.js
-// 本地修改（2026-11-24）：只保留大号布局，删除中号/小号相关代码；深色/浅色双模式保留；本地延迟与节点延迟改为各测 3 次取中位数；地名繁体转简体；解锁地区按节点实际国家显示（上游写死 HK/SG/US）；节点查 IP 从 ip-api 换成 ipinfo.io，失败回落 ip-api
+// 只保留大号布局；深色/浅色双模式；本地与节点延迟各测 3 次取中位数；解锁地区按节点实际国家显示；节点查 IP 用 ipinfo.io（回落 ip-api）
 
 function clean(value) {
   return String(

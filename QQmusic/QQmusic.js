@@ -3,31 +3,18 @@
 // 上游来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js
 // 上游更新日期: 2026-10-28
 // 移植说明: 上游脚本逻辑原样保留，仅在外层把 Surge 环境 API（$request/$persistentStore/$httpClient/$notification/$done）桥接到 Egern ctx。
-// Egern 适配 (2026-11-12): 上游 Surge/Stash 配置靠 cron 的 timeout=1200 兜底单次运行，Egern 的 schedule 脚本不认 timeout 字段，
-//   网络一慢整次运行会被 Egern 以"脚本执行超时"掐掉。桥接层给未指定 timeout 的请求默认 8 秒超时（ctx.http 的 timeout 单位是毫秒），
-//   单个慢请求失败后脚本正常收尾、下一分钟的 cron 再重试，不再整次被掐。
-// Egern 开关 (2026-11-20): 模块 env_schema 的 LVZ/COIN 两个开关在桥接区同步写进
-//   ctx.storage（键 qqmusic_task_lvz/coin），上游 taskOff(key) 原样读 storage 生效；
-//   LVZ/COIN 关时 checkin() 跳过对应签到函数（refreshKey 照常跑，供其他签到用）。
-// v9 (2026-11-21): DAILY/FAVORITE 开关已删（用户：不相关的开关也删）。DAILY 关的是每日任务领奖、
-//   FAVORITE 关的是收藏任务里的收藏子项，两项用户都不用且已关；删开关的同时把每日流程里的领奖入口、
-//   桥接、taskOff 映射、诊断一并去掉，模块只剩抓 Cookie + 绿钻/金币签到。v6 的诊断代码也在 v9 一并移除
-//   （定位已完成，不再每天发诊断通知）。每日任务领奖/收藏任务的函数体仍留在文件里但已无任何入口调用，
-//   与 LVZ/COIN 签到共用一批请求工具，整段删有断签到的风险，按「拿不准的留着」先留着；以后想恢复，
-//   加回开关 + dailyEnabled 门控即可。
-// v8 (2026-11-21): ACTIVITY 开关已删。v7 删了「定时金币」「红包雨」两条 schedule 却留着 ACTIVITY 开关，
-//   开关成了摆设（用户指出）；v8 把开关、桥接、taskOff 映射、每日流程里的活动任务、诊断里的 ACT 项一并删干净，
-//   活动任务永久关闭。以后想恢复活动任务，须同时加回开关 + 两条 schedule + 下面 activityEnabled 的门控。
-// Egern 开关修复 (2026-11-21 v5): v4 只靠桥接区写 storage，Egern 若传布尔值则桥接不写、开关失效（关了也继续跑，
-//   定时金币每分钟超时刷屏即因此）；v5 起 taskOff() 优先直读 ctx.env（字符串/布尔都认），桥接区也归一化布尔再写 storage。
+// 桥接层给未指定 timeout 的请求默认 8 秒超时（Egern schedule 脚本不认 timeout 字段），
+// 单个慢请求失败后脚本正常收尾、下一分钟的 cron 再重试，不再整次被掐。
+// LVZ/COIN 开关在桥接区同步写进 ctx.storage（键 qqmusic_task_lvz/coin），上游 taskOff(key) 原样读 storage 生效；
+// LVZ/COIN 关时 checkin() 跳过对应签到函数（refreshKey 照常跑，供其他签到用）。
+// taskOff() 优先直读 ctx.env（字符串/布尔都认），桥接区也归一化布尔再写 storage。
+// 注意：每日任务领奖/收藏任务的函数体仍留在文件里但已无入口调用，与签到共用请求工具，整段删有断签到风险，先留着。
 export default async function (ctx) {
   // 抓取开关（模块参数 GETCK）：关闭时请求脚本直接放行，不抓取、不通知；定时任务不受影响
   if (ctx.request && ctx.env && ctx.env.GETCK === "false") return {};
   // 任务开关同步（模块参数 → storage）：只写有明确 true/false 的值，未设置时不动 storage（默认开）；
   //   上游 taskOff(key) 读 storage 判定，FAVORITE 沿用上游原有键名
-  //   v5: Egern 可能传字符串 "true"/"false"，也可能传布尔 true/false；统一归一化成字符串再写 storage
-  //   v8: ACTIVITY 开关已删，桥接不再同步它
-  //   v9: DAILY/FAVORITE 开关已删，桥接只剩 LVZ/COIN
+  //   Egern 可能传字符串 "true"/"false"，也可能传布尔 true/false；统一归一化成字符串再写 storage
   if (ctx.env) {
     const __taskSwitches = { LVZ: "qqmusic_task_lvz", COIN: "qqmusic_task_coin" };
     for (const [__envKey, __storeKey] of Object.entries(__taskSwitches)) {
@@ -184,8 +171,8 @@ async function checkin() {
     const runState = getRunState(now);
     const lvzEnabled = !taskOff("qqmusic_task_lvz");
     const coinEnabled = !taskOff("qqmusic_task_coin");
-    const activityEnabled = false; // v8: ACTIVITY 开关已删，活动任务永久关闭（定时金币/红包雨 schedule 已在 v7 删）
-    // 每日流程有任一分项开才 pending：全关时不发请求、不写 runState（v9: 只剩 LVZ/COIN 两项）
+    const activityEnabled = false; // 活动任务永久关闭
+    // 每日流程有任一分项开才 pending：全关时不发请求、不写 runState
     const dailyPending = !runState.dailyAttempted && isDailyFlowDue(now) && (lvzEnabled || coinEnabled);
     const timedSources = activityEnabled && isTimerWindow(now) ? getDueTimedSources(runState, now) : [];
     const timerPending = timedSources.length > 0;
@@ -571,20 +558,20 @@ async function claimDailyTaskRewards(snap, uin) {
     const cleanups = [];
     try {
         const quizTask = findDailyTask(tasks, (task) => task.ID === "Zff1WO" || /皇宫身份/.test(task.Name || ""));
-        if (quizTask && quizTask.State === 1 && false /* v8: ACTIVITY 已删，答题任务不跑 */) {
+        if (quizTask && quizTask.State === 1 && false /* 答题任务不跑 */) {
             if (await reportDailyTaskAction(snap, uin, quizTask)) {
                 tasks = await refreshTasksAfterAction(tasks, quizTask, snap, uin);
             }
         }
 
         const moneyTreeTask = findDailyTask(tasks, (task) => task.ID === "5E9TC" || /摇钱树/.test(task.Name || ""));
-        if (moneyTreeTask && moneyTreeTask.State === 1 && false /* v8: ACTIVITY 已删，摇钱树任务不跑 */) {
+        if (moneyTreeTask && moneyTreeTask.State === 1 && false /* 摇钱树任务不跑 */) {
             if (await reportDailyTaskAction(snap, uin, moneyTreeTask)) {
                 tasks = await refreshTasksAfterAction(tasks, moneyTreeTask, snap, uin);
             }
         }
 
-        if (false /* v9: FAVORITE 开关已删，收藏任务不跑 */) {
+        if (false /* 收藏任务不跑 */) {
             const favoriteSongTask = findDailyTask(tasks, (task) => task.ID === "Z1mKlEI" || task.TaskActTypID === "2tuNRp" || Number(task.Type) === 8);
             if (favoriteSongTask && favoriteSongTask.State === 1) {
                 const song = await addTemporarySongFavorite(snap, uin);
@@ -1430,8 +1417,7 @@ function formatLotteryGift(data) {
 
 function taskOff(key) {
     // Egern 开关优先：模块 env_schema 的值（字符串 "true"/"false" 或布尔 true/false）直接判定，不经过 storage 中转；
-    //   读不到 env 时回落到 storage（上游 BoxJS 兼容）。v5 修复：v4 只靠桥接区写 storage，
-    //   Egern 若传布尔值则桥接不写、开关失效，关了也继续跑。
+    //   读不到 env 时回落到 storage（上游 BoxJS 兼容）。
     const __envMap = { qqmusic_task_lvz: "LVZ", qqmusic_task_coin: "COIN" };
     const __envKey = __envMap[key];
     if (__envKey && typeof ctx !== "undefined" && ctx.env) {

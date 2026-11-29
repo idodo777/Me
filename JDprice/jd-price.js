@@ -1,11 +1,5 @@
 // 京东比价 + 京粉返利（Egern 原生版）
 // 上游参照: Tartarus2014/Script jdjf_price.js（Surge 版）
-// 改动:
-//   1. Surge/BoxJS 写法改写为 Egern 原生 ctx 写法；
-//   2. 设置走模块 env_schema（JDPRICE 开关、JFCOOKIE 京粉 Cookie），不再依赖 BoxJS；
-//   3. 通知只发标题+正文（Egern 通知不支持点按跳转）；
-//   4. 原脚本的比价逻辑只在 QuanX 下跑，Egern 版取消该限制；
-//   5. 删掉未使用的 Array.prototype.insert。
 // 功能: 打开京东商品详情时，推送历史最低价（慢慢买）+ 京粉返利信息；同时清理 serverConfig/basicConfig 里的 httpdns。
 // 返利需要京粉 Cookie（JFCOOKIE），没有则只显示历史价。
 export default async function (ctx) {

@@ -1,10 +1,5 @@
 // 京粉转链（Egern 原生版）
 // 上游参照: Tartarus2014/Script jf_Convert.js（Surge 版）
-// 改动:
-//   1. Surge/BoxJS 写法改写为 Egern 原生 ctx 写法；
-//   2. 设置走模块 env_schema（JFCONVERT 开关、JFCOOKIE 京粉 Cookie），不再依赖 BoxJS；
-//   3. 通知只发标题+正文（Egern 通知不支持点按跳转）；
-//   4. 原脚本的转链逻辑只在 QuanX 下跑，Egern 版取消该限制。
 // 功能: 打开京东商品详情时，把商品链接转成京粉返利链接，推送返利比率与预计返利；同时清理 serverConfig/basicConfig 里的 httpdns。
 // 需要京粉 Cookie（JFCOOKIE），没有则不转链。
 export default async function (ctx) {
