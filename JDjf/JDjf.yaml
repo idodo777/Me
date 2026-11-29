@@ -7,7 +7,7 @@
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 3.0
+description: 京东商品一键转京粉返利链接 3.1
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -46,19 +46,19 @@ scriptings:
   - http_request:
       name: H5 商品页转链
       match: '^https?://item\.m\.jd\.com/product/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v6.js
   - http_request:
       name: H5 商品页转链（桌面版）
       match: '^https?://item\.jd\.com/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v6.js
   - http_request:
       name: H5 商品页转链（微信 view.action）
       match: '^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v6.js
   - http_request:
       name: 京粉 H5 点击转链
       match: '^https?://ccc-x\.jd\.com/dsp/nc'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=6
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v6.js
 mitm:
   hostnames:
     - api.m.jd.com
