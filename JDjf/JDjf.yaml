@@ -25,10 +25,13 @@
 #   通知改成“京粉Cookie已获取 + 账号”，5 分钟节流兜底。
 # 2.5（2026-11-29 用户问“注释是方便你查阅吗”）：三个 JS 文件瘦注释，
 #   删变更史叙述与长段说明，只留短功能注释；改动只在注释，逻辑未动。
+# 2.6（2026-11-29 用户令“把多余内容去掉”）：删 jdjf.js 里重复的抓 CK 代码
+#   （saveUnionCookie，跟 jd-union.js 干同一件事，还是 11 条通知的祸根）；
+#   抓 CK 只留 jd-union.js 一个入口。jdjf.js 只做转链。
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 2.5
+description: 京东商品一键转京粉返利链接 2.6
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -50,7 +53,7 @@ scriptings:
   - http_response:
       name: 京粉全功能
       match: '^https?://api\.m\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=14
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=15
       body_required: true
       timeout: 30
       max_size: 8388608

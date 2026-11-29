@@ -19,12 +19,6 @@ export default async function (ctx) {
     bodyText = await ctx.response.text();
   } catch (e) {}
 
-  // ① 京粉 CK 捕获：联盟接口请求（京粉 App 的 union / jingfen 接口）顺手抓
-  //     受 JDUNION 开关管（1.2）：关了就不抓也不弹
-  if ((ctx.env && ctx.env.JDUNION) !== "false" && /union|jingfen/i.test(url) && cookie) {
-    saveUnionCookie(ctx, cookie);
-  }
-
   // 商品页才转链：只认 functionId 精确等于 wareBusiness / lite_wareBusiness / wareBusiness.style / pingou_item；
   // 白名单外的也看响应体，是商品详情结构（有 floors 且抠得出 shareUrl）就照样转，否则静默
   //    只要是商品详情结构（有 floors 且能抠出 shareUrl）就照样转；
@@ -147,36 +141,6 @@ function withTimeout(p, ms, fallback) {
     p,
     new Promise((resolve) => setTimeout(() => resolve(fallback), ms)),
   ]);
-}
-
-// CK 捕获：只比身份字段（pt_key/pt_pin/wskey），三样没变不存不弹；新 CK 才存并通知，5 分钟节流
-function saveUnionCookie(ctx, cookie) {
-  try {
-    const old = ctx.storage.get("jd_union_cookie") || "";
-    const idOf = (c) => {
-      const parts = [];
-      try {
-        for (const k of ["pt_key", "pt_pin", "wskey"]) {
-          const m = c.match(new RegExp(k + "=([^;]+)"));
-          if (m) parts.push(k + "=" + m[1]);
-        }
-      } catch (e) {}
-      return parts.join(";");
-    };
-    if (old && idOf(old) && idOf(old) === idOf(cookie)) return;
-    ctx.storage.set("jd_union_cookie", cookie);
-    try {
-      const last = Number(ctx.storage.get("jd_union_notify_captured") || 0);
-      if (Date.now() - last < 300000) return;
-      ctx.storage.set("jd_union_notify_captured", String(Date.now()));
-    } catch (e) {}
-    let pin = "";
-    try {
-      const m = cookie.match(/pt_pin=([^;]+)/);
-      if (m) pin = decodeURIComponent(m[1]);
-    } catch (e) {}
-    ctx.notify({ title: "京粉Cookie已获取", body: pin ? "账号：" + pin : "已存好，失效时会自动提醒" });
-  } catch (e) {}
 }
 
 // 转链只用已捕获的 CK（jd_union_cookie）；京东 App 请求里只有 wskey，ConvertSuperLink 不认，拿去撞只会 403
