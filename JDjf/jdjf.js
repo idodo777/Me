@@ -39,6 +39,11 @@ export default async function (ctx) {
 
   // ② 商品页才转链（上游写法：只认 functionId 精确等于 wareBusiness / lite_wareBusiness /
   //    wareBusiness.style / pingou_item；子串匹配会误触别的接口——0.9 两条“解析失败”就是这么来的）
+  //    2.2 补漏（用户报“有些链接没返利通知，微信跳过来的也没有”）：
+  //    有些商品详情走别的 functionId，不在白名单里，旧写法直接 return 静默，
+  //    用户就看不到任何通知。现加内容兜底：白名单外的请求也看一眼响应体，
+  //    只要是商品详情结构（有 floors 且能抠出 shareUrl）就照样转；
+  //    不是详情结构就静默返回，不弹、不转。
   let rawFid = "";
   try {
     const fm = url.match(/[?&]functionId=([^&]+)/);
@@ -48,13 +53,14 @@ export default async function (ctx) {
   const isHealth = rawFid === "wareBusiness.style";
   const isWare =
     rawFid === "wareBusiness" || rawFid === "lite_wareBusiness" || isPingou || isHealth;
-  if (!isWare) return;
   if ((ctx.env.JF_CONVERT ?? "true") === "false") return;
 
   let obj;
   try {
     obj = JSON.parse(bodyText);
   } catch (e) {
+    // 解析失败只对白名单内的报，非白名单的直接静默（不是商品详情）
+    if (!isWare) return;
     // 诊断：报清状态码、编码、长度、functionId 与响应头 60 字，定位到底是空响应、验证页还是编码问题
     let st = "?";
     let enc = "?";
@@ -76,10 +82,10 @@ export default async function (ctx) {
     return;
   }
 
-  const floors = obj.floors || [];
+  const floors = (obj && obj.floors) || [];
   const commodity = floors[floors.length - 1];
-  const others = obj.others || {};
-  const domain = obj.domain || {};
+  const others = (obj && obj.others) || {};
+  const domain = (obj && obj.domain) || {};
   let shareUrl = "";
   try {
     if (isPingou) {
@@ -90,10 +96,19 @@ export default async function (ctx) {
       shareUrl =
         (commodity && commodity.data && commodity.data.property && commodity.data.property.shareUrl) || "";
     }
+    // 2.2 兜底：白名单外的也试着从详情结构里抠 shareUrl
+    if (!shareUrl && !isWare) {
+      shareUrl =
+        (commodity && commodity.data && commodity.data.property && commodity.data.property.shareUrl) ||
+        (others.property && others.property.shareUrl) ||
+        domain.h5Url ||
+        "";
+    }
   } catch (e) {
     shareUrl = "";
   }
   if (!shareUrl) {
+    if (!isWare) return; // 非白名单且无 shareUrl：不是商品详情，静默
     ctx.notify({ title: "京东京粉转链", body: "没取到商品链接，商品页结构可能变了" });
     return;
   }

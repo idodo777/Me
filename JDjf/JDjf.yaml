@@ -1,16 +1,20 @@
 # 京东京粉（Egern 版）
 # 京粉转链：上游作者 Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
-# 拦截数量：4（api.m.jd.com、union.jd.com、item.m.jd.com、ccc-x.jd.com）
+# 拦截数量：5（api.m.jd.com、union.jd.com、item.m.jd.com、item.jd.com、ccc-x.jd.com）
 # 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union.js CK 自动捕获 + 失效提醒；jd-h5.js H5 商品页 + 京粉 H5 点击转链）
 # 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 # 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
 # 2.1（2026-11-29 用户令：自动返利跳转要保留）：2.0 误删转链，本版恢复；
 #   京粉联盟 ID / 京粉 Cookie 两个手动字段已删，转链只用已捕获的 CK；
 #   没抓到 CK 时提示去联盟站抓；jd-union.js 保留 CK 失效提醒。
+# 2.2（2026-11-29 用户报“有些链接没返利通知，微信跳过来的也没有”）：
+#   ① jdjf.js 加内容兜底：白名单外的 functionId 也看响应体，是商品详情结构
+#      （有 floors 且抠得出 shareUrl）就照样转，不是详情结构才静默；
+#   ② jd-h5.js 加桌面版商品页 item.jd.com/<id>.html（微信里有时跳这个）。
 # 注意：转链 Cookie 只用已捕获的 CK，不用 App 请求里的 wskey（ConvertSuperLink 不认 wskey）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 2.1
+description: 京东商品一键转京粉返利链接 2.2
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -32,7 +36,7 @@ scriptings:
   - http_response:
       name: 京粉全功能
       match: '^https?://api\.m\.jd\.com/'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=10
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jdjf.js?v=11
       body_required: true
       timeout: 30
       max_size: 8388608
@@ -44,14 +48,19 @@ scriptings:
   - http_request:
       name: H5 商品页转链
       match: '^https?://item\.m\.jd\.com/product/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=2
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=3
+  - http_request:
+      name: H5 商品页转链（桌面版）
+      match: '^https?://item\.jd\.com/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=3
   - http_request:
       name: 京粉 H5 点击转链
       match: '^https?://ccc-x\.jd\.com/dsp/nc'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=2
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5.js?v=3
 mitm:
   hostnames:
     - api.m.jd.com
     - union.jd.com
     - item.m.jd.com
+    - item.jd.com
     - ccc-x.jd.com

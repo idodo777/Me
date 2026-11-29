@@ -18,6 +18,10 @@ export default async function (ctx) {
   if (/^https?:\/\/item\.m\.jd\.com\/product\/\d+\.html/.test(url)) {
     productUrl = url;
   }
+  // ①b 桌面版商品页（微信里有时跳这个：item.jd.com/<id>.html）
+  else if (/^https?:\/\/item\.jd\.com\/\d+\.html/.test(url)) {
+    productUrl = url;
+  }
   // ② 京粉 H5 页点商品：只发 ccc-x/dsp/nc 追踪，ext 是 base64 的商品链接
   else if (/^https?:\/\/ccc-x\.jd\.com\/dsp\/nc/.test(url)) {
     try {
@@ -39,7 +43,7 @@ export default async function (ctx) {
   }
 
   // 同一商品 30 秒内只转一次（追踪可能连发两次）
-  const skuM = productUrl.match(/\/product\/(\d+)\.html/);
+  const skuM = productUrl.match(/\/(\d+)\.html/);
   const sku = skuM ? skuM[1] : productUrl;
   try {
     const last = ctx.storage.get("jd_h5_last") || "";
