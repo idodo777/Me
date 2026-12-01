@@ -7,7 +7,7 @@
 # 注意：转链走联盟站万能转链同款接口（appid=unionpc + loginType=3 + POST），Cookie 用 jd-union-v8.js 从 union.jd.com 网页会话里抓的 flash+thor（App 的 pt_key/wskey 不认）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 3.11
+description: 京东商品一键转京粉返利链接 3.12
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -62,6 +62,10 @@ scriptings:
   - http_request:
       name: 京东 App 图文详情页转链
       match: '^https?://in\.m\.jd\.com/product/graphext/\d+\.html'
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
+  - http_request:
+      name: 定位测试 logConfig
+      match: '^https?://api\.m\.jd\.com/client\.action\?functionId=logConfig'
       script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
 mitm:
   hostnames:
