@@ -1,13 +1,13 @@
 # 京东京粉（Egern 版）
 # 京粉转链：上游作者 Tartarus2014（脚本）/ sempliciy（Surge 模块），上游更新：脚本 2021-11-03；模块 2022-06-08
 # 拦截数量：6（api.m.jd.com、union.jd.com、item.m.jd.com、item.jd.com、ccc-x.jd.com、in.m.jd.com）
-# 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union-v8.js CK 自动捕获 + 网页转链凭证捕获；jd-h5-v14.js 京东 App 商品页 + 京粉 H5 点击转链）
+# 脚本数量：3（jdjf.js 一键转京粉返利链接；jd-union-v8.js CK 自动捕获 + 网页转链凭证捕获；jd-h5-v15.js 京东 App 商品页 + 京粉 H5 点击转链）
 # 上游来源：https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 # 脚本来源：https://github.com/Tartarus2014/Script/blob/master/jf_Convert.js
 # 注意：转链走联盟站万能转链同款接口（appid=unionpc + loginType=3 + POST），Cookie 用 jd-union-v8.js 从 union.jd.com 网页会话里抓的 flash+thor（App 的 pt_key/wskey 不认）；
 #   wskey 自动同步走独立的 JDwskey 模块。
 name: 京东京粉
-description: 京东商品一键转京粉返利链接 3.10
+description: 京东商品一键转京粉返利链接 3.11
 author: Tartarus2014
 homepage: https://github.com/sempliciy/Quantumult-X/blob/master/Surge/JD_Pirce.sgmodule
 env_schema:
@@ -46,23 +46,23 @@ scriptings:
   - http_request:
       name: H5 商品页转链
       match: '^https?://item\.m\.jd\.com/product/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v14.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
   - http_request:
       name: H5 商品页转链（桌面版）
       match: '^https?://item\.jd\.com/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v14.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
   - http_request:
       name: H5 商品页转链（微信 view.action）
       match: '^https?://item\.m\.jd\.com/ware/view\.action\?wareId=\d+'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v14.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
   - http_request:
       name: 京粉 H5 点击转链
       match: '^https?://ccc-x\.jd\.com/dsp/nc'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v14.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
   - http_request:
       name: 京东 App 图文详情页转链
       match: '^https?://in\.m\.jd\.com/product/graphext/\d+\.html'
-      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v14.js
+      script_url: https://raw.githubusercontent.com/idodo777/Me/main/JDjf/jd-h5-v15.js
 mitm:
   hostnames:
     - api.m.jd.com
