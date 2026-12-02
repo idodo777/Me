@@ -1,11 +1,12 @@
 // 汽水音乐去广告 —— Egern 版
-// 来源: 用户 HTTPS Capture 抓包分析（2026-12-02）
-// 机制:
+// 来源: 用户 HTTPS Capture 抓包分析（2026-12-02）；手法参照仓库 TXvideo（腾讯视频净化）
+// 机制（TXvideo 式多层净化，不只拦域名）：
 //  ① 开屏拉取接口 /luna/advert/splash/brand/retrieve 与 /luna/advert/splash/launch/retrieve
-//     返回 launches（为空即无开屏），本脚本把 launches 置空，网络层提前拦截；
-//  ② 广告配置 /luna/ads/config 里开屏的 show_time_ms=5000（开屏停 5 秒）、
-//     cold/hot_realtime_load_timeout_ms（拉广告等 3.5 秒/2 秒）是 App 等待的根源，
-//     本脚本把它们改到最小（1ms / 100ms），让 App 跳过开屏、不等超时，直接进首页。
+//     返回 launches（为空即无开屏），把 launches 置空，网络层提前拦截；
+//  ② 广告配置 /luna/ads/config 是服务器下发的开屏总开关，本脚本把它彻底清干净：
+//     开屏 show_time_ms 5000→1ms（不等 5 秒）、拉取超时 3.5 秒/2 秒→100ms、
+//     开屏 freq_per_day→0（今日不许出开屏）、开屏 ad_sources 置空（无广告源）、
+//     splash_config 的 adn_groups 与 dsp_list 置空（无广告网络、无竞价）。
 //     其余字段原样保留；任何解析异常一律原样放行。
 
 export default async function (ctx) {
@@ -35,24 +36,44 @@ export default async function (ctx) {
       return { body: JSON.stringify(o) };
     }
 
-    // ② 广告配置：开屏展示时长与拉取超时改到最小
+    // ② 广告配置：开屏彻底清干净（只动 ad_type=1 的开屏项，奖励 ad_type=2 不动）
     if (/\/luna\/ads\/config/.test(url)) {
-      if (!Array.isArray(o.ad_unit_configs)) return {};
       let changed = false;
-      for (const cfg of o.ad_unit_configs) {
-        if (!cfg || typeof cfg !== "object") continue;
-        const scene = cfg.ad_supported_scene;
-        if (!scene || scene.ad_type !== 1) continue;
-        if (typeof cfg.show_time_ms === "number" && cfg.show_time_ms !== 1) {
-          cfg.show_time_ms = 1;
+      if (Array.isArray(o.ad_unit_configs)) {
+        for (const cfg of o.ad_unit_configs) {
+          if (!cfg || typeof cfg !== "object") continue;
+          const scene = cfg.ad_supported_scene;
+          if (!scene || scene.ad_type !== 1) continue;
+          if (typeof cfg.show_time_ms === "number" && cfg.show_time_ms !== 1) {
+            cfg.show_time_ms = 1;
+            changed = true;
+          }
+          if (typeof cfg.cold_realtime_load_timeout_ms === "number" && cfg.cold_realtime_load_timeout_ms !== 100) {
+            cfg.cold_realtime_load_timeout_ms = 100;
+            changed = true;
+          }
+          if (typeof cfg.hot_realtime_load_timeout_ms === "number" && cfg.hot_realtime_load_timeout_ms !== 100) {
+            cfg.hot_realtime_load_timeout_ms = 100;
+            changed = true;
+          }
+          if (typeof cfg.freq_per_day === "number" && cfg.freq_per_day !== 0) {
+            cfg.freq_per_day = 0;
+            changed = true;
+          }
+          if (Array.isArray(cfg.ad_sources) && cfg.ad_sources.length !== 0) {
+            cfg.ad_sources = [];
+            changed = true;
+          }
+        }
+      }
+      if (o.splash_config && typeof o.splash_config === "object") {
+        if (Array.isArray(o.splash_config.adn_groups) && o.splash_config.adn_groups.length !== 0) {
+          o.splash_config.adn_groups = [];
           changed = true;
         }
-        if (typeof cfg.cold_realtime_load_timeout_ms === "number" && cfg.cold_realtime_load_timeout_ms !== 100) {
-          cfg.cold_realtime_load_timeout_ms = 100;
-          changed = true;
-        }
-        if (typeof cfg.hot_realtime_load_timeout_ms === "number" && cfg.hot_realtime_load_timeout_ms !== 100) {
-          cfg.hot_realtime_load_timeout_ms = 100;
+        const dsp = o.splash_config.dsp_config;
+        if (dsp && typeof dsp === "object" && Array.isArray(dsp.dsp_list) && dsp.dsp_list.length !== 0) {
+          dsp.dsp_list = [];
           changed = true;
         }
       }
