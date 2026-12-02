@@ -2,20 +2,21 @@
 
 # 原作: 豆豆大人
 
-# 来源: 用户 HTTPS Capture 抓包分析（2026-12-02，三份 HAR 对照）
+# 来源: 用户 HTTPS Capture 抓包分析（2026-12-02，四份 HAR 对照）
 
 # 机制: 开屏广告两路下发——① /luna/advert/splash/brand/retrieve 与 /luna/advert/splash/launch/retrieve
 #       返回 launches（为空即无开屏），本模块把 launches 置空，网络层提前拦截；
 #       ② 第三方广告 SDK 直接拉取广告素材（无开屏的抓包里 0 次、有开屏的抓包里必现），
-#       本模块整域 REJECT：字节 ads SDK、腾讯广点通、快手广告、语音广告曝光。
+#       本模块整域 REJECT：字节 ads SDK、腾讯广点通（含 gdt.qq.com 主域）、快手广告、
+#       语音广告曝光、字节广告签名、TapTap DSP、字节短链跳转。
 
-# 拦截数量: 8
+# 拦截数量: 12
 
 # 脚本数量: 1
 
 name: 汽水音乐去广告
 
-description: 汽水音乐去广告 0.2
+description: 汽水音乐去广告 0.3
 
 author: 豆豆大人
 
@@ -40,11 +41,27 @@ rules:
     policy: REJECT
 
 - domain:
+    match: gdt.qq.com
+    policy: REJECT
+
+- domain:
     match: open.e.kuaishou.com
     policy: REJECT
 
 - domain:
     match: imp.voiceads.cn
+    policy: REJECT
+
+- domain:
+    match: p9-ad-sign.byteimg.com
+    policy: REJECT
+
+- domain:
+    match: tap-dsp.iem.taptap.cn
+    policy: REJECT
+
+- domain:
+    match: dig.bdurl.net
     policy: REJECT
 
 scriptings:
@@ -63,5 +80,9 @@ mitm:
   - win.gdt.qq.com
   - v2.gdt.qq.com
   - pgdt.ugdtimg.com
+  - gdt.qq.com
   - open.e.kuaishou.com
   - imp.voiceads.cn
+  - p9-ad-sign.byteimg.com
+  - tap-dsp.iem.taptap.cn
+  - dig.bdurl.net
