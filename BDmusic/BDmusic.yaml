@@ -6,7 +6,7 @@
 
 name: 汽水音乐去广告
 
-description: 汽水音乐去广告 0.8
+description: 汽水音乐去广告 0.9
 
 author: 豆豆大人
 
@@ -72,14 +72,14 @@ scriptings:
 
 - http_response:
     name: 汽水音乐奖励拉取
-    match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/retrieve(?:\?.*)?$
+    match: ^https?:\/\/(api5-lf\.qishui\.com|beta-luna\.douyin\.com)\/luna\/advert\/incentive\/retrieve(?:\?.*)?$
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
 
 - http_response:
     name: 汽水音乐奖励配置
-    match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/config(?:\?.*)?$
+    match: ^https?:\/\/(api5-lf\.qishui\.com|beta-luna\.douyin\.com)\/luna\/advert\/incentive\/config(?:\?.*)?$
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
@@ -87,6 +87,7 @@ scriptings:
 mitm:
   hostnames:
   - api5-lf.qishui.com
+  - beta-luna.douyin.com
   - ads5-normal-hl.zijieapi.com
   - win.gdt.qq.com
   - v2.gdt.qq.com
