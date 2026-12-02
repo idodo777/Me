@@ -6,8 +6,9 @@
 
 # 机制（TXvideo 式多层净化）：开屏广告三路——① /luna/advert/splash/brand/retrieve 与
 #       /luna/advert/splash/launch/retrieve 返回 launches（为空即无开屏），把 launches 置空，网络层提前拦截；
-#       ② /luna/ads/config 是服务器下发的开屏总开关，把它彻底清干净：开屏 show_time_ms 5000→1ms、
+#       ② /luna/ads/config 是服务器下发的开屏总开关，把它彻底清干净：开屏 show_time_ms 5000→0（零秒，直接跳过）、
 #       拉取超时 3.5 秒/2 秒→100ms、开屏 freq_per_day→0、开屏 ad_sources 置空、
+#       奖励视频 feed_ads_config.reward_duration 30→0（20 秒/30 秒领会员视频直接过）、
 #       splash_config 的 adn_groups 与 dsp_list 置空，让 App 无广告可出、无源可拉；
 #       ③ 第三方广告 SDK 直接拉取广告素材（无开屏的抓包里 0 次、有开屏的抓包里必现），
 #       本模块整域 REJECT 作兜底：字节 ads SDK、腾讯广点通（含 gdt.qq.com 主域）、快手广告、
