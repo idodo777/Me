@@ -59,28 +59,28 @@ scriptings:
 - http_response:
     name: 汽水音乐开屏净化
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic-v07.js
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
 
 - http_response:
     name: 汽水音乐开屏跳过
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/ads\/config(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic-v07.js
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
 
 - http_response:
     name: 汽水音乐奖励拉取
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/retrieve(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic-v07.js
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
 
 - http_response:
     name: 汽水音乐奖励配置
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/config(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic-v07.js
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
 
