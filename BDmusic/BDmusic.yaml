@@ -4,13 +4,17 @@
 
 # 来源: 用户 HTTPS Capture 抓包分析（2026-12-02，四份 HAR 对照）
 
-# 机制: 开屏广告两路下发——① /luna/advert/splash/brand/retrieve 与 /luna/advert/splash/launch/retrieve
+# 机制: 开屏广告三路——① /luna/advert/splash/brand/retrieve 与 /luna/advert/splash/launch/retrieve
 #       返回 launches（为空即无开屏），本模块把 launches 置空，网络层提前拦截；
-#       ② 第三方广告 SDK 直接拉取广告素材（无开屏的抓包里 0 次、有开屏的抓包里必现），
+#       ② /luna/ads/config 里开屏 show_time_ms=5000（停 5 秒）与拉取超时 3.5 秒/2 秒是等待根源，
+#       本模块把它们改到最小（1ms / 100ms），让 App 跳过开屏、不等超时，直接进首页；
+#       ③ 第三方广告 SDK 直接拉取广告素材（无开屏的抓包里 0 次、有开屏的抓包里必现），
 #       本模块整域 REJECT：字节 ads SDK、腾讯广点通（含 gdt.qq.com 主域）、快手广告、
 #       语音广告曝光、字节广告签名、TapTap DSP、字节短链跳转。
+#       注意：SDK 域返回格式未知、无法给空结果，REJECT 会让请求失败，
+#       App 可能短暂弹“网络出错”并等超时；这是网络层拦截的副作用。
 
-# 拦截数量: 12
+# 拦截数量: 13
 
 # 脚本数量: 1
 
@@ -69,6 +73,13 @@ scriptings:
 - http_response:
     name: 汽水音乐开屏净化
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/splash\/(brand|launch)\/retrieve(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
+    body_required: true
+    binary_body: false
+
+- http_response:
+    name: 汽水音乐开屏跳过
+    match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/ads\/config(?:\?.*)?$
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false
