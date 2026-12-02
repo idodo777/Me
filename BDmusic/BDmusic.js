@@ -1,15 +1,4 @@
-// 汽水音乐去广告 —— Egern 版
-// 来源: 用户 HTTPS Capture 抓包分析（2026-12-02）；手法参照仓库 TXvideo（腾讯视频净化）
-// 机制（TXvideo 式多层净化，不只拦域名）：
-//  ① 开屏拉取接口 /luna/advert/splash/brand/retrieve 与 /luna/advert/splash/launch/retrieve
-//     返回 launches（为空即无开屏），把 launches 置空，网络层提前拦截；
-//  ② 广告配置 /luna/ads/config 是服务器下发的开屏总开关，本脚本把它彻底清干净：
-//     开屏 show_time_ms 5000→0（零秒，直接跳过）、拉取超时 3.5 秒/2 秒→100ms、
-//     开屏 freq_per_day→0（今日不许出开屏）、开屏 ad_sources 置空（无广告源）、
-//     splash_config 的 adn_groups 与 dsp_list 置空（无广告网络、无竞价）；
-//     奖励视频 feed_ads_config.reward_duration 30→0（20 秒/30 秒领会员视频直接过，不用等）。
-//     其余字段原样保留；任何解析异常一律原样放行。
-
+// 汽水音乐去广告
 export default async function (ctx) {
   try {
     if (!ctx.response) return {};
@@ -29,7 +18,7 @@ export default async function (ctx) {
     }
     if (!o || typeof o !== "object") return {};
 
-    // ① 开屏拉取：launches 置空
+    // 开屏拉取：launches 置空
     if (/\/luna\/advert\/splash\/(brand|launch)\/retrieve/.test(url)) {
       if (!Array.isArray(o.launches)) return {};
       if (o.launches.length === 0) return {};
@@ -37,8 +26,7 @@ export default async function (ctx) {
       return { body: JSON.stringify(o) };
     }
 
-    // ② 广告配置：开屏彻底清干净（只动 ad_type=1 的开屏项，奖励 ad_type=2 的源与次数不动）；
-    //    奖励视频时长 reward_duration 改 0（直接领，不用等 20 秒/30 秒）
+    // 广告配置：开屏清干净（只动 ad_type=1，奖励不动）
     if (/\/luna\/ads\/config/.test(url)) {
       let changed = false;
       if (Array.isArray(o.ad_unit_configs)) {
@@ -68,6 +56,12 @@ export default async function (ctx) {
           }
         }
       }
+      if (o.feed_ads_config && typeof o.feed_ads_config === "object") {
+        if (typeof o.feed_ads_config.reward_duration === "number" && o.feed_ads_config.reward_duration !== 0) {
+          o.feed_ads_config.reward_duration = 0;
+          changed = true;
+        }
+      }
       if (o.splash_config && typeof o.splash_config === "object") {
         if (Array.isArray(o.splash_config.adn_groups) && o.splash_config.adn_groups.length !== 0) {
           o.splash_config.adn_groups = [];
@@ -76,12 +70,6 @@ export default async function (ctx) {
         const dsp = o.splash_config.dsp_config;
         if (dsp && typeof dsp === "object" && Array.isArray(dsp.dsp_list) && dsp.dsp_list.length !== 0) {
           dsp.dsp_list = [];
-          changed = true;
-        }
-      }
-      if (o.feed_ads_config && typeof o.feed_ads_config === "object") {
-        if (typeof o.feed_ads_config.reward_duration === "number" && o.feed_ads_config.reward_duration !== 0) {
-          o.feed_ads_config.reward_duration = 0;
           changed = true;
         }
       }
