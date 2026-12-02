@@ -35,8 +35,8 @@ export default async function (ctx) {
           const g = m[k];
           if (!g || !Array.isArray(g.ad_infos)) continue;
           for (const ai of g.ad_infos) {
-            if (ai && typeof ai.launch_duration === "number" && ai.launch_duration !== 1) {
-              ai.launch_duration = 1;
+            if (ai && typeof ai.launch_duration === "number" && ai.launch_duration !== 0) {
+              ai.launch_duration = 0;
               changed = true;
             }
           }
@@ -49,8 +49,8 @@ export default async function (ctx) {
     // 奖励配置：时长归零
     if (/\/luna\/advert\/incentive\/config/.test(url)) {
       const f = o.feed_advert_config;
-      if (!f || typeof f.advert_duration !== "number" || f.advert_duration === 1) return {};
-      f.advert_duration = 1;
+      if (!f || typeof f.advert_duration !== "number" || f.advert_duration === 0) return {};
+      f.advert_duration = 0;
       return { body: JSON.stringify(o) };
     }
 
@@ -85,8 +85,8 @@ export default async function (ctx) {
         }
       }
       if (o.feed_ads_config && typeof o.feed_ads_config === "object") {
-        if (typeof o.feed_ads_config.reward_duration === "number" && o.feed_ads_config.reward_duration !== 1) {
-          o.feed_ads_config.reward_duration = 1;
+        if (typeof o.feed_ads_config.reward_duration === "number" && o.feed_ads_config.reward_duration !== 0) {
+          o.feed_ads_config.reward_duration = 0;
           changed = true;
         }
       }
