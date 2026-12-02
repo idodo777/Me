@@ -1,12 +1,12 @@
 # 汽水音乐去广告（Egern 版）
 # 原作: 豆豆大人
 # 来源: 用户 HTTPS Capture 抓包分析（2026-12-02）
-# 拦截数量: 13
+# 拦截数量: 15
 # 脚本数量: 1
 
 name: 汽水音乐去广告
 
-description: 汽水音乐去广告 0.4
+description: 汽水音乐去广告 0.5
 
 author: 豆豆大人
 
@@ -66,6 +66,20 @@ scriptings:
 - http_response:
     name: 汽水音乐开屏跳过
     match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/ads\/config(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
+    body_required: true
+    binary_body: false
+
+- http_response:
+    name: 汽水音乐奖励拉取
+    match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/retrieve(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
+    body_required: true
+    binary_body: false
+
+- http_response:
+    name: 汽水音乐奖励配置
+    match: ^https?:\/\/api5-lf\.qishui\.com\/luna\/advert\/incentive\/config(?:\?.*)?$
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/BDmusic/BDmusic.js
     body_required: true
     binary_body: false

@@ -26,6 +26,34 @@ export default async function (ctx) {
       return { body: JSON.stringify(o) };
     }
 
+    // 奖励拉取：每条广告时长归零
+    if (/\/luna\/advert\/incentive\/retrieve/.test(url)) {
+      let changed = false;
+      const m = o.ad_infos_map;
+      if (m && typeof m === "object") {
+        for (const k of Object.keys(m)) {
+          const g = m[k];
+          if (!g || !Array.isArray(g.ad_infos)) continue;
+          for (const ai of g.ad_infos) {
+            if (ai && typeof ai.launch_duration === "number" && ai.launch_duration !== 0) {
+              ai.launch_duration = 0;
+              changed = true;
+            }
+          }
+        }
+      }
+      if (!changed) return {};
+      return { body: JSON.stringify(o) };
+    }
+
+    // 奖励配置：时长归零
+    if (/\/luna\/advert\/incentive\/config/.test(url)) {
+      const f = o.feed_advert_config;
+      if (!f || typeof f.advert_duration !== "number" || f.advert_duration === 0) return {};
+      f.advert_duration = 0;
+      return { body: JSON.stringify(o) };
+    }
+
     // 广告配置：开屏清干净（只动 ad_type=1，奖励不动）
     if (/\/luna\/ads\/config/.test(url)) {
       let changed = false;
