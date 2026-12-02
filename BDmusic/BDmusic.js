@@ -67,8 +67,8 @@ export default async function (ctx) {
           if (!cfg || typeof cfg !== "object") continue;
           const scene = cfg.ad_supported_scene;
           if (!scene || scene.ad_type !== 1) continue;
-          if (typeof cfg.show_time_ms === "number" && cfg.show_time_ms !== 1) {
-            cfg.show_time_ms = 1;
+          if (typeof cfg.show_time_ms === "number" && cfg.show_time_ms !== 0) {
+            cfg.show_time_ms = 0;
             changed = true;
           }
           if (typeof cfg.cold_realtime_load_timeout_ms === "number" && cfg.cold_realtime_load_timeout_ms !== 100) {
