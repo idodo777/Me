@@ -1,0 +1,28 @@
+# 京东 CK 获取（Egern 版）
+#   原脚本：jd_ck_wsck.js（QuantumultX 版，用户提供）
+#   抓 JD_COOKIE（pt_pin + pt_key，mars.jd.com/log/sdk/v2 请求头 Cookie）
+#   抓 JD_WSCK（pin + wskey，api.m.jd.com/client.action 请求头 Cookie；
+#     pin 取 Cookie 里的 pin/pt_pin/pwdt_id，取不到再从请求体 userId 里取）
+#   多账号换行追加，相同账号按 pt_key/wskey 去重；wskey 先到、pin 后到时先暂存、拿到 pin 再合成
+#   只抓取 + 存 Egern + 通知，不自动同步、不发任何网络请求。
+#   抓到后在通知栏里看到完整凭证，手动发给 Muse，由 Muse 手动同步青龙。
+# 上游作者：用户提供，未署名
+# 更新时间：2026-12-07
+# 拦截数量：2（api.m.jd.com、mars.jd.com）
+# 脚本数量：1（jd-ck-wsck.js 京东 CK/WSCK 抓取）
+# 上游来源：无（用户直接发的文件，无上游链接）
+#!name=京东 CK 获取
+#!desc=抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「获取第 N 个账号成功」，手动发给 Muse 同步青龙 0.16
+#!author=用户提供，未署名
+#!homepage=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/JDwskey.sgmodule
+#!date=2026-12-07
+#!version=16
+#!arguments=抓取开关:1
+#!arguments-desc=抓取开关：1=打开京东 App 即抓 CK/WSCK（默认），0=关闭。抓到后通知栏里有完整凭证，复制了手动发给 Muse 同步青龙。
+
+[Script]
+京东 CK 获取 WSCK = type=http-request,pattern=^https?:\/\/api\.m\.jd\.com\/client\.action,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关={{{抓取开关}}}",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
+京东 CK 获取 Cookie = type=http-request,pattern=^https?:\/\/mars\.jd\.com\/log\/sdk\/v2,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关={{{抓取开关}}}",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, mars.jd.com
