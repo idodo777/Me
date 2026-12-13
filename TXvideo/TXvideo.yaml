@@ -5,7 +5,7 @@
 # 拦截数量: 2
 # 脚本数量: 5
 name: 腾讯视频净化
-description: 腾讯视频去广告 0.2
+description: 腾讯视频去广告 0.3
 author: ZenmoFeiShi
 homepage: https://github.com/idodo777/Me/tree/main/TXvideo
 rules:
@@ -19,35 +19,35 @@ scriptings:
 - http_request:
     name: 腾讯视频请求净化
     match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=2
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=3
     body_required: true
     max_size: 8388608
     binary_body: true
 - http_response:
     name: 腾讯视频响应净化
     match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=2
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=3
     body_required: true
     max_size: 8388608
     binary_body: true
 - http_response:
     name: 腾讯视频iacc净化
     match: ^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=2
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=3
     body_required: true
     max_size: 8388608
     binary_body: true
 - http_response:
     name: 腾讯视频AB配置净化
     match: ^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=2
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=3
     body_required: true
     max_size: 8388608
     binary_body: true
 - http_response:
     name: 腾讯视频rdelivery净化
     match: ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=2
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/TXvideo/TXvideo.js?v=3
     body_required: true
     max_size: 8388608
 mitm:
