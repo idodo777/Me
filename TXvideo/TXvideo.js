@@ -776,7 +776,7 @@ export default async function (ctx) {
       try { buf = await ctx.request.arrayBuffer(); } catch (e) { buf = null; }
       const b = __cleaner.toU8(buf);
       const r = b && b.length ? __cleaner.onTrpcRequest(b) : null;
-      return r ? { body: __cleaner.toBuf(r) } : {};
+      return r ? { body: r } : {};
     }
     if (host === "rdelivery.qq.com") {
       const s = await ctx.response.text();
@@ -792,7 +792,7 @@ export default async function (ctx) {
       else if (host === "iacc.qq.com") r = __cleaner.onJce(b);
       else if (host === "config.ab.qq.com" && url.split("?")[0].endsWith("/tab/GetTabRemoteConfig")) r = __cleaner.onAbConfig(b);
     }
-    return r ? { body: __cleaner.toBuf(r) } : {};
+    return r ? { body: r } : {};
   } catch (e) {
     return {};
   }
