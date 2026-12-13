@@ -761,9 +761,9 @@
     const isResp = typeof $response !== "undefined" && $response !== null;
     try {
       if (!isResp) {
-        const b = host === "i.video.qq.com" ? toU8($request.bodyBytes) : null;
+        const b = host === "i.video.qq.com" ? toU8($request.body) : null;
         const r = b && b.length ? onTrpcRequest(b) : null;
-        $done(r ? { bodyBytes: toBuf(r) } : {});
+        $done(r ? { body: r } : {});
         return;
       }
       if (host === "rdelivery.qq.com") {
@@ -772,14 +772,14 @@
         $done(o ? { body: o } : {});
         return;
       }
-      const b = toU8($response.bodyBytes);
+      const b = toU8($response.body);
       let r = null;
       if (b && b.length) {
         if (host === "i.video.qq.com") r = onTrpcResponse(b);
         else if (host === "iacc.qq.com") r = onJce(b);
         else if (host === "config.ab.qq.com" && url.split("?")[0].endsWith("/tab/GetTabRemoteConfig")) r = onAbConfig(b);
       }
-      $done(r ? { bodyBytes: toBuf(r) } : {});
+      $done(r ? { body: r } : {});
     } catch (e) {
       console.log("txvideo-ad-clean: " + e);
       $done({});
