@@ -769,6 +769,10 @@ export default async function (ctx) {
   try {
     const url = (ctx.request && ctx.request.url) || "";
     const host = (url.split("/")[2] || "").split(":")[0];
+    try {
+      const k = "txdbg_" + host + (ctx.response ? "_resp" : "_req");
+      if (!ctx.storage.get(k)) { ctx.storage.set(k, "1"); ctx.notify({ title: "腾讯视频净化", body: host + (ctx.response ? " 响应脚本已跑" : " 请求脚本已跑") }); }
+    } catch (e) {}
     if (!ctx.response) {
       // 请求侧：只有 i.video.qq.com 的 tRPC 请求体需要处理（广告方法名翻转）
       if (host !== "i.video.qq.com") return {};
