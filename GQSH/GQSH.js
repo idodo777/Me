@@ -1,26 +1,3 @@
-// Surge/Egern 兼容层：映射圈X的 $prefs/$notify/$task.fetch
-if (typeof $prefs === "undefined") {
-  globalThis.$prefs = {
-    valueForKey: function(k) { return $persistentStore.read(k); },
-    setValueForKey: function(v, k) { return $persistentStore.write(v, k); }
-  };
-}
-if (typeof $notify === "undefined") {
-  globalThis.$notify = function(t, s, b) { $notification.post(t, s || "", b || ""); };
-}
-if (typeof $task === "undefined") {
-  globalThis.$task = {
-    fetch: function(o) {
-      return new Promise(function(resolve, reject) {
-        var method = (o.method || "GET").toLowerCase();
-        $httpClient[method]({ url: o.url, headers: o.headers || {}, body: o.body }, function(err, resp, data) {
-          if (err) return reject(err);
-          resolve({ statusCode: resp.status, headers: resp.headers, body: data });
-        });
-      });
-    }
-  };
-}
 //2026/12/13  02:03
 /*
 @Name：锅圈食汇
