@@ -163,7 +163,12 @@ function getCookie() {
         $.setjson(saved, CK_KEY);
         if (ckChanged) $.setdata(String(Date.now()), "qqmusic_ck"); // Cookie 抓取时间(变了才记),签到战报显示 Cookie 已用几天（上游 2026-12-11）
         $.setdata("", "qqmusic_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
+        // 15秒节流:同一凭证15秒内只通知一次
+        const _fp = uin + "|" + authst; let _h = 0; for (let i = 0; i < _fp.length; i++) _h = ((_h << 5) - _h + _fp.charCodeAt(i)) | 0;
+        const _tsKey = "qqmusic_ck_notify_" + (_h >>> 0); const _now = Date.now(); const _last = Number($.getdata(_tsKey) || 0);
+        if (_now - _last >= 15000) { $.setdata(String(_now), _tsKey);
         $.msg($.name, "✅ QQ音乐 Cookie 获取成功", `uin: ${uin}\nauthst: ${authst}\nrefresh_key: ${saved.refresh_key}\nlogin_type: ${login_type}\n点开通知长按复制整段发给豆豆同步青龙`);
+        } else $.log("[INFO] 15秒内已通知过同一凭证,跳过通知");
         $.log(`[INFO] 已保存 (loginType=${login_type}, refresh_key=${saved.refresh_key ? "有" : "无"}, 金币活动${saved.coin_act_id ? "已识别" : "用默认值"})`);
     } catch (e) {
         $.log(`[ERROR] 抓取异常: ${e}`);

@@ -1,4 +1,4 @@
-// 京东 CK 获取（Egern 版）0.17
+// 京东 CK 获取（Egern 版）0.18
 // 原脚本：jd_ck_wsck.js（QuantumultX 版，用户提供，未署名）
 // 抓 JD_COOKIE（pt_pin + pt_key）与 JD_WSCK（pin + wskey），只抓取 + 存 Egern + 通知
 // 不自动同步、不发任何网络请求。抓到后手动发给 Muse，由 Muse 手动同步青龙。
@@ -92,14 +92,18 @@ async function main(ctx) {
     const list = getList(varName);
     const key = getCookieVal(entry, keyName);
     if (!key) return false;
+    let exists = false;
     for (const item of list) {
-      if (getCookieVal(item, keyName) === key) {
-        log(title + " 已存在，跳过");
-        return false;
-      }
+      if (getCookieVal(item, keyName) === key) { exists = true; break; }
     }
-    list.push(entry);
-    setList(varName, list);
+    if (!exists) { list.push(entry); setList(varName, list); }
+    // 15秒节流:同一凭证15秒内只通知一次
+    let _h = 0; const _fp = varName + "|" + key;
+    for (let i = 0; i < _fp.length; i++) _h = ((_h << 5) - _h + _fp.charCodeAt(i)) | 0;
+    const _tsKey = "jd_ck_notify_" + (_h >>> 0);
+    const _now = Date.now(); const _last = Number(getData(_tsKey) || 0);
+    if (_now - _last < 15000) { log(title + " 15秒内已通知过同一凭证，跳过"); return !exists; }
+    setData(String(_now), _tsKey);
     try {
       ctx.notify({ title: title, subtitle: "✅ " + title + " 获取成功", body: desc + "\n点开通知长按复制整段发给豆豆同步青龙" });
     } catch (e) {}
