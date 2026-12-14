@@ -1,4 +1,4 @@
-// 京东 CK 获取（Egern 版）0.16
+// 京东 CK 获取（Egern 版）0.17
 // 原脚本：jd_ck_wsck.js（QuantumultX 版，用户提供，未署名）
 // 抓 JD_COOKIE（pt_pin + pt_key）与 JD_WSCK（pin + wskey），只抓取 + 存 Egern + 通知
 // 不自动同步、不发任何网络请求。抓到后手动发给 Muse，由 Muse 手动同步青龙。
@@ -101,7 +101,7 @@ async function main(ctx) {
     list.push(entry);
     setList(varName, list);
     try {
-      ctx.notify({ title: title, subtitle: "获取第" + list.length + "个账号成功", body: desc });
+      ctx.notify({ title: title, subtitle: "✅ " + title + " 获取成功", body: desc + "\n点开通知长按复制整段发给豆豆同步青龙" });
     } catch (e) {}
     log("成功抓取: " + entry);
     return true;
@@ -155,7 +155,7 @@ async function main(ctx) {
   if (wskey) {
     if (pin) {
       appendAccount(VAR_WSCK, "wskey", "pin=" + pin + ";wskey=" + wskey + ";",
-        "京东WSCK", "pin: " + pin + "\nwskey: " + wskey);
+        "京东 WSCK", "pin: " + pin + "\nwskey: " + wskey);
     } else {
       // 暂时没拿到 pin，先存起来，等后面请求拿到 pin 再合成
       const stash = getList(TMP_WSKEY);
@@ -172,7 +172,7 @@ async function main(ctx) {
   const ptPin = getCookieVal(cookie, "pt_pin");
   if (ptKey && ptPin) {
     appendAccount(VAR_COOKIE, "pt_key", "pt_pin=" + ptPin + ";pt_key=" + ptKey + ";",
-      "京东Cookie", "pt_pin: " + ptPin + "\npt_key: " + ptKey);
+      "京东 Cookie", "pt_pin: " + ptPin + "\npt_key: " + ptKey);
     if (!pin) pin = ptPin;
   }
 
@@ -184,7 +184,7 @@ async function main(ctx) {
       let changed = false;
       for (const w of stash) {
         if (appendAccount(VAR_WSCK, "wskey", "pin=" + finalPin + ";wskey=" + w + ";",
-          "京东WSCK", "pin: " + finalPin + "\nwskey: " + w)) {
+          "京东 WSCK", "pin: " + finalPin + "\nwskey: " + w)) {
           changed = true;
         }
       }
