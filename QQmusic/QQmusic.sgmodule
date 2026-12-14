@@ -1,5 +1,5 @@
 #!name=QQ音乐签到
-#!desc=QQ音乐签到 0.10
+#!desc=QQ音乐签到 0.11
 #!author=MaYIHEI
 #!homepage=https://github.com/idodo777/Me/tree/main/QQmusic
 #!system=ios
@@ -34,5 +34,5 @@
 hostname = %APPEND% u6.y.qq.com
 
 [Script]
-QQ音乐Cookie = type=http-request, pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg\?.*(EveryDaySignLvzScore|GetSignInSummary), script-path=https://raw.githubusercontent.com/idodo777/Me/main/QQmusic/QQmusic-surge.js?v=10, requires-body=true, timeout=30, argument=GETCK={{{GETCK}}}&LVZ={{{LVZ}}}&COIN={{{COIN}}}
-QQ音乐每日任务 = type=cron, cron="30 7 * * *", script-path=https://raw.githubusercontent.com/idodo777/Me/main/QQmusic/QQmusic-surge.js?v=10, wake-system=true, timeout=60, argument=GETCK={{{GETCK}}}&LVZ={{{LVZ}}}&COIN={{{COIN}}}
+QQ音乐Cookie = type=http-request, pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg\?.*(EveryDaySignLvzScore|GetSignInSummary), script-path=https://raw.githubusercontent.com/idodo777/Me/main/QQmusic/QQmusic-surge.js?v=11, requires-body=true, timeout=30, argument=GETCK={{{GETCK}}}&LVZ={{{LVZ}}}&COIN={{{COIN}}}
+QQ音乐每日任务 = type=cron, cron="30 7 * * *", script-path=https://raw.githubusercontent.com/idodo777/Me/main/QQmusic/QQmusic-surge.js?v=11, wake-system=true, timeout=60, argument=GETCK={{{GETCK}}}&LVZ={{{LVZ}}}&COIN={{{COIN}}}

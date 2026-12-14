@@ -80,10 +80,23 @@ export default async function (ctx) {
 const $ = new Env("QQ音乐");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge = typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "string" ? /(^|&)merge=true(&|$)/.test($argument) : typeof $argument === "object" && !!$argument && $argument.merge === true; // Surge 传字符串,Loon 传对象（上游 2026-12-11）
+// 签到明细:签到时把要弹的通知原文存进 qqmusic_detail(一次运行弹多条就拼在一起),签到战报点开时显示;抓 Cookie 时不存;再跑只得到「今日已签」时战报仍显示上次的明细（上游 2026-12-11）
+{
+    const post = $.msg.bind($), sent = [], run = Date.now(), capture = typeof $request !== "undefined" && !/^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+    $.msg = (t = "", s = "", b = "", ...o) => {
+        if (!capture) {
+            sent.push([s, b].filter(Boolean).join("\n"));
+            const get = (k) => { try { return JSON.parse($.getdata(k) || "null"); } catch (e) { return null; } };
+            const old = get("qqmusic_detail"), st = get("qqmusic_status");
+            const prev = old && old.r !== run ? (st && st.t >= (old.r || 0) ? { t: old.t, r: old.r, text: old.text } : old.prev) : old && old.prev;
+            $.setdata(JSON.stringify({ t: Date.now(), r: run, text: sent.join("\n\n").slice(0, 4000), prev }), "qqmusic_detail");
+        }
+        return $.merge ? console.log([t, s, b].filter((x) => typeof x === "string" && x).join("\n")) : post(t, s, b, ...o);
+    };
+}
 
-const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
+const SCRIPT_VERSION = "2026-12-11.r2"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 const CK_KEY = "qqmusic_data"; // { uin, authst, refresh_key, login_type, coin_act_id, coin_scene_id, ts }
@@ -125,7 +138,9 @@ function getCookie() {
         // tmeLoginType 区分登录方式(1=QQ / 2=微信等),续期 comm 要带对
         const login_type = (/tmeLoginType=([^;]+)/.exec(cookie) || [])[1] || "1";
         if (!authst || !uin) {
-            $.log("[WARN] Cookie 缺 qm_keyst / uin,跳过(可能未登录)");
+            const miss = [!authst && "qm_keyst", !uin && "uin"].filter(Boolean).join("、");
+            $.log(`[WARN] Cookie 缺 ${miss},跳过 (tmeLoginType=${login_type})`);
+            $.msg($.name, "⚠️ QQ音乐 Cookie 未获取", `请求里缺 ${miss}(登录方式 tmeLoginType=${login_type}),确认 App 已登录后重进页面;仍不行请截图反馈`);
             return;
         }
         if (!refresh_key) {
@@ -144,7 +159,9 @@ function getCookie() {
             coin_scene_id: coin.sceneID || old.coin_scene_id || "",
             ts: Date.now(),
         };
+        const ckChanged = (old.refresh_key || old.authst) !== (refresh_key || authst);
         $.setjson(saved, CK_KEY);
+        if (ckChanged) $.setdata(String(Date.now()), "qqmusic_ck"); // Cookie 抓取时间(变了才记),签到战报显示 Cookie 已用几天（上游 2026-12-11）
         $.setdata("", "qqmusic_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
         $.msg($.name, "✅ QQ音乐 Cookie 获取成功", `uin: ${uin}\nauthst: ${authst}\nrefresh_key: ${saved.refresh_key}\nlogin_type: ${login_type}\n点开通知长按复制整段发给豆豆同步青龙`);
         $.log(`[INFO] 已保存 (loginType=${login_type}, refresh_key=${saved.refresh_key ? "有" : "无"}, 金币活动${saved.coin_act_id ? "已识别" : "用默认值"})`);
@@ -1655,7 +1672,9 @@ async function sendMsg(message) {
             $.log(`\n${$.name}\n${message}`);
         }
     } else {
-        $.msg($.name, "", message);
+        const lines = message.split("\n");
+        const n = (re) => lines.filter((l) => re.test(l)).length;
+        $.msg($.name, n(/^🚫/) ? "🚫 需要重新抓取" : n(/^❌/) ? `❌ ${n(/^❌/)} 项失败` : n(/^⚠️/) ? `⚠️ ${n(/^⚠️/)} 项没完成` : "✅ 完成", message);
     }
 }
 
