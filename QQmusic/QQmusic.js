@@ -146,7 +146,7 @@ function getCookie() {
         };
         $.setjson(saved, CK_KEY);
         $.setdata("", "qqmusic_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
-        $.msg($.name, "✅ QQ音乐 Cookie 获取成功", "可关闭抓包,主脚本会自动续期并签到");
+        $.msg($.name, "✅ QQ音乐 Cookie 获取成功", `uin: ${uin}\nauthst: ${authst}\nrefresh_key: ${saved.refresh_key}\nlogin_type: ${login_type}\n点开通知长按复制整段发给豆豆同步青龙`);
         $.log(`[INFO] 已保存 (loginType=${login_type}, refresh_key=${saved.refresh_key ? "有" : "无"}, 金币活动${saved.coin_act_id ? "已识别" : "用默认值"})`);
     } catch (e) {
         $.log(`[ERROR] 抓取异常: ${e}`);
