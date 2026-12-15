@@ -1,8 +1,10 @@
-// 京东 CK 获取（Egern 版）0.18
+// 京东 CK 获取（Egern 版）0.19
 // 原脚本：jd_ck_wsck.js（QuantumultX 版，用户提供，未署名）
 // 抓 JD_COOKIE（pt_pin + pt_key）与 JD_WSCK（pin + wskey），只抓取 + 存 Egern + 通知
 // 不自动同步、不发任何网络请求。抓到后手动发给 Muse，由 Muse 手动同步青龙。
-// 用法：打开京东 App「我的」下拉刷新，点首页下拉刷新，多试几次；WSCK 难抓
+// 用法：点京东 App「我的」下拉刷新才抓。只认我的页 newUserInfo 新返回的登录态
+//   （响应体 userInfoSns.pin 校验通过）才捕获；退出/未登录的残留 Cookie 不抓。
+//   mars 的 pt_key 只在我的页校验通过后 120 秒内、且 pt_pin 与登录 pin 一致时抓。
 // 存储：ctx.storage（Egern 官方持久化接口）。ctx.env 是只读入参，脚本写不回去，
 //   故凭证存在 storage 里；每抓到一个新账号，通知栏里给完整凭证，复制了发给 Muse。
 // 键：JD_COOKIE / JD_WSCK（多账号换行拼串，与原脚本同一格式）
@@ -11,7 +13,7 @@
 //   须 .sgmodule 里 requires-body=1；只在 Cookie 里没 pin 且是 client.action 请求时才读体。
 //   若 pin 仍为空：Cookie 里通常有 pt_pin 可兜底；实在没有时，多刷几次京东 App 再抓。
 // 上游作者：用户提供，未署名
-// 更新时间：2026-12-07
+// 更新时间：2026-12-15
 // 拦截数量：2（api.m.jd.com、mars.jd.com）
 // 脚本数量：1
 // 上游来源：无（用户直接发的文件，无上游链接）
@@ -110,26 +112,6 @@ async function main(ctx) {
     log("成功抓取: " + entry);
     return true;
   }
-  async function getBodyPin() {
-    let body = "";
-    try {
-      if (ctx.request && typeof ctx.request.text === "function") body = (await ctx.request.text()) || "";
-    } catch (e) {}
-    if (!body) return "";
-    let text = body;
-    try {
-      text = decodeURIComponent(body);
-    } catch (e) {}
-    const enc = (v) => (v && v.indexOf("%") > -1 ? v : encodeURIComponent(v));
-    let m = text.match(/"userId"\s*:\s*"([^"]+)"/);
-    if (m) return enc(m[1]);
-    m = body.match(/(?:^|&)userId=([^&]+)/);
-    if (m) return enc(m[1]);
-    m = text.match(/(?:^|[?&])pin=([^&]+)/);
-    if (m) return enc(m[1]);
-    return "";
-  }
-
   let cookie = "";
   try {
     const h = ctx.request.headers;
@@ -141,58 +123,62 @@ async function main(ctx) {
   if (!cookie) return;
 
   const url = String((ctx.request && ctx.request.url) || "");
-  const isClientAction = url.indexOf("api.m.jd.com/client.action") !== -1;
+  const isMyPage = url.indexOf("api.m.jd.com/client.action") !== -1 && /[?&]functionId=newUserInfo(?:&|$)/.test(url);
+  const isMars = url.indexOf("mars.jd.com/log/sdk/v2") !== -1;
+  if (!isMyPage && !isMars) return;
 
-  // 1) 取 pin：Cookie 里优先，其次从请求体 userId 里取
-  let pin =
-    getCookieVal(cookie, "pin") ||
-    getCookieVal(cookie, "pt_pin") ||
-    getCookieVal(cookie, "pwdt_id") ||
-    "";
-  if (!pin && isClientAction) pin = await getBodyPin();
-  if (pin) {
-    if ((getData(TMP_PIN) || "") !== pin) setData(pin, TMP_PIN);
-  }
+  const VALID_TS = "jd_ck_my_valid_ts";
+  const VALID_PIN = "jd_ck_my_valid_pin";
+  let pin = "";
 
-  // 2) 取 wskey → JD_WSCK
-  const wskey = getCookieVal(cookie, "wskey");
-  if (wskey) {
-    if (pin) {
-      appendAccount(VAR_WSCK, "wskey", "pin=" + pin + ";wskey=" + wskey + ";",
-        "京东 WSCK", "pin: " + pin + "\nwskey: " + wskey);
-    } else {
-      // 暂时没拿到 pin，先存起来，等后面请求拿到 pin 再合成
-      const stash = getList(TMP_WSKEY);
-      if (stash.indexOf(wskey) === -1) {
-        stash.push(wskey);
-        setList(TMP_WSKEY, stash);
-        log("暂未取到 pin，已暂存 wskey");
-      }
+  if (isMyPage) {
+    // 只认我的页这次新返回的登录态：响应体没有 userInfoSns.pin = 未登录/已退出，
+    // 请求头里残留的旧 wskey 一律不抓，并清掉之前的校验标记。
+    let snsPin = "";
+    try {
+      const body = JSON.parse((await ctx.response.text()) || "{}");
+      const sns = body && body.userInfoSns ? body.userInfoSns : null;
+      if (sns) snsPin = sns.pin || sns.unickName || "";
+    } catch (e) {}
+    if (!snsPin) {
+      setData("", VALID_TS);
+      setData("", VALID_PIN);
+      setData("", TMP_WSKEY);
+      log("我的页未返回登录态，残留凭证不抓");
+      return;
+    }
+    try { pin = decodeURIComponent(snsPin); } catch (e) { pin = snsPin; }
+    setData(String(Date.now()), VALID_TS);
+    setData(pin, VALID_PIN);
+    setData("", TMP_WSKEY);
+  } else {
+    // mars 日志请求本身不证明登录态：只在我的页刚校验通过后短窗口内才抓 pt_key
+    const ts = Number(getData(VALID_TS) || 0);
+    pin = getData(VALID_PIN) || "";
+    if (!pin || Date.now() - ts > 120000) {
+      log("未经我的页登录校验，mars 残留凭证不抓");
+      return;
     }
   }
 
-  // 3) 取 pt_pin / pt_key → JD_COOKIE
+  // 取本次请求头里的新凭证（不合成、不复用暂存的旧 wskey）
+  const wskey = getCookieVal(cookie, "wskey");
+  if (wskey && pin) {
+    appendAccount(VAR_WSCK, "wskey", "pin=" + encodeURIComponent(pin) + ";wskey=" + wskey + ";",
+      "京东 WSCK", "pin: " + pin + "\nwskey: " + wskey);
+  }
+
   const ptKey = getCookieVal(cookie, "pt_key");
   const ptPin = getCookieVal(cookie, "pt_pin");
   if (ptKey && ptPin) {
-    appendAccount(VAR_COOKIE, "pt_key", "pt_pin=" + ptPin + ";pt_key=" + ptKey + ";",
-      "京东 Cookie", "pt_pin: " + ptPin + "\npt_key: " + ptKey);
-    if (!pin) pin = ptPin;
-  }
-
-  // 4) 若之前暂存过 wskey，现在有 pin 了，合成并写入 JD_WSCK
-  const finalPin = pin || getData(TMP_PIN) || "";
-  if (finalPin) {
-    const stash = getList(TMP_WSKEY);
-    if (stash.length) {
-      let changed = false;
-      for (const w of stash) {
-        if (appendAccount(VAR_WSCK, "wskey", "pin=" + finalPin + ";wskey=" + w + ";",
-          "京东 WSCK", "pin: " + finalPin + "\nwskey: " + w)) {
-          changed = true;
-        }
-      }
-      if (changed) setData("", TMP_WSKEY);
+    let ptPinDec = ptPin;
+    try { ptPinDec = decodeURIComponent(ptPin); } catch (e) {}
+    if (ptPinDec === pin) {
+      appendAccount(VAR_COOKIE, "pt_key", "pt_pin=" + ptPin + ";pt_key=" + ptKey + ";",
+        "京东 Cookie", "pt_pin: " + ptPin + "\npt_key: " + ptKey);
+    } else {
+      log("pt_pin 与我的页登录 pin 不一致，不抓");
     }
   }
+
 }
