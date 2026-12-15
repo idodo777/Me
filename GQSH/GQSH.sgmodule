@@ -1,10 +1,10 @@
 #!name=锅圈食汇签到
-#!desc=锅圈签到与积分任务 0.1
+#!desc=锅圈签到与积分任务 0.2
 #!author=ZenmoFeiShi
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 
 [Script]
-锅圈凭证捕获 = type=http-request, pattern=^https://apigw\.zzgqsh\.com/mapp/req/customer\.(signInList|taskGroup), script-path=https://raw.githubusercontent.com/idodo777/Me/main/GQSH/GQSH-surge.js, requires-body=false, timeout=30
+锅圈凭证捕获 = type=http-request, pattern=^https://apigw\.zzgqsh\.com/mapp/req/customer\., script-path=https://raw.githubusercontent.com/idodo777/Me/main/GQSH/GQSH-surge.js, requires-body=false, timeout=30
 锅圈签到与积分任务 = type=cron, cronexp="20 8 * * *", script-path=https://raw.githubusercontent.com/idodo777/Me/main/GQSH/GQSH-surge.js, timeout=120, wake-system=1
 
 [MITM]

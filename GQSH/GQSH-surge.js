@@ -1,4 +1,6 @@
-// Surge/Egern 兼容层：映射圈X的 $prefs/$notify/$task.fetch
+// Surge/Egern 兼容层：映射圈X的 $prefs/$notify/$task.fetch/$done
+// 原版 CryptoJS 为 UMD(this) 写法，Egern 模块顶层 this 为 undefined 会抛错，
+// 故原版整体包在 .call(globalThis) 里执行，原版一字未改。
 if (typeof $prefs === "undefined") {
   globalThis.$prefs = {
     valueForKey: function(k) { return $persistentStore.read(k); },
@@ -21,6 +23,8 @@ if (typeof $task === "undefined") {
     }
   };
 }
+if (typeof $done === "undefined") { globalThis.$done = function() {}; }
+(function() {
 //2026/12/13  02:03
 /*
 @Name：锅圈食汇
@@ -254,3 +258,5 @@ function gqMain() {
 }
 gqMain();
 
+
+}).call(globalThis);
