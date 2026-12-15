@@ -1,7 +1,7 @@
 // QQ音乐签到（Egern 移植版）
 // 原作: MaYIHEI
 // 上游来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js
-// 上游更新日期: 2026-10-28
+// 上游更新日期: 2026-12-11
 // 移植说明: 上游脚本逻辑原样保留，仅在外层把 Surge 环境 API（$request/$persistentStore/$httpClient/$notification/$done）桥接到 Egern ctx。
 // 桥接层给未指定 timeout 的请求默认 8 秒超时（Egern schedule 脚本不认 timeout 字段），
 // 单个慢请求失败后脚本正常收尾、下一分钟的 cron 再重试，不再整次被掐。
