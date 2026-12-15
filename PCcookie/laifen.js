@@ -1,113 +1,80 @@
-// laifen · Cookie 抓取（Egern 移植版）
-// 原作: MaYIHEI
-// 上游来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js
-// 上游更新日期: 2026-10-28
-// 移植说明: 上游脚本逻辑原样保留，仅在外层把 Surge 环境 API 桥接到 Egern ctx。
-export default async function (ctx) {
-  if (!(ctx.env && ctx.env.LAIFEN === "true")) return {}; // 本应用开关：在模块设置页打开后才抓取
+/**
+ * 徕芬 · 徕芬 App「会员签到」每日签到领积分
+ *
+ * 抓取:打开徕芬 App →「我的」页,自动抓登录 Cookie
+ * 签到:cron 定时自动签到(Cookie 每次签到自动续期)
+ *
+ * @Author: MaYIHEI <https://github.com/MaYIHEI/paperclip>
+ * @Channel: Telegram 频道 https://t.me/mayihei
+ * @Updated: 2026-12-11
+ *
+ * ===== Loon =====
+ * [MITM]
+ * hostname = app-gw.shuye.com
+ * [Script]
+ * request if ${url} ~= /^https:\/\/app-gw\.shuye\.com\/member\/user\/profile/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js") with tag="徕芬 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png"
+ * cron "40 8 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js") with tag="徕芬签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png"
+ *
+ * ===== Surge =====
+ * [MITM]
+ * hostname = %APPEND% app-gw.shuye.com
+ * [Script]
+ * 徕芬 Cookie = type=http-request,pattern=^https:\/\/app-gw\.shuye\.com\/member\/user\/profile,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png
+ * 徕芬签到 = type=cron,cronexp=40 8 * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png
+ *
+ * ===== Quantumult X =====
+ * [MITM]
+ * hostname = app-gw.shuye.com
+ * [rewrite_local]
+ * ^https:\/\/app-gw\.shuye\.com\/member\/user\/profile url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js
+ * [task_local]
+ * 40 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js, tag=徕芬签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/laifen.png, enabled=true
+ *
+ * ===== Stash =====
+ * cron:
+ *   script:
+ *     - name: 徕芬签到
+ *       cron: '40 8 * * *'
+ *       timeout: 60
+ * http:
+ *   mitm:
+ *     - "app-gw.shuye.com"
+ *   script:
+ *     - match: ^https:\/\/app-gw\.shuye\.com\/member\/user\/profile
+ *       name: 徕芬 Cookie
+ *       type: request
+ *       require-body: false
+ * script-providers:
+ *   徕芬签到:
+ *     url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js
+ *     interval: 86400
+ */
 
-  // ---------- 环境桥 ----------
-  let __request, __response;
-  if (ctx.request) {
-    const __headers = {};
-    const __names = new Set(["cookie", "user-agent", "referer", "content-type", "host", "accept", "accept-language", "x-lf-channel", "authorization", "token"]);
-    try { if (typeof ctx.request.headers.forEach === "function") ctx.request.headers.forEach((v, k) => __names.add(String(k).toLowerCase())); } catch (e) {}
-    for (const __n of __names) {
-      try {
-        const __all = typeof ctx.request.headers.getAll === "function" ? ctx.request.headers.getAll(__n) : null;
-        if (__all && __all.length > 1) __headers[__n] = __all;
-        else { const __v = ctx.request.headers.get(__n); if (__v != null) __headers[__n] = __v; }
-      } catch (e) {}
-    }
-    let __body = "";
-    try { __body = await ctx.request.text(); } catch (e) {}
-    __request = { url: ctx.request.url, method: ctx.request.method, headers: __headers, body: __body };
-  }
-  if (ctx.response) {
-    const __rh = {};
-    try { if (typeof ctx.response.headers.forEach === "function") ctx.response.headers.forEach((v, k) => { __rh[String(k).toLowerCase()] = v; }); } catch (e) {}
-    let __rbody = "";
-    try { __rbody = await ctx.response.text(); } catch (e) {}
-    __response = { status: ctx.response.status, statusCode: ctx.response.status, headers: __rh, body: __rbody };
-  }
-  const __mk = (method) => (opts, cb) => {
-    (async () => {
-      try {
-        const __o = typeof opts === "string" ? { url: opts } : (opts || {});
-        const __init = { headers: __o.headers || {}, timeout: __o.timeout };
-        let __resp;
-        if (method === "GET") __resp = await ctx.http.get(__o.url, __init);
-        else if (method === "POST") __resp = await ctx.http.post(__o.url, { ...__init, body: __o.body });
-        else if (method === "PUT") __resp = await ctx.http.put(__o.url, { ...__init, body: __o.body });
-        else if (method === "DELETE") __resp = await ctx.http.delete(__o.url, __init);
-        else if (method === "PATCH") __resp = await ctx.http.patch(__o.url, { ...__init, body: __o.body });
-        else if (method === "HEAD") __resp = await ctx.http.head(__o.url, __init);
-        else __resp = await ctx.http.options(__o.url, __init);
-        const __text = await __resp.text();
-        const __hh = {};
-        try { if (__resp.headers && typeof __resp.headers.forEach === "function") __resp.headers.forEach((v, k) => { __hh[k] = v; }); } catch (e) {}
-        const __r = { status: __resp.status, statusCode: __resp.status, headers: __hh, body: __text };
-        cb(null, __r, __text);
-      } catch (e) {
-        cb(e && e.message ? e.message : String(e), null, null);
-      }
-    })();
-  };
-  globalThis.$httpClient = { get: __mk("GET"), post: __mk("POST"), put: __mk("PUT"), delete: __mk("DELETE"), head: __mk("HEAD"), options: __mk("OPTIONS"), patch: __mk("PATCH") };
-  // ---------- CK 同步：抓到即上传青龙接收器 ----------
-  const __CK_APP = "laifen";
-  const __CK_NAME = "徕芬";
-  const __CK_SYNC_URL = (ctx.env && ctx.env.CK_SYNC_URL ? String(ctx.env.CK_SYNC_URL) : "").replace(/\/+$/, "");
-  const __CK_TOKEN = (ctx.env && ctx.env.CK_SYNC_TOKEN) ? String(ctx.env.CK_SYNC_TOKEN) : "";
-  function __ckNotify(t, b) { try { ctx.notify({ title: t, body: b }); } catch (e) {} }
-  function __ckUpload(v, k) {
-    try {
-      const __val = v == null ? "" : String(v);
-      if (__val.length < 16) return;
-      const __key = String(k || "");
-      const __kl = __key.toLowerCase();
-      if (__kl.indexOf("status") !== -1 || __kl.indexOf("registry") !== -1 || __kl.indexOf("checkin") !== -1) return;
-      if (!__CK_SYNC_URL || !__CK_TOKEN) { __ckNotify(__CK_NAME + " CK未上传", "没填同步服务器地址或口令，在模块设置里填 CK_SYNC_URL / CK_SYNC_TOKEN"); return; }
-      let __old = null;
-      try { __old = ctx.storage.get("__ck_sent_" + __key); } catch (e) {}
-      if (__old === __val) { __ckNotify(__CK_NAME + " CK已是最新", "CK 未变，无需重复上传"); return; }
-      try { ctx.storage.set("__ck_sent_" + __key, __val); } catch (e) {}
-      ctx.http.post(__CK_SYNC_URL + "/ck", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: __CK_TOKEN, app: __CK_APP, key: __key, value: __val }) })
-        .then(function (__resp) { return (__resp && typeof __resp.text === "function") ? __resp.text() : ""; })
-        .then(function (__text) {
-          var __ok = false, __err = "";
-          try { var __d = JSON.parse(__text || ""); __ok = !!(__d && __d.ok); __err = (__d && __d.error) ? String(__d.error) : ""; } catch (e) { __err = "返回无法解析"; }
-          if (__ok) __ckNotify(__CK_NAME + " CK捕获成功", "已上传青龙");
-          else __ckNotify(__CK_NAME + " CK捕获失败", "服务器返回：" + (__err || "未知错误"));
-        })
-        .catch(function (e) { __ckNotify(__CK_NAME + " CK捕获失败", "连不上服务器：" + (e && e.message ? e.message : String(e))); });
-    } catch (e) {}
-  }
-  globalThis.$persistentStore = {
-    read: (k) => { try { const v = ctx.storage.get(k); return v == null ? null : v; } catch (e) { return null; } },
-    write: (v, k) => { let __ok = false; try { ctx.storage.set(k, v == null ? "" : String(v)); __ok = true; } catch (e) { __ok = false; } try { __ckUpload(v, k); } catch (e) {} return __ok; },
-  };
-  globalThis.$notification = { post: (t, s, b) => { try { ctx.notify({ title: t == null ? "" : String(t), subtitle: s ? String(s) : undefined, body: b == null ? "" : String(b) }); } catch (e) {} } };
-  globalThis.$environment = { "surge-version": "5.20.0" };
-  globalThis.$argument = {};
-  globalThis.$request = __request;
-  globalThis.$response = __response;
-  let __finish;
-  const __donePromise = new Promise((r) => { __finish = r; });
-  globalThis.$done = () => { try { __finish(); } catch (e) {} };
-
-  // ---------- 上游脚本（原样） ----------
 const $ = new Env("徕芬");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge = typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "string" ? /(^|&)merge=true(&|$)/.test($argument) : typeof $argument === "object" && !!$argument && $argument.merge === true; // Surge 传字符串,Loon 传对象
+// 签到明细:签到时把要弹的通知原文存进 laifen_detail(一次运行弹多条就拼在一起),签到战报点开时显示;抓 Cookie 时不存;再跑只得到「今日已签」时战报仍显示上次的明细
+{
+    const post = $.msg.bind($), sent = [], run = Date.now(), capture = typeof $request !== "undefined" && !/^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+    $.msg = (t = "", s = "", b = "", ...o) => {
+        if (!capture) {
+            sent.push([s, b].filter(Boolean).join("\n"));
+            const get = (k) => { try { return JSON.parse($.getdata(k) || "null"); } catch (e) { return null; } };
+            const old = get("laifen_detail"), st = get("laifen_status");
+            // 上一次运行的明细留作 prev:再跑一次只得到「今日已签」、状态保留了上次的奖励时,战报显示 prev
+            const prev = old && old.r !== run ? (st && st.t >= (old.r || 0) ? { t: old.t, r: old.r, text: old.text } : old.prev) : old && old.prev;
+            $.setdata(JSON.stringify({ t: Date.now(), r: run, text: sent.join("\n\n").slice(0, 4000), prev }), "laifen_detail");
+        }
+        return $.merge ? console.log([t, s, b].filter((x) => typeof x === "string" && x).join("\n")) : post(t, s, b, ...o);
+    };
+}
 
 // 补签入口:请求 http://1.1.1.1/checkin/laifen 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
 const CHECKIN_RUN = typeof $request !== "undefined" && /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
 if (CHECKIN_RUN) { const end = $.done.bind($); $.done = () => end({ response: { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" }, body: $.getdata("laifen_status") || "{}" } }); }
 
-const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
+const SCRIPT_VERSION = "2026-12-11.r2"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 const CK_KEY = "laifen_data";
@@ -162,6 +129,7 @@ function getCookie() {
     }
     $.setdata("", STATUS_KEY); // 新 Cookie 待签到验证,先撤掉旧的结果
     $.msg($.name, "✅ 徕芬 Cookie 获取成功", `token: ${mask(ck.authorization.replace(/^Bearer\s+/i, ""))}`);
+    $.setdata(String(Date.now()), "laifen_ck"); // Cookie 抓取时间(变了才记),签到战报显示 Cookie 已用几天
 }
 
 // ─── 签到 ────────────────────────────────────────────────────────────────────
@@ -354,10 +322,4 @@ function Env(s) {
         }
     };
     this.done = (v = {}) => { if (typeof $done !== 'undefined') $done(v); };
-}
-
-
-  // ---------- 等待上游收尾 ----------
-  await __donePromise;
-  return {};
 }
