@@ -3,15 +3,17 @@
 // 上游来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js
 // 上游更新日期: 2026-12-11
 // 移植说明: 上游脚本逻辑原样保留，仅在外层把 Surge 环境 API（$request/$persistentStore/$httpClient/$notification/$done）桥接到 Egern ctx。
-// 桥接层给未指定 timeout 的请求默认 8 秒超时（Egern schedule 脚本不认 timeout 字段），
-// 单个慢请求失败后脚本正常收尾、下一分钟的 cron 再重试，不再整次被掐。
+// Egern schedule 脚本总时限 10 秒且不认 timeout 字段：桥接层按整次 9 秒预算给每个请求分配时限
+// （单请求最多 3.5 秒、越接近预算越短），绿钻与金币并行跑，慢请求失败后脚本也能在被掐前收尾通知。
+// LVZ/COIN 全关时 checkin() 直接跳过、不发任何请求（2026-12-16 07:30 超时即串行多请求撞满 10 秒）。
 // LVZ/COIN 开关在桥接区同步写进 ctx.storage（键 qqmusic_task_lvz/coin），上游 taskOff(key) 原样读 storage 生效；
 // LVZ/COIN 关时 checkin() 跳过对应签到函数（refreshKey 照常跑，供其他签到用）。
 // taskOff() 优先直读 ctx.env（字符串/布尔都认），桥接区也归一化布尔再写 storage。
 // 注意：每日任务领奖/收藏任务的函数体仍留在文件里但已无入口调用，与签到共用请求工具，整段删有断签到风险，先留着。
 export default async function (ctx) {
   // 抓取开关（模块参数 GETCK）：关闭时请求脚本直接放行，不抓取、不通知；定时任务不受影响
-  if (ctx.request && ctx.env && ctx.env.GETCK === "false") return {};
+  if (ctx.request && ctx.env && (ctx.env.GETCK === "false" || ctx.env.GETCK === false)) return {};
+  const __deadline = Date.now() + 9000; // Egern 10 秒总时限内留 1 秒收尾
   // 任务开关同步（模块参数 → storage）：只写有明确 true/false 的值，未设置时不动 storage（默认开）；
   //   上游 taskOff(key) 读 storage 判定，FAVORITE 沿用上游原有键名
   //   Egern 可能传字符串 "true"/"false"，也可能传布尔 true/false；统一归一化成字符串再写 storage
@@ -44,7 +46,10 @@ export default async function (ctx) {
     (async () => {
       try {
         const __o = typeof opts === "string" ? { url: opts } : (opts || {});
-        const __init = { headers: __o.headers || {}, timeout: __o.timeout != null ? __o.timeout : 8000 };
+        const __remain = __deadline - Date.now();
+        if (__remain <= 600) { cb("请求预算已用完，跳过", null, null); return; }
+        const __cap = Math.max(600, Math.min(3500, __remain - 600));
+        const __init = { headers: __o.headers || {}, timeout: __o.timeout != null ? Math.min(__o.timeout, __cap) : __cap };
         let __resp;
         if (method === "GET") __resp = await ctx.http.get(__o.url, __init);
         else if (method === "POST") __resp = await ctx.http.post(__o.url, { ...__init, body: __o.body });
@@ -211,8 +216,10 @@ async function checkin() {
         runState.dailyAttempted = true;
         saveRunState(runState);
         await refreshKey(snap, uin);
-        if (lvzEnabled) await checkLvzScore(snap, uin);
-        if (coinEnabled) await checkCoinSignIn(snap, uin);
+        const __jobs = [];
+        if (lvzEnabled) __jobs.push(checkLvzScore(snap, uin));
+        if (coinEnabled) __jobs.push(checkCoinSignIn(snap, uin));
+        await Promise.all(__jobs);
         if (activityEnabled) {
             await checkLotterySignIn(snap, uin);
             await drawCoinLottery(snap, uin);
