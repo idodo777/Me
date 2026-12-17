@@ -1457,11 +1457,14 @@ function taskOff(key) {
     const __envKey = __envMap[key];
     if (__envKey && typeof ctx !== "undefined" && ctx.env) {
         const __v = ctx.env[__envKey];
-        if (__v === "false" || __v === false || __v === "0" || __v === 0) return true;
-        if (__v === "true" || __v === true || __v === "1" || __v === 1) return false;
+        if (__v === "false" || __v === false || __v === "0" || __v === 0 || __v === "off" || __v === "no") return true;
+        if (__v === "true" || __v === true || __v === "1" || __v === 1 || __v === "on" || __v === "yes") return false;
     }
     const value = $.getdata(key);
-    return value === false || value === 0 || value === "false" || value === "0";
+    if (value === true || value === 1 || value === "true" || value === "1") return false;
+    // 2026-12-18 实测:开关全关 07:30 仍自己签到(env 未送达 schedule 或 storage 无值时旧逻辑默认开)。
+    // 改为默认关:env 与 storage 都没有明确开启,就不签。
+    return true;
 }
 
 function getRunState(now = new Date()) {
