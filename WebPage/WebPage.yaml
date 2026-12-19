@@ -1,0 +1,165 @@
+# WebPage 网页去广告（Egern 版）
+# 上游作者: RuCu6
+# 上游更新时间: 2026-12-13 23:42
+# 拦截数量: 8
+# 脚本数量: 18
+# 来源: https://rucu6.pages.dev/Plugins/webpage.lpx
+# 注: kelee.one 的 UA 改写与 pornhub viewkey 参数清理在 Egern 无对应 rewrite,未移植;其余全量转换
+name: WebPage
+description: 移除网页广告 0.1
+author: RuCu6
+homepage: https://github.com/RuCu6
+rules:
+  - domain: {match: '18hlw.com', policy: "PROXY"}
+  - domain: {match: '8olbt.imsatcmn.cc', policy: "PROXY"}
+  - domain: {match: 'heiliao.com', policy: "PROXY"}
+  - domain: {match: 'yhg007.com', policy: "PROXY"}
+url_rewrites:
+  - match: '^https?:\/\/(www\.)?(?:g|google)\.cn'
+    location: "https://www.google.com"
+  - match: '^https?:\/\/translate\.google\.cn'
+    location: "https://translate.google.com"
+  - match: '^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js'
+    location: "http://reject-404/"
+  - match: '^https:\/\/exhentai\.org'
+    location: "https://e-hentai.org"
+  - match: '^https:\/\/cn\.pornhub\.com\/\?utm'
+    location: "http://reject-404/"
+  - match: '^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads)'
+    location: "http://reject-dict/"
+  - match: '^https:\/\/www\.pornhub\.com\/\?utm'
+    location: "http://reject-404/"
+  - match: '^https:\/\/www\.pornhub\.com\/'
+    location: "https://cn.pornhub.com/"
+scriptings:
+- http_request:
+    name: baidu_boxer
+    match: '^https:\/\/boxer\.baidu\.com\/scheme\?scheme'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baiduNoRedirect.js
+    body_required: true
+- http_response:
+    name: baidu_home
+    match: '^https:\/\/(?:www|m)\.baidu\.com(\/|\/\?(tn=&)?from=\d+\w)?$'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baidu-index.js
+    body_required: true
+- http_response:
+    name: baidu_zhidao
+    match: '^https:\/\/zhidao\.baidu\.com\/(?:question|index|\?fr|\?word)'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baidu-zhidao.js
+    body_required: true
+- http_response:
+    name: douban_web_ads
+    match: '^https:\/\/m\.douban\.com\/(?:movie|tv)\/subject\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: guanying_web_ads
+    match: '^https:\/\/www\.(?:hgeme|xn--wcv59z)\.com\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: yihuagong_hash_ad
+    match: '^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/hash\/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: yihuagong_search_ads
+    match: '^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: 123av_web_ads
+    match: '^https:\/\/(?:(www\.)?123av\.com|([^\/]+\.)?sadie-shop\.site)\/(?!(favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap))'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/123av.js
+    body_required: true
+- http_response:
+    name: 18hlw_web_ads
+    match: '^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: javrk_web_ads
+    match: '^https:\/\/javranking\.cc\/(?:zh-hans|en)\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: 52ywy_web_ads
+    match: '^https:\/\/miniapp2\.52ywy\.com\/(?:ywyminiappbot\/(?:getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$)'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/52ywy.js
+    body_required: true
+- http_response:
+    name: zmq_web_ads
+    match: '^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/zimuquan.js
+    body_required: true
+- http_response:
+    name: ehentai_web_ads
+    match: '^https:\/\/e-hentai\.org\/g\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/ehentai.js
+    body_required: true
+- http_response:
+    name: hanime_web_ads
+    match: '^https:\/\/hanime1\.me\/(?!(favicon|css|js|cdn-cgi|load))'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/hanime.js
+    body_required: true
+- http_response:
+    name: javdb_web_ads
+    match: '^https:\/\/javdb\.com\/(?!over18\?)'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+- http_response:
+    name: missav_web_ads
+    match: '^https:\/\/missav\.(?:ai|fans|ws)\/(?!favicon)(?!(build|fonts|img|js|api|cdn-cgi)\/).'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/missav.js
+    body_required: true
+- http_response:
+    name: pornhub_web_ads
+    match: '^https:\/\/cn\.pornhub\.com\/(?!api\/|front\/|get-allowed-cookies\?|manifest\.|svvt\/|user\/|utils\/)'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/pornhub.js
+    body_required: true
+- http_response:
+    name: wumaobi_web_ads
+    match: '^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+    body_required: true
+mitm:
+  hostnames:
+    - '*.google.cn'
+    - asserts.avple.tv
+    - kelee.one
+    - rule.kelee.one
+    - e-hentai.org
+    - exhentai.org
+    - '*.pornhub.com'
+    - boxer.baidu.com
+    - m.baidu.com
+    - www.baidu.com
+    - zhidao.baidu.com
+    - m.douban.com
+    - www.hgeme.com
+    - www.xn--wcv59z.com
+    - yhg007.com
+    - '*.111107?.xyz'
+    - 123av.com
+    - www.123av.com
+    - sadie-shop.site
+    - '*.sadie-shop.site'
+    - 18hlw.com
+    - 8olbt.imsatcmn.cc
+    - heiliao.com
+    - javranking.cc
+    - miniapp2.52ywy.com
+    - '*.zimuquan*.top'
+    - '*.zimuquan*.uk'
+    - '*.zimuquan*.com'
+    - hanime1.me
+    - javdb.com
+    - missav.ai
+    - missav.fans
+    - missav.ws
+    - wumaobi.com
+    - paipancon.com
+    - baihuse.com
+    - wumaob.com
+    - wumaobi.org
+    - baihubi.com
