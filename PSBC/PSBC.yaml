@@ -1,0 +1,15 @@
+# 邮储银行去开屏广告（Egern 版）
+# 原作: 豆豆大人
+# 来源: 用户提供的开屏广告接口规则（2026-12-19）
+# 拦截数量: 1
+# 脚本数量: 0
+name: 邮储银行去开屏广告
+description: 拦截开屏广告 0.1
+author: 豆豆大人
+homepage: https://github.com/idodo777/Me/tree/main/PSBC
+url_rewrites:
+  - match: "^https://login-service\\.mobile-bank\\.psbc\\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\\?.*)?$"
+    location: "http://reject-dict/"
+mitm:
+  hostnames:
+    - login-service.mobile-bank.psbc.com
