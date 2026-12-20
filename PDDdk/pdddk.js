@@ -440,6 +440,6 @@ if (pddIsRequest) {
     });
 }
 
-  await Promise.race([__donePromise, new Promise((r) => setTimeout(r, ctx.request ? 500 : 8500))]);
+  if (!ctx.request) await Promise.race([__donePromise, new Promise((r) => setTimeout(r, 8500))]);
   return {};
 }
