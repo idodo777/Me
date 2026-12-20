@@ -5,9 +5,17 @@
 # 拦截数量: 3
 # 脚本数量: 1
 name: 拼多多打卡
-description: 拼多多打卡 0.1
+description: 拼多多打卡 0.2
 author: ZenmoFeiShi
 homepage: https://github.com/ZenmoFeiShi/Qx
+env_schema:
+  GETCK:
+    name: "抓取CK"
+    description: "打开拼多多抓登录凭证，抓到后关闭，避免每次打开都提示；不设置时默认开启"
+    default_value: "true"
+    options:
+    - "true"
+    - "false"
 scriptings:
 - http_request:
     name: 拼多多打卡 CK

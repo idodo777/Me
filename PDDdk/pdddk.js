@@ -5,6 +5,8 @@
 // 移植说明: 上游逻辑原样，仅桥接 QX 环境 API（$request/$prefs/$task/$notify/$done）到 Egern ctx；
 // 请求桥接层单请求 2.5 秒超时兜底（Egern schedule 总时限 10 秒）。
 export default async function (ctx) {
+  // 抓 CK 开关（模块参数 GETCK）：关闭时请求脚本直接放行，不抓取、不提示；定时打卡不受影响
+  if (ctx.request && ctx.env && (ctx.env.GETCK === "false" || ctx.env.GETCK === false)) return {};
   let __request;
   if (ctx.request) {
     const __headers = {};
