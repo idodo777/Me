@@ -1,0 +1,25 @@
+# 拼多多打卡（Egern 版）
+# 上游作者: ZenmoFeiShi
+# 上游来源: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js
+# 上游更新时间: 2026-12-19
+# 拦截数量: 3
+# 脚本数量: 1
+name: 拼多多打卡
+description: 拼多多打卡 0.1
+author: ZenmoFeiShi
+homepage: https://github.com/ZenmoFeiShi/Qx
+scriptings:
+- http_request:
+    name: 拼多多打卡 CK
+    match: '^https://(m\.pinduoduo\.net|api\.pinduoduo\.com/api|mobile\.yangkeduo\.com)/'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/PDDdk/pdddk.js
+    body_required: false
+- schedule:
+    name: 拼多多打卡
+    cron: '18 8 * * *'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/PDDdk/pdddk.js
+mitm:
+  hostnames:
+  - m.pinduoduo.net
+  - api.pinduoduo.com
+  - mobile.yangkeduo.com
