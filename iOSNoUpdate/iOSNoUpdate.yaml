@@ -1,0 +1,18 @@
+# 禁止 iOS 检测更新（Egern 版）
+# 原作: 豆豆大人
+# 拦截数量: 3
+# 脚本数量: 0
+name: 禁止iOS检测更新
+description: 拦截系统更新检测 0.1
+author: 豆豆大人
+homepage: https://github.com/idodo777/Me/tree/main/iOSNoUpdate
+rules:
+- domain:
+    match: mesu.apple.com
+    policy: REJECT
+- domain:
+    match: gdmf.apple.com
+    policy: REJECT
+- domain:
+    match: swscan.apple.com
+    policy: REJECT
