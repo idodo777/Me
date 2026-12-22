@@ -1,3 +1,10 @@
+# WebPage 网页去广告（Pipe 版）
+# 上游作者: RuCu6
+# 上游更新时间: 2026-12-13 23:42
+# 拦截数量: 16
+# 脚本数量: 18
+# 来源: https://rucu6.pages.dev/Plugins/webpage.lpx
+# 注: 由上游 Loon 插件转换兼容,JS 用上游原文未改,仅脚本地址指自家仓库
 #!name=WebPage Pipe版
 #!desc=移除网页广告 0.1
 #!author=RuCu6
