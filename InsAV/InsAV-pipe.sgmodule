@@ -1,0 +1,14 @@
+# 上游作者: ddgksf2013
+# 上游更新时间: 未标注
+# 拦截数量: 0
+# 脚本数量: 1
+# 来源: https://ddgksf2013.top/rewrite/InsAV.WebVip.conf
+#!name=InsAV Pipe版
+#!desc=InsAV 网页会员 0.1
+#!category=Pipe版
+
+[Script]
+InsAV = type=http-request, pattern=^https:\/\/ins\.av\/, script-path=https://raw.githubusercontent.com/idodo777/Me/main/InsAV/insav.vip.js, max-size=-1
+
+[MITM]
+hostname = %APPEND% ins.av
