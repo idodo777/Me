@@ -11,7 +11,7 @@
 # 拦截数量：2（api.m.jd.com、mars.jd.com）
 # 脚本数量：1（jd-ck-wsck-pipe.js 京东 CK/WSCK 抓取）
 # 上游来源：无（用户直接发的文件，无上游链接）
-#!name=获取京东CK
+#!name=获取京东CK Pipe版
 #!desc=获取京东CK，抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「✅ 京东 Cookie 获取成功」带完整凭证，手动发给 Muse 同步青龙 0.21 Pipe版
 #!author=用户提供，未署名
 #!homepage=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/JDwskey.sgmodule
