@@ -1,4 +1,4 @@
-# 京东 CK 获取（Egern 版）
+# 获取京东CK（Egern 版）
 #   原脚本：jd_ck_wsck.js（QuantumultX 版，用户提供）
 #   只在点「我的」时抓：我的页 newUserInfo 响应校验登录态（userInfoSns.pin）通过
 #     才抓本次请求头的 wskey；退出/未登录残留不抓。mars 的 pt_key 只在校验后
@@ -11,12 +11,12 @@
 # 拦截数量：2（api.m.jd.com、mars.jd.com）
 # 脚本数量：1（jd-ck-wsck.js 京东 CK/WSCK 抓取）
 # 上游来源：无（用户直接发的文件，无上游链接）
-#!name=京东 CK 获取
-#!desc=抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「✅ 京东 Cookie 获取成功」带完整凭证，手动发给 Muse 同步青龙 0.19
+#!name=获取京东CK
+#!desc=获取京东CK，抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「✅ 京东 Cookie 获取成功」带完整凭证，手动发给 Muse 同步青龙 0.20
 #!author=用户提供，未署名
 #!homepage=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/JDwskey.sgmodule
 #!date=2026-12-15
-#!version=19
+#!version=20
 #!arguments=抓取开关:1
 #!arguments-desc=抓取开关：1=点京东 App「我的」下拉刷新才抓 CK/WSCK（默认），0=关闭。抓到后通知栏里有完整凭证，复制了手动发给 Muse 同步青龙。
 
