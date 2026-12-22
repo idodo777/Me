@@ -1,0 +1,50 @@
+#!name=WebPage Pipe版
+#!desc=移除网页广告 0.1
+#!author=RuCu6
+#!homepage=https://github.com/RuCu6
+#!icon=https://rucu6.pages.dev/Icons/app/webpage.png
+
+[Rule]
+DOMAIN,18hlw.com,PROXY
+DOMAIN,8olbt.imsatcmn.cc,PROXY
+DOMAIN,heiliao.com,PROXY
+DOMAIN,yhg007.com,PROXY
+
+[URL Rewrite]
+^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js - reject-404
+^https:\/\/exhentai\.org https://e-hentai.org 307
+^(https:\/\/cn\.pornhub\.com\/view_video\.php\?viewkey=[^&]+)&.*$ $1 302
+^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads) - reject-dict
+^https:\/\/cn\.pornhub\.com\/\?utm - reject-404
+^https:\/\/www\.pornhub\.com\/\?utm - reject-404
+^https:\/\/www\.pornhub\.com\/ https://cn.pornhub.com/ 302
+^https?:\/\/(www\.)?(?:g|google)\.cn https://www.google.com 302
+^https?:\/\/translate\.google\.cn https://translate.google.com 302
+
+[Header Rewrite]
+http-request https:\/\/(rule\.)?kelee\.one\/ header-replace user-agent Loon/786 CFNetwork/1568.200.51 Darwin/24.1.0
+http-response https:\/\/(rule\.)?kelee\.one\/ header-add content-disposition inline
+http-response https:\/\/(rule\.)?kelee\.one\/ header-replace content-type text/plain; charset=utf-8
+
+[Script]
+123av_web_ads = type=http-response,pattern=^https:\/\/(?:(www\.)?123av\.com|([^\/]+\.)?sadie-shop\.site)\/(?!(favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/123av.js
+baidu_boxer = type=http-request,pattern=^https:\/\/boxer\.baidu\.com\/scheme\?scheme,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baiduNoRedirect.js
+baidu_home = type=http-response,pattern=^https:\/\/(?:www|m)\.baidu\.com(\/|\/\?(tn=&)?from=\d+\w)?$,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baidu-index.js
+baidu_zhidao = type=http-response,pattern=^https:\/\/zhidao\.baidu\.com\/(?:question|index|\?fr|\?word),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/baidu-zhidao.js
+douban_web_ads = type=http-response,pattern=^https:\/\/m\.douban\.com\/(?:movie|tv)\/subject\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+ehentai_web_ads = type=http-response,pattern=^https:\/\/e-hentai\.org\/g\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/ehentai.js
+guanying_web_ads = type=http-response,pattern=^https:\/\/www\.(?:hgeme|xn--wcv59z)\.com\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+hanime_web_ads = type=http-response,pattern=^https:\/\/hanime1\.me\/(?!(favicon|css|js|cdn-cgi|load)),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/hanime.js
+18hlw_web_ads = type=http-response,pattern=^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+javdb_web_ads = type=http-response,pattern=^https:\/\/javdb\.com\/(?!over18\?),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+missav_web_ads = type=http-response,pattern=^https:\/\/missav\.(?:ai|fans|ws)\/(?!favicon)(?!(build|fonts|img|js|api|cdn-cgi)\/).,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/missav.js
+pornhub_web_ads = type=http-response,pattern=^https:\/\/cn\.pornhub\.com\/(?!api\/|front\/|get-allowed-cookies\?|manifest\.|svvt\/|user\/|utils\/),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/pornhub.js
+javrk_web_ads = type=http-response,pattern=^https:\/\/javranking\.cc\/(?:zh-hans|en)\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+wumaobi_web_ads = type=http-response,pattern=^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+52ywy_web_ads = type=http-response,pattern=^https:\/\/miniapp2\.52ywy\.com\/(?:ywyminiappbot\/(?:getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$),requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/52ywy.js
+yihuagong_hash_ad = type=http-response,pattern=^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/hash\/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+yihuagong_search_ads = type=http-response,pattern=^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
+zmq_web_ads = type=http-response,pattern=^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/zimuquan.js
+
+[MITM]
+hostname = %APPEND% 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, e-hentai.org, www.hgeme.com, www.xn--wcv59z.com, hanime1.me, 18hlw.com, 8olbt.imsatcmn.cc, javdb.com, missav.ai, missav.fans, missav.ws, *.pornhub.com, javranking.cc, wumaobi.com, miniapp2.52ywy.com, yhg007.com, *.111107?.xyz, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, exhentai.org, heiliao.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
