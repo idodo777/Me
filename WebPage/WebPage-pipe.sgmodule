@@ -6,7 +6,7 @@
 # 来源: https://rucu6.pages.dev/Plugins/webpage.lpx
 # 注: 由上游 Loon 插件转换兼容,JS 用上游原文未改,仅脚本地址指自家仓库
 #!name=WebPage Pipe版
-#!desc=移除网页广告 0.1
+#!desc=移除网页广告 0.2
 #!author=RuCu6
 #!homepage=https://github.com/RuCu6
 #!icon=https://rucu6.pages.dev/Icons/app/webpage.png
@@ -18,12 +18,12 @@ DOMAIN,heiliao.com,PROXY
 DOMAIN,yhg007.com,PROXY
 
 [URL Rewrite]
-^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js - reject-404
+^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js - reject
 ^https:\/\/exhentai\.org https://e-hentai.org 307
 ^(https:\/\/cn\.pornhub\.com\/view_video\.php\?viewkey=[^&]+)&.*$ $1 302
-^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads) - reject-dict
-^https:\/\/cn\.pornhub\.com\/\?utm - reject-404
-^https:\/\/www\.pornhub\.com\/\?utm - reject-404
+^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads) - reject
+^https:\/\/cn\.pornhub\.com\/\?utm - reject
+^https:\/\/www\.pornhub\.com\/\?utm - reject
 ^https:\/\/www\.pornhub\.com\/ https://cn.pornhub.com/ 302
 ^https?:\/\/(www\.)?(?:g|google)\.cn https://www.google.com 302
 ^https?:\/\/translate\.google\.cn https://translate.google.com 302
