@@ -12,17 +12,15 @@
 # 脚本数量：1（jd-ck-wsck.js 京东 CK/WSCK 抓取）
 # 上游来源：无（用户直接发的文件，无上游链接）
 #!name=获取京东CK
-#!desc=获取京东CK，抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「✅ 京东 Cookie 获取成功」带完整凭证，手动发给 Muse 同步青龙 0.20
+#!desc=获取京东CK，抓 JD_COOKIE 与 JD_WSCK，存 Egern、通知栏报「✅ 京东 Cookie 获取成功」带完整凭证，手动发给 Muse 同步青龙 0.21
 #!author=用户提供，未署名
 #!homepage=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/JDwskey.sgmodule
 #!date=2026-12-15
-#!version=20
-#!arguments=抓取开关:1
-#!arguments-desc=抓取开关：1=点京东 App「我的」下拉刷新才抓 CK/WSCK（默认），0=关闭。抓到后通知栏里有完整凭证，复制了手动发给 Muse 同步青龙。
+#!version=21
 
 [Script]
-京东 CK 获取 WSCK = type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=newUserInfo,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关={{{抓取开关}}}",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
-京东 CK 获取 Cookie = type=http-request,pattern=^https?:\/\/mars\.jd\.com\/log\/sdk\/v2,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关={{{抓取开关}}}",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
+京东 CK 获取 WSCK = type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=newUserInfo,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关=1",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
+京东 CK 获取 Cookie = type=http-request,pattern=^https?:\/\/mars\.jd\.com\/log\/sdk\/v2,requires-body=1,max-size=1048576,timeout=10,engine=jsc,argument="抓取开关=1",script-path=https://raw.githubusercontent.com/idodo777/Me/main/JDwskey/jd-ck-wsck.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, mars.jd.com
