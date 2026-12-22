@@ -5,23 +5,17 @@
 # 拦截数量: 0
 # 脚本数量: 1
 name: 获取QQ音乐CK
-description: 获取QQ音乐CK 0.18
+description: 获取QQ音乐CK 0.19
 author: MaYIHEI
 homepage: https://github.com/MaYIHEI/paperclip
-env_schema:
-  GETCK:
-    name: "抓取Cookie"
-    description: "打开QQ音乐签到页抓Cookie，抓到后关闭；不设置时默认开启"
-    default_value: "true"
-    options:
-    - "true"
-    - "false"
 scriptings:
 - http_request:
     name: QQ音乐 Cookie
     match: '^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg\?.*(EveryDaySignLvzScore|GetSignInSummary)'
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/QQmusic/QQmusic17.js
     body_required: true
+    env:
+      GETCK: "true"
 mitm:
   hostnames:
     - u6.y.qq.com
