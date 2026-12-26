@@ -1,12 +1,12 @@
 # WebPage 网页去广告（Egern 版）
 # 上游作者: RuCu6
-# 上游更新时间: 2026-12-13 23:42
-# 拦截数量: 8
-# 脚本数量: 18
+# 上游更新时间: 2026-12-26 09:29
+# 拦截数量: 10
+# 脚本数量: 20
 # 来源: https://rucu6.pages.dev/Plugins/webpage.lpx
 # 注: kelee.one 的 UA 改写与 pornhub viewkey 参数清理在 Egern 无对应 rewrite,未移植;其余全量转换
 name: WebPage
-description: 移除网页广告 0.1
+description: 移除网页广告 0.2
 author: RuCu6
 homepage: https://github.com/RuCu6
 rules:
@@ -31,6 +31,10 @@ url_rewrites:
     location: "http://reject-404/"
   - match: '^https:\/\/www\.pornhub\.com\/'
     location: "https://cn.pornhub.com/"
+  - match: '^https:\/\/api\.twixive\.net\/api\/partner-content\/'
+    location: "http://reject-404/"
+  - match: '^https:\/\/assets\.twixive\.net\/pc-runtime\/[^/]+\/insight\/bnctag\.js'
+    location: "http://reject-404/"
 scriptings:
 - http_request:
     name: baidu_boxer
@@ -122,8 +126,23 @@ scriptings:
     match: '^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/'
     script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
     body_required: true
+- http_response:
+    name: twixive_web_ads
+    match: '^https:\/\/(?:www\.)?twixive\.net\/(?!(api|assets|_next|cdn-cgi|favicon|robots\.txt|sitemap|manifest|sw\.js))'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/twixive.js
+    body_required: true
+- http_response:
+    name: twixive_ad_delivery
+    match: '^https:\/\/data\.twixive\.net\/runtime\/ad-delivery-v4\.json'
+    script_url: https://raw.githubusercontent.com/idodo777/Me/main/WebPage/twixive.js
+    body_required: true
 mitm:
   hostnames:
+    - twixive.net
+    - www.twixive.net
+    - api.twixive.net
+    - data.twixive.net
+    - assets.twixive.net
     - '*.google.cn'
     - asserts.avple.tv
     - kelee.one
