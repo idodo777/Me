@@ -1,12 +1,12 @@
 # WebPage 网页去广告（Pipe 版）
 # 上游作者: RuCu6
-# 上游更新时间: 2026-12-13 23:42
-# 拦截数量: 16
-# 脚本数量: 18
+# 上游更新时间: 2026-12-26 09:29
+# 拦截数量: 18
+# 脚本数量: 20
 # 来源: https://rucu6.pages.dev/Plugins/webpage.lpx
 # 注: 由上游 Loon 插件转换兼容,JS 用上游原文未改,仅脚本地址指自家仓库
 #!name=WebPage Pipe版
-#!desc=移除网页广告 0.2
+#!desc=移除网页广告 0.3
 #!author=RuCu6
 #!homepage=https://github.com/RuCu6
 #!icon=https://rucu6.pages.dev/Icons/app/webpage.png
@@ -18,6 +18,8 @@ DOMAIN,heiliao.com,PROXY
 DOMAIN,yhg007.com,PROXY
 
 [URL Rewrite]
+^https:\/\/api\.twixive\.net\/api\/partner-content\/ - reject
+^https:\/\/assets\.twixive\.net\/pc-runtime\/[^/]+\/insight\/bnctag\.js - reject
 ^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js - reject
 ^https:\/\/exhentai\.org https://e-hentai.org 307
 ^(https:\/\/cn\.pornhub\.com\/view_video\.php\?viewkey=[^&]+)&.*$ $1 302
@@ -53,5 +55,8 @@ yihuagong_hash_ad = type=http-response,pattern=^https:\/\/(?:yhg007\.com|[a-z]{8
 yihuagong_search_ads = type=http-response,pattern=^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/myblockads.js
 zmq_web_ads = type=http-response,pattern=^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/,requires-body=1,script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/zimuquan.js
 
+twixive_web_ads = type=http-response, pattern=^https:\/\/(?:www\.)?twixive\.net\/(?!(api|assets|_next|cdn-cgi|favicon|robots\.txt|sitemap|manifest|sw\.js)), script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/twixive.js, requires-body=true, max-size=-1
+twixive_ad_delivery = type=http-response, pattern=^https:\/\/data\.twixive\.net\/runtime\/ad-delivery-v4\.json, script-path=https://raw.githubusercontent.com/idodo777/Me/main/WebPage/twixive.js, requires-body=true, max-size=-1
+
 [MITM]
-hostname = %APPEND% 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, e-hentai.org, www.hgeme.com, www.xn--wcv59z.com, hanime1.me, 18hlw.com, 8olbt.imsatcmn.cc, javdb.com, missav.ai, missav.fans, missav.ws, *.pornhub.com, javranking.cc, wumaobi.com, miniapp2.52ywy.com, yhg007.com, *.111107?.xyz, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, exhentai.org, heiliao.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
+hostname = %APPEND% twixive.net, www.twixive.net, api.twixive.net, data.twixive.net, assets.twixive.net, 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, e-hentai.org, www.hgeme.com, www.xn--wcv59z.com, hanime1.me, 18hlw.com, 8olbt.imsatcmn.cc, javdb.com, missav.ai, missav.fans, missav.ws, *.pornhub.com, javranking.cc, wumaobi.com, miniapp2.52ywy.com, yhg007.com, *.111107?.xyz, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, exhentai.org, heiliao.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
