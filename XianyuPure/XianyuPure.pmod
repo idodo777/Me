@@ -173,13 +173,13 @@ export default {
         }
       ]
     });
-    ctx.handler("h0", {
+    ctx.handler("h501", {
       "type": "request",
       "url": "https://h5.m.goofish.com/hey-xianyu-settings*",
       "timeout": "10s",
       "maxBytes": 524288
     }); // XianyuPure-UI
-    ctx.handler("h1", {
+    ctx.handler("h502", {
       "type": "response",
       "url": [
         "https://acs.m.goofish.com/gw/*",
@@ -190,13 +190,13 @@ export default {
     }); // XianyuPure-Core
   },
   handlers: {
-    h0: {
+    h501: {
       request: (request, pipe) => {
         if (!/^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text" });
       },
     },
-    h1: {
+    h502: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)\//.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response });

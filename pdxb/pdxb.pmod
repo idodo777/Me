@@ -304,11 +304,11 @@ return async function (ctx) {
 export default {
   meta:{name:"浦大喜奔开屏广告拦截",desc:"拦截开屏广告。",author:"idodo777",version:"0.1",homepage:"https://github.com/idodo777/Me/tree/main/pdxb",platforms:["ios"]},
   configure(ctx){
-    ctx.handler("splash",{type:"response",url:"*://image.spdbccc.com.cn/*",timeout:"20s"});
+    ctx.handler("h2501",{type:"response",url:"*://image.spdbccc.com.cn/*",timeout:"20s"});
     ctx.handler("splashes",{type:"response",url:"*://images.spdbccc.com.cn/*",timeout:"20s"});
   },
   handlers:{
-    splash:{response:async(request,response,pipe)=>__apply(await pdxbScript(__ctx(pipe,{request,response})),response)},
+    h2501:{response:async(request,response,pipe)=>__apply(await pdxbScript(__ctx(pipe,{request,response})),response)},
     splashes:{response:async(request,response,pipe)=>__apply(await pdxbScript(__ctx(pipe,{request,response})),response)},
   },
 };

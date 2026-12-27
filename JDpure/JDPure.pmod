@@ -324,7 +324,7 @@ export default {
         }
       ]
     });
-    ctx.handler("h0", {
+    ctx.handler("h201", {
       "type": "response",
       "url": [
         "https://api.m.jd.com/*",
@@ -335,13 +335,13 @@ export default {
       "timeout": "8s",
       "maxBytes": 2097152
     }); // JDPure-Core
-    ctx.handler("h1", {
+    ctx.handler("h202", {
       "type": "request",
       "url": "https://pro.m.jd.com/jdpure/*",
       "timeout": "10s",
       "maxBytes": 65536
     }); // JDPure-Settings
-    ctx.handler("h2", {
+    ctx.handler("h203", {
       "type": "response",
       "url": [
         "https://pro.m.jd.com/mall/active/*",
@@ -352,19 +352,19 @@ export default {
     }); // JDPure-H5
   },
   handlers: {
-    h0: {
+    h201: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });
       },
     },
-    h1: {
+    h202: {
       request: (request, pipe) => {
         if (!/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text" , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });
       },
     },
-    h2: {
+    h203: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });

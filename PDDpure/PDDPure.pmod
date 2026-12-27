@@ -257,7 +257,7 @@ export default {
         }
       ]
     });
-    ctx.handler("h0", {
+    ctx.handler("h301", {
       "type": "request",
       "url": [
         "https://m.pinduoduo.net/pddpure/*",
@@ -265,7 +265,7 @@ export default {
       ],
       "timeout": "10s"
     }); // PDDPure-Settings
-    ctx.handler("h1", {
+    ctx.handler("h302", {
       "type": "response",
       "url": [
         "https://api.pinduoduo.com/*",
@@ -278,13 +278,13 @@ export default {
     }); // PDDPure-Core
   },
   handlers: {
-    h0: {
+    h301: {
       request: (request, pipe) => {
         if (!/^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\//.test(request.url)) return;
         return exchange(theirScript, pipe, { request });
       },
     },
-    h1: {
+    h302: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$)/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response });

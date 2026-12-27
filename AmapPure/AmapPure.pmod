@@ -175,13 +175,13 @@ export default {
         }
       ]
     });
-    ctx.handler("h0", {
+    ctx.handler("h101", {
       "type": "response",
       "url": "https://ai.amap.com/v1/ai_rec/home_qs*",
       "timeout": "10s",
       "maxBytes": 2097152
     }); // AmapPure-Home
-    ctx.handler("h1", {
+    ctx.handler("h102", {
       "type": "response",
       "url": [
         "https://m5.amap.com/ws/*",
@@ -192,13 +192,13 @@ export default {
     }); // AmapPure-Core
   },
   handlers: {
-    h0: {
+    h101: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$)/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response });
       },
     },
-    h1: {
+    h102: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$)/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response });

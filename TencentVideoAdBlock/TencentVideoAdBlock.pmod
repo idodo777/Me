@@ -192,7 +192,7 @@ export default {
         }
       ]
     });
-    ctx.handler("h0", {
+    ctx.handler("h401", {
       "type": "request",
       "url": [
         "https://i.video.qq.com/*",
@@ -202,7 +202,7 @@ export default {
       "timeout": "10s",
       "maxBytes": 524288
     }); // TxVideo-tRPC-Req
-    ctx.handler("h1", {
+    ctx.handler("h402", {
       "type": "response",
       "url": [
         "https://i.video.qq.com/*",
@@ -214,7 +214,7 @@ export default {
       "timeout": "10s",
       "maxBytes": 2097152
     }); // TxVideo-Binary-Resp
-    ctx.handler("h2", {
+    ctx.handler("h403", {
       "type": "response",
       "url": "https://rdelivery.qq.com/v1/sdkconfig/get*",
       "timeout": "10s",
@@ -222,19 +222,19 @@ export default {
     }); // TxVideo-RDelivery-Resp
   },
   handlers: {
-    h0: {
+    h401: {
       request: (request, pipe) => {
         if (!/^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "bytes" , argument: `tabbar=${pipe.settings.tabbar}` });
       },
     },
-    h1: {
+    h402: {
       response: (request, response, pipe) => {
         if (!/^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "bytes", response , argument: `tabbar=${pipe.settings.tabbar}` });
       },
     },
-    h2: {
+    h403: {
       response: (request, response, pipe) => {
         if (!/^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/.test(request.url)) return;
         return exchange(theirScript, pipe, { request, read: "text", response , argument: `tabbar=${pipe.settings.tabbar}` });
