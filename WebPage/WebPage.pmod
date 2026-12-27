@@ -754,10 +754,10 @@ function script_baiduNoRedirect() {
 /*
 引用地址 https://github.com/app2smile/rules/blob/master/js/baidu-no-redirect.js
 
-[rewrite_local]
+ [rewrite_local]
 ^https?:\/\/boxer\.baidu\.com\/scheme\?scheme url script-response-header https://gitlab.com/RuCu6/QuanX/-/raw/main/Scripts/baidu/baiduNoRedirect.js
 
-[mitm]
+ [mitm]
 hostname = boxer.baidu.com
 */
 
@@ -1080,10 +1080,10 @@ function script_52ywy() {
  夜未央 
  2026-05-06
 
-[rewrite_local]
+ [rewrite_local]
 ^https:\/\/miniapp2\.52ywy\.com\/(ywyminiappbot\/(getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$) url script-response-body https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/52ywy.js
 
-[mitm]
+ [mitm]
 hostname = miniapp2.52ywy.com
 */
 //15点42分
@@ -1211,10 +1211,10 @@ function script_zimuquan() {
 解锁会员及金币视频
 2026-05-06 17点24分
 
-[rewrite_local]
+ [rewrite_local]
 ^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/ url script-response-body https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/zimuquan.js
 
-[mitm]
+ [mitm]
 hostname = *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com
 */
 

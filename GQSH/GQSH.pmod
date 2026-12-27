@@ -97,13 +97,13 @@ function gqScript() {
 /*
 @Name：锅圈食汇
 @Author：TG@ZenMoFiShi
-[rewrite_local]
+ [rewrite_local]
 ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js
 
-[task_local]
+ [task_local]
 20 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js, tag=锅圈签到与积分任务, enabled=true
 
-[MITM]
+ [MITM]
 hostname = apigw.zzgqsh.com
 
 */
