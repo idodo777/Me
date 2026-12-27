@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 19；脚本数量: 11 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/xmly.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/xmly.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -46,80 +46,80 @@ export default {
         { match: "^https?:\\/\\/.*\\.xmcdn\\.com\\/\\w{8}\\/\\w{4}-\\w{16}\\/.+gif$", action: "reject" },
       ],
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h3", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h4", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h5", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h6", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h7", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h8", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h9", { type: "response", url: ["*://*.ximalaya.com/*", "*://ximalaya.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h10", { type: "response", url: ["*://*.ximalaya.com/*", "*://ximalaya.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2301", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2302", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2303", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2304", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2305", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2306", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2307", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2308", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2309", { type: "response", url: ["*://*.xima.com/*", "*://xima.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2310", { type: "response", url: ["*://*.ximalaya.com/*", "*://ximalaya.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2311", { type: "response", url: ["*://*.ximalaya.com/*", "*://ximalaya.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h2301: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/discovery-category\\/customCategories").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h2302: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/mobile-playpage\\/playpage\\/recommendContentV2").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h2303: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/focus-mobile\\/focusPic").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h3: {
+    h2304: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/mobile-category\\/v1\\/category\\/page\\/queryCategoryPageData").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h4: {
+    h2305: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/mobile-user\\/v2\\/homePage").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h5: {
+    h2306: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/(product\\/detail\\/v1|mobile(-album|\\/v1)/album\\/(track|plant\\/grass))").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h6: {
+    h2307: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/mobile-playpage\\/playpage\\/track\\/qualityAndEffect").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h7: {
+    h2308: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/mobile-playpage\\/playpage\\/tabs\\/v2").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h8: {
+    h2309: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.xima.*\\.com\\/(mobile-playpage\\/track|mobile\\/quickplay)").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h9: {
+    h2310: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/mobile\\.ximalaya\\.com\\/discovery-feed\\/v\\d\\/mix\\/ts-\\d+").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h10: {
+    h2311: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/mobile\\.ximalaya\\.com\\/mobile-playpage\\/playpage\\/recommend\\/resource\\/allocation").test(request.url)) return;
         return exchange(script_SFW_xmly_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

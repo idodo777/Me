@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.3ydd2b.com", "*.4hspu8w.com", "*.7sj5brz.com", "*.g0r4m0.com", "*.i2jglc1.com", "*.pjcs8g.com", "*.w1l4yzb.com", "*.xstjzdl.com", "*.zm0lbbs.com", "3ydd2b.com", "4hspu8w.com", "7sj5brz.com", "g0r4m0.com", "i2jglc1.com", "pjcs8g.com", "w1l4yzb.com", "xstjzdl.com", "zm0lbbs.com"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.zm0lbbs.com/*", "*://zm0lbbs.com/*", "*://*.pjcs8g.com/*", "*://pjcs8g.com/*", "*://*.w1l4yzb.com/*", "*://w1l4yzb.com/*", "*://*.i2jglc1.com/*", "*://i2jglc1.com/*", "*://*.g0r4m0.com/*", "*://g0r4m0.com/*", "*://*.7sj5brz.com/*", "*://7sj5brz.com/*", "*://*.4hspu8w.com/*", "*://4hspu8w.com/*", "*://*.3ydd2b.com/*", "*://3ydd2b.com/*", "*://*.xstjzdl.com/*", "*://xstjzdl.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*.zm0lbbs.com/*", "*://zm0lbbs.com/*", "*://*.pjcs8g.com/*", "*://pjcs8g.com/*", "*://*.w1l4yzb.com/*", "*://w1l4yzb.com/*", "*://*.i2jglc1.com/*", "*://i2jglc1.com/*", "*://*.g0r4m0.com/*", "*://g0r4m0.com/*", "*://*.7sj5brz.com/*", "*://7sj5brz.com/*", "*://*.4hspu8w.com/*", "*://4hspu8w.com/*", "*://*.3ydd2b.com/*", "*://3ydd2b.com/*", "*://*.xstjzdl.com/*", "*://xstjzdl.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2101", { type: "response", url: ["*://*.zm0lbbs.com/*", "*://zm0lbbs.com/*", "*://*.pjcs8g.com/*", "*://pjcs8g.com/*", "*://*.w1l4yzb.com/*", "*://w1l4yzb.com/*", "*://*.i2jglc1.com/*", "*://i2jglc1.com/*", "*://*.g0r4m0.com/*", "*://g0r4m0.com/*", "*://*.7sj5brz.com/*", "*://7sj5brz.com/*", "*://*.4hspu8w.com/*", "*://4hspu8w.com/*", "*://*.3ydd2b.com/*", "*://3ydd2b.com/*", "*://*.xstjzdl.com/*", "*://xstjzdl.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2102", { type: "request", url: ["*://*.zm0lbbs.com/*", "*://zm0lbbs.com/*", "*://*.pjcs8g.com/*", "*://pjcs8g.com/*", "*://*.w1l4yzb.com/*", "*://w1l4yzb.com/*", "*://*.i2jglc1.com/*", "*://i2jglc1.com/*", "*://*.g0r4m0.com/*", "*://g0r4m0.com/*", "*://*.7sj5brz.com/*", "*://7sj5brz.com/*", "*://*.4hspu8w.com/*", "*://4hspu8w.com/*", "*://*.3ydd2b.com/*", "*://3ydd2b.com/*", "*://*.xstjzdl.com/*", "*://xstjzdl.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h2101: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:zm0lbbs\\.com|pjcs8g\\.com|w1l4yzb\\.com|i2jglc1\\.com|g0r4m0\\.com|7sj5brz\\.com|4hspu8w\\.com|3ydd2b\\.com|xstjzdl\\.com)(?::\\d{1,5})?\\/txapi\\/(activity\\/vipBanner|user\\/info|movie\\/(navBlock|search|navFilter)|post\\/navFilter|search\\/(?:movie|post)|system\\/info)").test(request.url)) return;
         return exchange(script_NSFW_tx_vip_js, pipe, { request, response, read: "bytes", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h2102: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:zm0lbbs\\.com|pjcs8g\\.com|w1l4yzb\\.com|i2jglc1\\.com|g0r4m0\\.com|7sj5brz\\.com|4hspu8w\\.com|3ydd2b\\.com|xstjzdl\\.com)(?::\\d{1,5})?\\/txapi\\/movie\\/detail").test(request.url)) return;
         return exchange(script_NSFW_tx_vip_js, pipe, { request, read: "bytes", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
