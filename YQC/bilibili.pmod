@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 0；脚本数量: 2 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/bilibili.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/bilibili.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.biliapi.net", "*.bilibili.com", "biliapi.net", "bilibili.com"] },
     });
-    ctx.handler("h0", { type: "request", url: ["*://*.biliapi.net/*", "*://biliapi.net/*", "*://*.bilibili.com/*", "*://bilibili.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "response", url: ["*://*.bilibili.com/*", "*://bilibili.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h701", { type: "request", url: ["*://*.biliapi.net/*", "*://biliapi.net/*", "*://*.bilibili.com/*", "*://bilibili.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h702", { type: "response", url: ["*://*.bilibili.com/*", "*://bilibili.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h701: {
       async request(request, pipe) {
         if (!new RegExp("^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/(?:bilibili\\.app\\.(?:playerunite\\.v1\\.Player\\/PlayViewUnite|playurl\\.v1\\.PlayURL\\/PlayView)|bilibili\\.pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)").test(request.url)) return;
         return exchange(script_SFW_bilibili_vip_js, pipe, { request, read: "bytes", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h702: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v\\d\\/account\\/myinfo").test(request.url)) return;
         return exchange(script_SFW_bilibili_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

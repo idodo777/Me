@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 0；脚本数量: 25 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/caixin.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/caixin.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,178 +25,178 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.caixin.com", "caixin.com"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h3", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h4", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h5", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h6", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h7", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h8", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h9", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h10", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h11", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h12", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h13", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h14", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h15", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h16", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h17", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h18", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h19", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h20", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h21", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h22", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h23", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h24", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h801", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h802", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h803", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h804", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h805", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h806", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h807", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h808", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h809", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h810", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h811", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h812", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h813", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h814", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h815", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h816", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h817", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h818", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h819", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h820", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h821", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h822", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h823", { type: "request", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h824", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h825", { type: "response", url: ["*://*.caixin.com/*", "*://caixin.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h801: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/app-api\\/userAuth\\/getUserPowerCard").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h802: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/apientry\\/api\\/topic\\/articlTopicEntry\\?articlId=\\d+").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h803: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/mappsv5\\.caixin\\.com\\/articlev5\\/[\\d]{4}\\/\\d+\\.(html\\?|json)").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h3: {
+    h804: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/www\\.caixin\\.com\\/ai\\/question\\/\\d+\\/\\d+\\.js").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h4: {
+    h805: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/app-api\\/auth\\/(groupImageValidate|ne[wW][vV]alidate|validateAudioAuth)").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h5: {
+    h806: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/newauth\\/checkAuthBy(Audio)?IdJsonp").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h6: {
+    h807: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/ceic\\.caixin\\.com\\/api\\/data\\/search\\?keyword=").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h7: {
+    h808: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/ceic\\.caixin\\.com\\/api\\/news\\/listByAuth\\?keyword=").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h8: {
+    h809: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/ceic\\.caixin\\.com\\/api\\/data\\/layout\\?pid=[A-Z0-9]+&type=(\\d+)$").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h9: {
+    h810: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/ceic\\.caixin\\.com\\/api\\/data\\/[A-Z0-9]+$").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h10: {
+    h811: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/deepview-dynamic\\.caixin\\.com\\/api\\/topic\\/config\\/(topic|event)").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h11: {
+    h812: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/companiesNew\\/app\\?source=company&count=\\d+").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h12: {
+    h813: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/companies\\/\\d+\\/icinfo$").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h13: {
+    h814: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/companies\\/\\d+\\/branches(\\?|)(?!.*pageNum=1(&|$))").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h14: {
+    h815: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/companies\\/\\d+\\/pagingQuery(Changerecs|Investments|Develophis|Staffs|Partners)(\\?|)(?!.*pageNum=1(&|$))").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h15: {
+    h816: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/stock\\.caixin\\.com\\/api\\/sentiment\\/sentimentIndex\\/IndexListForApp\\?").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h16: {
+    h817: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/personsNew\\/app\\?").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h17: {
+    h818: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/entities\\.caixin\\.com\\/api\\/persons\\/\\d+\\/profile$").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h18: {
+    h819: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/cxdata\\.caixin\\.com\\/opp2\\/(subjects|opportunities)(\\?|)").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h19: {
+    h820: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/cxdata\\.caixin\\.com\\/opp2\\/(subjects|opportunities)\\/\\d+$").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h20: {
+    h821: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/cxdata\\.caixin\\.com\\/api\\/public\\/auth\\/index").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h21: {
+    h822: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/stock\\.caixin\\.com\\/pro\\/indexResDownloadLink").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h22: {
+    h823: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/purchase\\/auth\\/validateV3\\?").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h23: {
+    h824: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/cxdata\\.caixin\\.com\\/api\\/econdata\\/dytz\\/(list|details)\\?").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h24: {
+    h825: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/cxdata\\.caixin\\.com\\/api\\/moneymarket\\/auth").test(request.url)) return;
         return exchange(script_SFW_caixin_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

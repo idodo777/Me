@@ -1,10 +1,10 @@
 // @pipe-pmod 1 module
 // 鲍鱼盒子（浥轻尘私密专区，Pipe .pmod 版）
 // 上游作者: 浥轻尘 (https://t.me/yqc_000)
-// 上游更新时间: 2026/12/25 15:58:49
+// 上游更新时间: 2026/12/26 21:58:34
 // 拦截数量: 0；脚本数量: 4 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
-// 源 JS: 仓库 YQC/NSFW/byhz.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/NSFW/byhz.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,31 +25,31 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h3", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h601", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h602", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h603", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h604", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h601: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:103\\.44\\.236\\.[^/]*,|byapi\\.[^/]*\\.com|211\\.99\\.98\\.[^/]*|103\\.39\\.222\\.[^/]*|42\\.157\\.129\\.25|211\\.99\\.98\\.63|111\\.180\\.204\\.11|211\\.99\\.98\\.[^/]*,|103\\.44\\.236\\.131:8001|211\\.154\\.21\\.150:8020)(?::\\d{1,5})?(?:\\/)?\\/api\\/(index\\/banner|user\\/system_message)").test(request.url)) return;
         return exchange(script_NSFW_byhz_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h602: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:103\\.44\\.236\\.[^/]*,|byapi\\.[^/]*\\.com|211\\.99\\.98\\.[^/]*|103\\.39\\.222\\.[^/]*|42\\.157\\.129\\.25|211\\.99\\.98\\.63|111\\.180\\.204\\.11|211\\.99\\.98\\.[^/]*,|103\\.44\\.236\\.131:8001|211\\.154\\.21\\.150:8020)(?::\\d{1,5})?(?:\\/)?\\/api\\/video\\/(report_item|detail\\/\\d+)").test(request.url)) return;
         return exchange(script_NSFW_byhz_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h603: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:103\\.44\\.236\\.[^/]*,|byapi\\.[^/]*\\.com|211\\.99\\.98\\.[^/]*|103\\.39\\.222\\.[^/]*|42\\.157\\.129\\.25|211\\.99\\.98\\.63|111\\.180\\.204\\.11|211\\.99\\.98\\.[^/]*,|103\\.44\\.236\\.131:8001|211\\.154\\.21\\.150:8020)(?::\\d{1,5})?(?:\\/)?\\/api\\/live\\/room\\/detail").test(request.url)) return;
         return exchange(script_NSFW_byhz_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h3: {
+    h604: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:103\\.44\\.236\\.[^/]*,|byapi\\.[^/]*\\.com|211\\.99\\.98\\.[^/]*|103\\.39\\.222\\.[^/]*|42\\.157\\.129\\.25|211\\.99\\.98\\.63|111\\.180\\.204\\.11|211\\.99\\.98\\.[^/]*,|103\\.44\\.236\\.131:8001|211\\.154\\.21\\.150:8020)(?::\\d{1,5})?(?:\\/)?\\/api\\/my\\/profile").test(request.url)) return;
         return exchange(script_NSFW_byhz_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

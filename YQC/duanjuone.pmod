@@ -25,24 +25,24 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.duanju.one", "duanju.one"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "response", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "request", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h901", { type: "response", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h902", { type: "response", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h903", { type: "request", url: ["*://*.duanju.one/*", "*://duanju.one/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h901: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:duanju\\.one|www\\.duanju\\.one)\\/drama\\/[^/]+(?:\\/ep\\/\\d+)?$").test(request.url)) return;
         return exchange(script_NSFW_duanju_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h902: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:duanju\\.one|www\\.duanju\\.one)\\/account$").test(request.url)) return;
         return exchange(script_NSFW_duanju_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h903: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:duanju\\.one|www\\.duanju\\.one)\\/(?:player\\/(?:drama\\/[^/]+\\/ep\\/\\d+|sessions\\/(?:acquire|heartbeat|quota-status)|public-media\\/\\d+\\/grant)|updates\\/(?:play(?:\\?|$)|watch\\/[^/]+\\/\\d+))").test(request.url)) return;
         return exchange(script_NSFW_duanju_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
