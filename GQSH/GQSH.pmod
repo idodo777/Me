@@ -10,21 +10,30 @@
 export default {
   meta: {
     name: "锅圈食汇签到",
-    desc: "锅圈签到与积分任务，每天 08:20 自动跑。",
+    desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。",
     author: "ZenmoFeiShi",
-    version: "0.3",
+    version: "0.4",
     homepage: "https://github.com/ZenmoFeiShi/Qx",
     platforms: ["ios"],
   },
   connects: ["apigw.zzgqsh.com"],
+  settings: {
+    captureCK: { type: "switch", title: "抓取CK", desc: "打开锅圈App时抓登录凭证。抓到后可关掉，定时签到不受影响。", default: true },
+    runTime: { type: "text", title: "运行时间", desc: "每天签到时间，格式 时:分，如 08:20。填错按08:20。", default: "08:20" },
+  },
   configure(ctx) {
-    ctx.http({ decrypt: { hosts: ["apigw.zzgqsh.com"] } });
-    ctx.handler("gqCapture", {
-      type: "request",
-      url: "https://apigw.zzgqsh.com/mapp/req/customer.*",
-      timeout: "30s",
-    });
-    ctx.handler("gqCron", { type: "cron", cron: "20 8 * * *", timeout: "120s" });
+    if (ctx.settings.captureCK) {
+      ctx.http({ decrypt: { hosts: ["apigw.zzgqsh.com"] } });
+      ctx.handler("gqCapture", {
+        type: "request",
+        url: "https://apigw.zzgqsh.com/mapp/req/customer.*",
+        timeout: "30s",
+      });
+    }
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(ctx.settings.runTime || "").trim());
+    const h = m && +m[1] < 24 ? +m[1] : 8;
+    const min = m && +m[2] < 60 ? +m[2] : 20;
+    ctx.handler("gqCron", { type: "cron", cron: min + " " + h + " * * *", timeout: "120s" });
   },
   handlers: {
     gqCapture: {
