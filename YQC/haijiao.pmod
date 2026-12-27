@@ -15,7 +15,7 @@ export default {
     homepage: "https://yqc-premium.pages.dev/",
     platforms: ["ios"],
   },
-  connects: ["yqc-premium.pages.dev", "yqc-premium.com"],
+  connects: ["yqc-premium.pages.dev", "yqc-premium.com", "api.yqc-premium.com"],
   settings: {
     yqcVipKey: { type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥。" },
     yqcPolicyGroup: { type: "policy", title: "策略组", desc: "上游脚本的策略组参数。", default: "DIRECT" },

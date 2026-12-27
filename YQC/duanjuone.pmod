@@ -1,10 +1,10 @@
 // @pipe-pmod 1 module
 // 短剧One（浥轻尘私密专区，Pipe .pmod 版）
 // 上游作者: 浥轻尘 (https://t.me/yqc_000)
-// 上游更新时间: 2026/12/25 15:58:49
+// 上游更新时间: 2026/12/26 21:58:34
 // 拦截数量: 0；脚本数量: 3 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
-// 源 JS: 仓库 YQC/NSFW/duanju.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/NSFW/duanju.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -15,7 +15,7 @@ export default {
     homepage: "https://yqc-premium.pages.dev/",
     platforms: ["ios"],
   },
-  connects: ["yqc-premium.pages.dev", "yqc-premium.com"],
+  connects: ["yqc-premium.pages.dev", "yqc-premium.com", "api.yqc-premium.com"],
   settings: {
     yqcVipKey: { type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥。" },
     yqcPolicyGroup: { type: "policy", title: "策略组", desc: "上游脚本的策略组参数。", default: "DIRECT" },
