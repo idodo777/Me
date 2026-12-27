@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 0；脚本数量: 2 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/tidal.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/tidal.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.tidal.com", "tidal.com"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.tidal.com/*", "*://tidal.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*.tidal.com/*", "*://tidal.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2001", { type: "response", url: ["*://*.tidal.com/*", "*://tidal.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h2002", { type: "request", url: ["*://*.tidal.com/*", "*://tidal.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h2001: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/api\\.tidal\\.com\\/v1\\/users\\/\\d+\\/subscription").test(request.url)) return;
         return exchange(script_SFW_tidal_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h2002: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/(open)?api\\.tidal\\.com\\/v[12]\\/(trackManifests\\/\\d+|tracks\\/\\d+\\/playbackinfo)").test(request.url)) return;
         return exchange(script_SFW_tidal_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

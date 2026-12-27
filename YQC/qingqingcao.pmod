@@ -1,10 +1,10 @@
 // @pipe-pmod 1 module
 // 青青草（浥轻尘私密专区，Pipe .pmod 版）
 // 上游作者: 浥轻尘 (https://t.me/yqc_000)
-// 上游更新时间: 2026/12/25 15:58:49
+// 上游更新时间: 2026/12/26 21:58:34
 // 拦截数量: 0；脚本数量: 3 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
-// 源 JS: 仓库 YQC/NSFW/qqc.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/NSFW/qqc.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,24 +25,24 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1901", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1902", { type: "request", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1903", { type: "response", url: ["*://*/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1901: {
       async response(request, response, pipe) {
         if (!new RegExp("^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)").test(request.url)) return;
         return exchange(script_NSFW_qqc_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h1902: {
       async request(request, pipe) {
         if (!new RegExp("^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+").test(request.url)) return;
         return exchange(script_NSFW_qqc_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h1903: {
       async response(request, response, pipe) {
         if (!new RegExp("^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)").test(request.url)) return;
         return exchange(script_NSFW_qqc_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

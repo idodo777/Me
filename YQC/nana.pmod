@@ -25,10 +25,10 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.pwa.na", "*.pwa.naap", "*.pwa.nah", "*.pwa.nap", "*.pwa.napw", "pwa.na", "pwa.naap", "pwa.nah", "pwa.nap", "pwa.napw"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.pwa.nah/*", "*://pwa.nah/*", "*://*.pwa.nap/*", "*://pwa.nap/*", "*://*.pwa.napw/*", "*://pwa.napw/*", "*://*.pwa.naap/*", "*://pwa.naap/*", "*://*.pwa.na/*", "*://pwa.na/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1701", { type: "response", url: ["*://*.pwa.nah/*", "*://pwa.nah/*", "*://*.pwa.nap/*", "*://pwa.nap/*", "*://*.pwa.napw/*", "*://pwa.napw/*", "*://*.pwa.naap/*", "*://pwa.naap/*", "*://*.pwa.na/*", "*://pwa.na/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1701: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))").test(request.url)) return;
         return exchange(script_NSFW_nana_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 0；脚本数量: 2 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/mgtv.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/mgtv.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.mgtv.com", "*.tv.com", "mgtv.com", "tv.com"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.tv.com/*", "*://tv.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "response", url: ["*://*.mgtv.com/*", "*://mgtv.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1601", { type: "response", url: ["*://*.tv.com/*", "*://tv.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1602", { type: "response", url: ["*://*.mgtv.com/*", "*://mgtv.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1601: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/mobile((-stream\\d?)|\\d|)\\.api\\.(mg|hunan)tv\\.com\\/v\\d\\/video\\/(getS|s)ource").test(request.url)) return;
         return exchange(script_SFW_mgtv_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h1602: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.*mgtv.com.*(GetUserInfo|module\\/list\\?_support|app\\/bdboot|pullReleaseInfo|floor\\/detail|entry\\?_support)").test(request.url)) return;
         return exchange(script_SFW_mgtv_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
