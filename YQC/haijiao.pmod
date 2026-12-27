@@ -1,17 +1,17 @@
 // @pipe-pmod 1 module
 // 海角社区（浥轻尘私密专区，Pipe .pmod 版）
 // 上游作者: 浥轻尘 (https://t.me/yqc_000)
-// 上游更新时间: 2026/12/25 15:58:49
+// 上游更新时间: 2026/12/26 21:58:34
 // 拦截数量: 0；脚本数量: 2 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
-// 源 JS: 仓库 YQC/NSFW/haijiao.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/NSFW/haijiao.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
     name: "海角社区",
     desc: "浥轻尘私密专区 · 海角社区，脚本原文内嵌，填会员密钥。",
     author: "浥轻尘",
-    version: "0.4",
+    version: "0.5",
     homepage: "https://yqc-premium.pages.dev/",
     platforms: ["ios"],
   },
@@ -136,8 +136,8 @@ const exchange = async (script, pipe, { request, response, read, argument }) => 
 function script_NSFW_haijiao_vip_js() {
 /*
  # > 软件名称: 海角社区
- # > 脚本描述: 解锁所有付费视频、音频、图文
- # > 更新时间: 2026-12-25 15:51:20
+ # > 脚本描述: 解锁所有付费视频、音频、图文、V视频
+ # > 更新时间: 2026-12-26 23:20:17
  # > 会员导航: https://yqc-premium.pages.dev/
  */
 (() => { // webpackBootstrap
@@ -8902,6 +8902,7 @@ const APP_ID = 'haijiao'
 const REMOTE_PATH = 'nsfw'
 const VIDEO_ATTACHMENT_ACTION = 'video-center-attachment'
 const ATTACHMENT_PATH_PATTERN = /^\/api\/attachment$/
+const VIDEO_LOAD_FAILED_MESSAGE = '视频加载失败，请稍后重试'
 const FAKE_REPLY_DATA =
     'WlhsS2QxbFhaR3hKYW5BM1NXNUNhRm95VldsUGFrVnpTVzE0Y0dKWGJEQkphbTk1VFVOM2FXUkhPVEJaVjNkcFQycEdPVXhEU25sYVdFNHhZa2hTZWtscWNHSmxlVXB0WWtjNWRtTnBTVFpOVTNkcFpGaE9iR05zT1hCYVEwazJUVk4zYVdKdGJHcGhNalZvWWxkVmFVOXBURzEwWVZodmRtSjJiSE5LWjJjME5FZDFTVVpDZVZwWE1YQmtWekJuTlV4cFZEVk1jWEpKYVhkcFpHMXNkMGxxYnpCTVEwcHRXVmN4ZG1SWVRXbFBiVnBvWWtoT2JFeERTbXBhV0Vvd1lWZGFjRnBYVVdsUGJsSjVaRmRWYzBsdFRteGpibEpYWVZkU2JHSjVTVFprU0VveFdsTjNhVmt5Vm5sa1JrSjVZakphYkdNelRuWmphVWsyV20xR2MyTXlWWE5KYlVZeVdWaFNhR05wU1RaSmFsVjNTV2wzYVdOdFZuZGlTR3htWVZkUmFVOXFVWHBOZWtrMFQxUlZOVXhEU21waU1qRjBXbGMxTUZneVRuWmtWelV3U1dwdmQweERTbXBpTWpVd1dsYzFNRWxxYjJsUVIyZ3dZbGQzSzFCSGFHeFpWMUVyVUVNNWIxcFhSbXRRYW5ocFlqSlNOVkJxZUhkUWRXVm5kRTlwYm04clV6UnJLMWQ0Ym5Vck9HcFBWMGxvSzFkTWRpdFhTV2gxVXpaeGVuZDJZMFEwT0V3eVNuWmFTR3NyVUVNNWIyUkhNWE5RYVVselNXMXNlbGd6VG1oaVIxVnBUMjVTZVdSWFZYTkpia0o1WVZkT2JFbHFiM2RNUTBwcFpGaHNSR0l6Vm5Wa1EwazJUVU4zYVZsWVVqQlpWMDV2WWxkV2RXUklUV2xQYlRVeFlrZDNjMGx0VG5sYVYwWXdXbFk1TUdGWE1XeEphbTlwVFdwQmVVNURNSGRPVXpCM1RYbEJlRTFFYjNwT2FtOTVUa05KYzBsdGJIcFlNbmh3WVRKVmFVOXRXbWhpU0U1c1RFTktjMkZYZEd4WU1rNTJaRmMxTUVscWIzZE1RMHAzWTIxV01HUkliR1prUjJ4MFdsTkpOa2xxUVRGTVZFRjZTV2wzYVdSSGJEQmlSMVZwVDI1emFXRlhVV2xQYWtGelNXMDFhR0pYVldsUGFVbHBURU5LYW1JeU5YcGtWekZzU1dwdmQweERTbXBpTWpWNlpGY3hiRkpYTld0SmFtOTNURU5LY0ZreU9YVkphbTlwU1c0d2MwbHRUblppVnpGc1ltMVNabUpIYkhwa1EwazJWekV4T1ZoWU1EMD0='
 const EMPTY_BANNER_DATA = 'WW01V2MySkJQVDA9'
@@ -8959,20 +8960,21 @@ function normalizePositiveInteger(value) {
 }
 
 /**
- * 解析 V视频播放页发出的附件请求。
+ * 解析需要代理解锁的附件请求。
+ * 所有携带合法附件 ID 的附件请求统一走桥接，包括 V视频与原生播放器各条线路。
  *
  * @param {object} context 当前重写上下文
- * @returns {{ attachmentId: number }|null} 仅当请求目标是视频中心附件且 ID 合法时返回解析结果
+ * @returns {{ attachmentId: number, siteNative: boolean }|null} ID 合法时返回解析结果
  */
 function readVideoAttachmentRequest(context) {
     if (!ATTACHMENT_PATH_PATTERN.test(context.url.pathname)) return null
 
     const body = safeJsonParse(readRequestBody(context.request), null)
     if (!body || typeof body !== 'object' || Array.isArray(body)) return null
-    if (body.resource_type !== 'video_center') return null
+    const isVideoCenter = body.resource_type === 'video_center'
 
     const attachmentId = normalizePositiveInteger(body.id)
-    return attachmentId ? { attachmentId } : null
+    return attachmentId ? { attachmentId, siteNative: !isVideoCenter } : null
 }
 
 /**
@@ -8980,17 +8982,15 @@ function readVideoAttachmentRequest(context) {
  *
  * @param {object} context 当前重写上下文
  * @returns {object} 远端桥接请求体
- * @throws {UserVisibleError} 请求体无法解析出合法附件 ID 时抛出
  */
 function buildVideoAttachmentPayload(context) {
     const videoRequest = readVideoAttachmentRequest(context)
-    if (!videoRequest) {
-        throw new UserVisibleError('海角社区 V视频附件请求解析失败')
-    }
+    if (!videoRequest) return null
 
     return {
         action: VIDEO_ATTACHMENT_ACTION,
         attachmentId: videoRequest.attachmentId,
+        siteNative: videoRequest.siteNative,
         url: context.request.url
     }
 }
@@ -9001,12 +9001,11 @@ function buildVideoAttachmentPayload(context) {
  * @param {object} options 回写上下文与远端结果
  * @param {object} options.context 当前重写上下文
  * @param {unknown} options.upstream 后端返回的三层 Base64 附件数据
- * @returns {void}
- * @throws {UserVisibleError} 后端未返回附件密文时抛出
+ * @returns {boolean} 成功回写时为 true
  */
 function applyVideoAttachmentResult({ context, upstream }) {
     if (typeof upstream !== 'string' || !upstream) {
-        throw new UserVisibleError('海角社区 V视频播放地址为空')
+        return false
     }
 
     context.remote.upstream = {
@@ -9023,38 +9022,49 @@ function applyVideoAttachmentResult({ context, upstream }) {
             data: upstream
         })
     }
+    return true
 }
 
 /**
- * 请求阶段处理附件接口：仅 V视频请求走远端解锁，其余帖子附件原样放行。
+ * 请求阶段处理附件接口：桥接失败只记录日志，并静默回退原始请求。
  *
  * @param {object} context 当前重写上下文
  * @returns {Promise<void>}
- * @throws {UserVisibleError} 远端未返回附件密文时抛出
  */
 async function rewriteVideoAttachment(context) {
-    if (!readVideoAttachmentRequest(context)) {
+    try {
+        const videoRequest = readVideoAttachmentRequest(context)
+        if (!videoRequest) {
+            context.response.doneEmpty = true
+            throw new UserVisibleError(VIDEO_LOAD_FAILED_MESSAGE)
+        }
+
+        const upstream = await executeRemoteBridgeRequest({
+            rewrite: {
+                type: 'script-analyze-echo-response'
+            },
+            remote: {
+                code: APP_ID,
+                remotePath: REMOTE_PATH,
+                method: 'POST',
+                buildPayload: buildVideoAttachmentPayload
+            },
+            context,
+            serverHost: context.serverHost,
+            policyGroup: context.policyGroup,
+            vipKey: context.vipKey
+        })
+
+        if (!applyVideoAttachmentResult({ context, upstream })) {
+            context.response.doneEmpty = true
+            throw new UserVisibleError(VIDEO_LOAD_FAILED_MESSAGE)
+        }
+    } catch (error) {
         context.response.doneEmpty = true
-        return
+        throw error instanceof UserVisibleError && error.message === VIDEO_LOAD_FAILED_MESSAGE
+            ? error
+            : new UserVisibleError(VIDEO_LOAD_FAILED_MESSAGE)
     }
-
-    const upstream = await executeRemoteBridgeRequest({
-        rewrite: {
-            type: 'script-analyze-echo-response'
-        },
-        remote: {
-            code: APP_ID,
-            remotePath: REMOTE_PATH,
-            method: 'POST',
-            buildPayload: buildVideoAttachmentPayload
-        },
-        context,
-        serverHost: context.serverHost,
-        policyGroup: context.policyGroup,
-        vipKey: context.vipKey
-    })
-
-    applyVideoAttachmentResult({ context, upstream })
 }
 
 async function rewriteRemoteData(context) {

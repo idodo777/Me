@@ -1,17 +1,17 @@
 // @pipe-pmod 1 module
 // JAVDB（浥轻尘私密专区，Pipe .pmod 版）
 // 上游作者: 浥轻尘 (https://t.me/yqc_000)
-// 上游更新时间: 2026/12/25 15:58:49
+// 上游更新时间: 2026/12/26 21:58:34
 // 拦截数量: 0；脚本数量: 1 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
-// 源 JS: 仓库 YQC/NSFW/javdb.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/NSFW/javdb.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
     name: "JAVDB",
     desc: "浥轻尘私密专区 · JAVDB，脚本原文内嵌，填会员密钥。",
     author: "浥轻尘",
-    version: "0.4",
+    version: "0.5",
     homepage: "https://yqc-premium.pages.dev/",
     platforms: ["ios"],
   },
@@ -23,14 +23,14 @@ export default {
   configure(ctx) {
     ctx.rules(["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"]);
     ctx.http({
-      decrypt: { hosts: ["*.aliycloud.com", "*.btyjscl.com", "*.ffaoa.com", "*.hechuangxinxi.xyz", "*.jdforrepam.com", "*.pxxgg.xyz", "*.spthgb.com", "*.thucul.com", "*.ujvnmkx.cn", "*.wwwuh5.cn", "*.yijingluowangluo.xyz", "aliycloud.com", "btyjscl.com", "ffaoa.com", "hechuangxinxi.xyz", "jdforrepam.com", "pxxgg.xyz", "spthgb.com", "thucul.com", "ujvnmkx.cn", "wwwuh5.cn", "yijingluowangluo.xyz"] },
+      decrypt: { hosts: ["*.aliycloud.com", "*.btyjscl.com", "*.czssdgz.com", "*.ffaoa.com", "*.hechuangxinxi.xyz", "*.jdforrepam.com", "*.pxxgg.xyz", "*.spthgb.com", "*.thucul.com", "*.ujvnmkx.cn", "*.wwwuh5.cn", "*.yijingluowangluo.xyz", "aliycloud.com", "btyjscl.com", "czssdgz.com", "ffaoa.com", "hechuangxinxi.xyz", "jdforrepam.com", "pxxgg.xyz", "spthgb.com", "thucul.com", "ujvnmkx.cn", "wwwuh5.cn", "yijingluowangluo.xyz"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.pxxgg.xyz/*", "*://pxxgg.xyz/*", "*://*.ujvnmkx.cn/*", "*://ujvnmkx.cn/*", "*://*.jdforrepam.com/*", "*://jdforrepam.com/*", "*://*.yijingluowangluo.xyz/*", "*://yijingluowangluo.xyz/*", "*://*.wwwuh5.cn/*", "*://wwwuh5.cn/*", "*://*.hechuangxinxi.xyz/*", "*://hechuangxinxi.xyz/*", "*://*.aliycloud.com/*", "*://aliycloud.com/*", "*://*.ffaoa.com/*", "*://ffaoa.com/*", "*://*.btyjscl.com/*", "*://btyjscl.com/*", "*://*.thucul.com/*", "*://thucul.com/*", "*://*.spthgb.com/*", "*://spthgb.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h0", { type: "response", url: ["*://*.pxxgg.xyz/*", "*://pxxgg.xyz/*", "*://*.ujvnmkx.cn/*", "*://ujvnmkx.cn/*", "*://*.jdforrepam.com/*", "*://jdforrepam.com/*", "*://*.yijingluowangluo.xyz/*", "*://yijingluowangluo.xyz/*", "*://*.wwwuh5.cn/*", "*://wwwuh5.cn/*", "*://*.hechuangxinxi.xyz/*", "*://hechuangxinxi.xyz/*", "*://*.aliycloud.com/*", "*://aliycloud.com/*", "*://*.ffaoa.com/*", "*://ffaoa.com/*", "*://*.btyjscl.com/*", "*://btyjscl.com/*", "*://*.thucul.com/*", "*://thucul.com/*", "*://*.spthgb.com/*", "*://spthgb.com/*", "*://*.czssdgz.com/*", "*://czssdgz.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
     h0: {
       async response(request, response, pipe) {
-        if (!new RegExp("^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)").test(request.url)) return;
+        if (!new RegExp("^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)").test(request.url)) return;
         return exchange(script_NSFW_javdb_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
