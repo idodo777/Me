@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.haijiao.com", "haijiao.com"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.haijiao.com/*", "*://haijiao.com/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*.haijiao.com/*", "*://haijiao.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1101", { type: "response", url: ["*://*.haijiao.com/*", "*://haijiao.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1102", { type: "request", url: ["*://*.haijiao.com/*", "*://haijiao.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1101: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.*haijiao\\.com\\/api\\/(?:topic\\/\\d+|login\\/signin|user\\/(?:current|info\\/\\d+)|banner\\/banner_list|comment\\/reply_list|video-center\\/video\\/(?:list|detail))").test(request.url)) return;
         return exchange(script_NSFW_haijiao_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h1102: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/.*haijiao\\.com\\/api\\/attachment(?:\\?|$)").test(request.url)) return;
         return exchange(script_NSFW_haijiao_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

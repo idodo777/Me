@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 0；脚本数量: 2 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/SFW/klx.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/SFW/klx.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -25,17 +25,17 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.com.cn", "com.cn"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.com.cn/*", "*://com.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*.com.cn/*", "*://com.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1401", { type: "response", url: ["*://*.com.cn/*", "*://com.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1402", { type: "request", url: ["*://*.com.cn/*", "*://com.cn/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1401: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/api\\.vistopia\\.com\\.cn\\/api\\/v\\d\\/(reader\\/(section-)?detail|user\\/profile|vip\\/get-module-list)").test(request.url)) return;
         return exchange(script_SFW_klx_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h1402: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/api\\.vistopia\\.com\\.cn\\/api\\/v\\d\\/services\\/play-token").test(request.url)) return;
         return exchange(script_SFW_klx_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

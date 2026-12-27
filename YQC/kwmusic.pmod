@@ -4,7 +4,7 @@
 // 上游更新时间: 2026/11/28 23:27:47
 // 拦截数量: 6；脚本数量: 13 条注册 / 1 个脚本文件（原文内嵌）
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
-// 源 JS: 仓库 YQC/FREE/kuwo.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
+// 源 JS: 上游 Scripts/FREE/kuwo.vip.js 原文内嵌 handler（Pipe 无远程加载）；会员密钥走 settings secret，不写死，装哪件填哪件。
 /** @satisfies {PmodSubModule<{ yqcVipKey: string, yqcPolicyGroup: string }>} */
 export default {
   meta: {
@@ -33,94 +33,94 @@ export default {
         { match: "^https?:\\/\\/abt-kuwo\\.tencentmusic\\.com\\/kuwo\\/ui\\/info", text: "{}", status: 200, headers: { "Content-Type": "application/json" } },
       ],
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h1", { type: "request", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h2", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h3", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h4", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h5", { type: "request", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h6", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h7", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h8", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h9", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h10", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h11", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
-    ctx.handler("h12", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*", "*://*.dnse1.com/*", "*://dnse1.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1501", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1502", { type: "request", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1503", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1504", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1505", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1506", { type: "request", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1507", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1508", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1509", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1510", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1511", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1512", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1513", { type: "response", url: ["*://*.kuwo.cn/*", "*://kuwo.cn/*", "*://*.dnse1.com/*", "*://dnse1.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1501: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/vip\\/enc\\/user\\/vip").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h1: {
+    h1502: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/music(pay)?\\.kuwo\\.cn\\/music\\.pay\\?newver=3").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h2: {
+    h1503: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/.+\\.kuwo\\.cn\\/mobi\\.s\\?f=kwxs&q=").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h3: {
+    h1504: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/tingshu\\.kuwo\\.cn\\/api\\/v2\\/pay\\/app\\/getConfigInfo").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h4: {
+    h1505: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/tingshu\\.kuwo\\.cn\\/v2\\/api\\/pay\\/payInfo\\/kwplayer\\/payMiniBar").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h5: {
+    h1506: {
       async request(request, pipe) {
         if (!new RegExp("^https?:\\/\\/audiobookpay\\.kuwo\\.cn\\/a\\.p\\?simpleToken=1").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h6: {
+    h1507: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/audiobookpay\\.kuwo\\.cn\\/a\\.p\\?newver=3").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h7: {
+    h1508: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/(commercia\\/)?vip\\/(v2\\/theme\\?op\\=gd|(player\\/getStyleListByModel|hanger\\/wear))").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h8: {
+    h1509: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/vip\\/v\\d\\/user\\/vip").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h9: {
+    h1510: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/commercia\\/vip\\/dressCenter\\/getTabList").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h10: {
+    h1511: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/commercia\\/vipTab\\/myTab\\/base").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h11: {
+    h1512: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/vip1\\.kuwo\\.cn\\/commercia\\/userAssets\\/downloadCoupon\\/reduce").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
       },
     },
-    h12: {
+    h1513: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/homepages\\.kuwo\\.cn(\\.eo\\.dnse1\\.com)?\\/mgxh\\.s").test(request.url)) return;
         return exchange(script_FREE_kuwo_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });

@@ -25,10 +25,10 @@ export default {
     ctx.http({
       decrypt: { hosts: ["*.aliycloud.com", "*.btyjscl.com", "*.czssdgz.com", "*.ffaoa.com", "*.hechuangxinxi.xyz", "*.jdforrepam.com", "*.pxxgg.xyz", "*.spthgb.com", "*.thucul.com", "*.ujvnmkx.cn", "*.wwwuh5.cn", "*.yijingluowangluo.xyz", "aliycloud.com", "btyjscl.com", "czssdgz.com", "ffaoa.com", "hechuangxinxi.xyz", "jdforrepam.com", "pxxgg.xyz", "spthgb.com", "thucul.com", "ujvnmkx.cn", "wwwuh5.cn", "yijingluowangluo.xyz"] },
     });
-    ctx.handler("h0", { type: "response", url: ["*://*.pxxgg.xyz/*", "*://pxxgg.xyz/*", "*://*.ujvnmkx.cn/*", "*://ujvnmkx.cn/*", "*://*.jdforrepam.com/*", "*://jdforrepam.com/*", "*://*.yijingluowangluo.xyz/*", "*://yijingluowangluo.xyz/*", "*://*.wwwuh5.cn/*", "*://wwwuh5.cn/*", "*://*.hechuangxinxi.xyz/*", "*://hechuangxinxi.xyz/*", "*://*.aliycloud.com/*", "*://aliycloud.com/*", "*://*.ffaoa.com/*", "*://ffaoa.com/*", "*://*.btyjscl.com/*", "*://btyjscl.com/*", "*://*.thucul.com/*", "*://thucul.com/*", "*://*.spthgb.com/*", "*://spthgb.com/*", "*://*.czssdgz.com/*", "*://czssdgz.com/*"], timeout: "60s", maxBytes: 8388608 });
+    ctx.handler("h1201", { type: "response", url: ["*://*.pxxgg.xyz/*", "*://pxxgg.xyz/*", "*://*.ujvnmkx.cn/*", "*://ujvnmkx.cn/*", "*://*.jdforrepam.com/*", "*://jdforrepam.com/*", "*://*.yijingluowangluo.xyz/*", "*://yijingluowangluo.xyz/*", "*://*.wwwuh5.cn/*", "*://wwwuh5.cn/*", "*://*.hechuangxinxi.xyz/*", "*://hechuangxinxi.xyz/*", "*://*.aliycloud.com/*", "*://aliycloud.com/*", "*://*.ffaoa.com/*", "*://ffaoa.com/*", "*://*.btyjscl.com/*", "*://btyjscl.com/*", "*://*.thucul.com/*", "*://thucul.com/*", "*://*.spthgb.com/*", "*://spthgb.com/*", "*://*.czssdgz.com/*", "*://czssdgz.com/*"], timeout: "60s", maxBytes: 8388608 });
   },
   handlers: {
-    h0: {
+    h1201: {
       async response(request, response, pipe) {
         if (!new RegExp("^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)").test(request.url)) return;
         return exchange(script_NSFW_javdb_vip_js, pipe, { request, response, read: "text", argument: `yqc_vip_key=${pipe.settings.yqcVipKey ?? ""}&yqc_policy_group=${pipe.settings.yqcPolicyGroup ?? "DIRECT"}` });
