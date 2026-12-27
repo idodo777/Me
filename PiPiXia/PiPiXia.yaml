@@ -1,0 +1,28 @@
+# 皮皮虾去广告（Egern 版）
+# 上游作者: 可莉
+# 上游更新时间: 2026-10-02 13:57:49
+# 拦截数量: 5（本地回复 3 + 体改写 2）；脚本数量: 0（上游无 JS，纯重写）
+# 来源: https://hub.kelee.one/plugins/PiPiXia_remove_ads.lpx
+name: 皮皮虾去广告
+description: 拦截开屏与信息流广告 0.1
+author: 可莉
+homepage: https://hub.kelee.one
+icon: https://hub.kelee.one/icons/app/PiPiXia.png
+url_rewrites:
+  - match: "^https://api(5-lq)?\\.pipix\\.com/api/ad/"
+    location: "http://reject-dict/"
+  - match: "^https://api(5-lq)?\\.pipix\\.com/bds/banner/"
+    location: "http://reject-dict/"
+  - match: "^https://api(5-lq)?\\.pipix\\.com/bds/feed/follow_feed/"
+    location: "http://reject-dict/"
+body_rewrites:
+  - response_jq:
+      match: "^https://api(5-lq)?\\.pipix\\.com/bds/feed/stream/v2/"
+      filter: "if (.data.data|type)==\"array\" then .data.data |= map(select(has(\"ad_info\")|not)) else . end"
+  - response_jq:
+      match: "^https://api(5-lq)?\\.pipix\\.com/bds/user/check_in/"
+      filter: "if (.data.profile_entrances|type)==\"array\" then .data.profile_entrances |= map(select(.title != \"放心借\" and .title != \"洋钱罐借款\")) else . end | del(.data.pet_interface_message)"
+mitm:
+  hostnames:
+    - api.pipix.com
+    - api5-lq.pipix.com
