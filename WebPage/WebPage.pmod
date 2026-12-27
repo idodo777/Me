@@ -114,7 +114,7 @@ const exchange = async (script, pipe, { request, response, read, argument }) => 
 export default {
   meta: {
     name: "WebPage",
-    desc: "移除网页广告。脚本内嵌上游原文经官方 shim 运行；reject(404) 以 reject 代替。",
+    desc: "移除网页广告。针对：百度（首页/知道）、豆瓣、谷歌CN重定向、123AV、TwiXive、黑料网、移花宫、观影、什么值得冲、夜未央、字母圈、E-Hentai、Hanime1、JavDB、MissAV、PornHub、Avple、wumaobi。脚本内嵌上游原文经官方 shim 运行；reject(404) 以 reject 代替。",
     author: "RuCu6",
     version: "0.3",
     homepage: "https://github.com/RuCu6",
