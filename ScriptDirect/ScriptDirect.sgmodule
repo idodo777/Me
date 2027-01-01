@@ -1,0 +1,20 @@
+#!name=脚本直达合集
+#!desc=浏览器直达墨鱼/可莉脚本源码，不跳主页不下载 0.1
+#!author=聪明豆
+#!homepage=https://github.com/idodo777/Me/tree/main/ScriptDirect
+#!system=ios
+
+# 墨鱼 ddgksf2013.top/scripts/*.js：只认 Surge/Loon/Quantumult X 等客户端 UA，
+# 浏览器 UA 返回 302 跳主页。改 UA 为 Surge 直达源码。
+# 可莉 hub.kelee.one/plugins/*.lpx：返回 application/octet-stream，浏览器只下载不显示；
+# kelee.one 本站另有 UA 门（浏览器 403）。改 UA 为 Loon，响应头改 text/plain + inline 直显。
+# 只匹配脚本/插件直链，两站主页和其他页面不受影响。
+
+[Header Rewrite]
+http-request ^https://ddgksf2013\.top/scripts/[^?#]+\.js(?:\?.*)?$ header-replace User-Agent Surge iOS/3374
+http-request ^https://(?:hub\.)?kelee\.one/(?:plugins|Tool/Loon/Lpx)/[^?#]+\.lpx(?:\?.*)?$ header-replace User-Agent Loon/786 CFNetwork/1568.200.51 Darwin/24.1.0
+http-response ^https://(?:hub\.)?kelee\.one/(?:plugins|Tool/Loon/Lpx)/[^?#]+\.lpx(?:\?.*)?$ header-replace Content-Type text/plain; charset=utf-8
+http-response ^https://(?:hub\.)?kelee\.one/(?:plugins|Tool/Loon/Lpx)/[^?#]+\.lpx(?:\?.*)?$ header-add Content-Disposition inline
+
+[MITM]
+hostname = %APPEND% ddgksf2013.top, hub.kelee.one, kelee.one
