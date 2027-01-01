@@ -8,8 +8,8 @@ export const meta = {
   api: 1,
   id: "me.idodo777.jd-pure",
   name: "Hey京东！",
-  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 1.0",
-  version: "1.0",
+  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。Pipe 版不换资产卡片模板（换模板在 Pipe 里顶卡回退默认、显示登录/注册）。 1.1",
+  version: "1.1",
   author: "Hey-sayiwanna",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["rules", "mitm", "network"],
@@ -350,11 +350,10 @@ function runUpstream(ctx) {
     if (!obj || typeof obj !== "object") return $done({});
     let changed = false;
     try { changed = handler(obj) === true; } catch (_) { changed = false; }
-    // 资产卡片换模板要先核对（多数时候读一下存的结果就行），所以「我的」页单独收尾
-    if (fid === "personinfoBusiness" && !/JDWaimai/i.test(ua)) {
-      const eq = Array.isArray(obj.floors) ? obj.floors.find((f) => f && f.data && f.data.tnData && f.data.tnConfig && /@jdmine_equityFloor_v26@[\d.]+$/.test(String(f.data.tnConfig.templateId || ""))) : null;
-      if (eq) return cardStyle(eq, () => $done({ body: JSON.stringify(obj) }));
-    }
+    // Pipe 适配（2027-01-01 真机）：资产卡片换模板（cardStyle）在 Pipe 里顶卡回退默认模板，
+    // 头像昵称变「登录/注册」、资产变通用文案（数据本身存活，点进去是个人主页）。
+    // Pipe 版跳过换模板，保留京东原模板绑定登录态；代价是资产卡顶上白条可能回来。
+    // if (fid === "personinfoBusiness" && !/JDWaimai/i.test(ua)) { ... cardStyle ... }
     return $done(changed ? { body: JSON.stringify(obj) } : {});
 
     // ───────────────────────── H5 页 ─────────────────────────
@@ -776,7 +775,8 @@ function runUpstream(ctx) {
               if (filt(td, "equityList", (q) => !(q && q.functionId === "couponMiaoSong"))) ch = true;
               // v28：资产栏里除了资产本身和「更多」，其他带跳转链接的都是推广
               if (isJd && Array.isArray(td.equityList) && td.equityList.length) for (const k of Object.keys(td)) {
-                if (k !== "equityList" && k !== "more" && td[k] && typeof td[k] === "object" && JSON.stringify(td[k]).includes('"jumpUrl"')) { delete td[k]; ch = true; }
+                // Pipe 适配：带 jumpUrl 的用户/PLUS/头像类键不删，删了顶卡登录态显示没了
+              if (k !== "equityList" && k !== "more" && !/user|person|plus|avatar|nick|head|member|identity|account|profile/i.test(k) && td[k] && typeof td[k] === "object" && JSON.stringify(td[k]).includes('"jumpUrl"')) { delete td[k]; ch = true; }
               }
             }
             // v11：右上角「设置」上冒出来的「工具」气泡
