@@ -3,7 +3,8 @@
 // 上游更新时间：2026-12-20（v1.35，支持腾讯视频 9.05.06、兼容 9.04.66）
 // 拦截数量：33（规则 30 + 本地回复 3）；脚本数量：1（handler 3 个：请求 1 + 响应 2）
 // 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/TencentVideoAdBlock.sgmodule
-// 移植说明：[Rule] 原样进 layer.rules；[Map Local] 进 layer.http.map_local（l.qq.com 那条
+// 移植说明：[Rule] 原样进 layer.rules（2027-01-01 1.0：7 条纯 DOMAIN REJECT 补
+//   pre-matching，TalknTone 实证无 pre 会被放行；QUIC/AND 条件规则不动）；[Map Local] 进 layer.http.map_local（l.qq.com 那条
 //   原正则 (?!fairplay\.) 前瞻原样保留）；
 //   [Script] 三条改 handlers（url 正则、maxSize/timeoutMs 数值），上游 JS 原文内嵌在
 //   txScript() 里，$request/$response/$argument/$persistentStore/$done 由垫片提供；
@@ -17,9 +18,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.9",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.0",
   author: "Hey-sayiwanna",
-  version: "0.9",
+  version: "1.0",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -63,13 +64,13 @@ export const layer = {
     "AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP",
     "AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC)),REJECT-NO-DROP",
     // 私有旁路调度域名：REJECT-NO-DROP 立即断开，不让 App 干等超时
-    "DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP",
-    "DOMAIN,tacc.video.qq.com,REJECT-NO-DROP",
-    "DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP",
-    "DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP",
-    "DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP",
-    "DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP",
-    "DOMAIN,dp3.qq.com,REJECT-NO-DROP",
+    "DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,tacc.video.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP,pre-matching",
+    "DOMAIN,dp3.qq.com,REJECT-NO-DROP,pre-matching",
     // 广点通 / AMS 互动开屏图标 / 阿里 Tanx 程序化开屏素材、互动手势浮层与第三方曝光监测秒断
     "DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP,pre-matching",
     "DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP,pre-matching",
