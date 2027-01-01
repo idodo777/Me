@@ -1,13 +1,15 @@
-// 上游作者：sgmodule 文件头未注明（Hey 模块，仓库内无作者名）
-// 上游更新时间：sgmodule 文件头未注明（desc 标注 v9）
+// 上游作者：Hey-sayiwanna
+// 上游更新时间：2026-12-18（v9）
 // 拦截数量：1（REJECT-NO-DROP 1 条；规则共 34 条，其余 33 条为 DIRECT 直连）
 // 脚本数量：0
-// 来源：idodo777/Me 仓库 AppleDirect/AppleDirect.sgmodule（文件头无来源链接）
+// 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/AppleDirect.sgmodule
 
 export const meta = {
   name: "Hey苹果直连！",
-  desc: "App Store、Apple Music、图书与云上贵州 iCloud 直连提速 0.1",
-  version: "0.1",
+  desc: "v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。 0.2",
+  author: "Hey-sayiwanna",
+  homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
+  version: "0.2",
   permissions: ["routing"],
   mitm: [],
   connects: [],

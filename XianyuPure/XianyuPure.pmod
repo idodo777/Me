@@ -1,17 +1,17 @@
 // 上游作者：Hey-sayiwanna
-// 上游更新时间：2026-12-26（sgmodule #!date，v10，支持闲鱼 7.29.60）
+// 上游更新时间：2026-12-26（sgmodule v10，支持闲鱼 7.29.60）
 // 拦截数量：33（REJECT-NO-DROP 32 条 + Map Local 本地答复 1 条；规则共 33 条，另 1 条 DIRECT 直连）
 // 脚本数量：1（上游 JS 1 份原文内嵌，handler 3 个：Map Local 答复 / 设置页请求 / 核心响应）
-// 来源：https://github.com/Hey-sayiwanna/Surge-Modules（仓库内 XianyuPure/XianyuPure.sgmodule + XianyuPure.v10.js）
+// 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/Xianyu/XianyuPure.sgmodule
 // 2027-01-01 按 Pipe 新手册移植：具名导出 meta/layer/handlers，handler url 为正则；
 // [Map Local] 改 request handler 返回 Response；上游 JS 原文内嵌，Surge 全局由垫片提供。
 // sgmodule 无 #!arguments，故无 settings；自定义在闲鱼「我的 → 去广告设置」，配置存 pipe.storage。
 
 export const meta = {
   name: "Hey闲鱼！",
-  desc: "闲鱼去广告：开屏、首页、搜索、消息、我的页精简，自定义在我的→去广告设置 0.1",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.2",
   author: "Hey-sayiwanna",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["routing", "mitm"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],

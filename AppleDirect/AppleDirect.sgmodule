@@ -1,5 +1,7 @@
 #!name=Hey苹果直连！
 #!desc=v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 
 [Rule]
 # 1. 苹果无解析记录联邦学习空域名秒断（零 DNS 查询、省掉 650ms 空解析等待；全部去广告与 iAd 规则已移交 Hey News！）

@@ -2,14 +2,14 @@
 // 上游更新时间：2026-12-31（sgmodule 模块 v30，脚本 JDPure.v31.js）
 // 拦截数量：50（规则拦截 29 + Header Rewrite 6 + Map Local 15；规则共 39 条，另 10 条 DIRECT 直连）
 // 脚本数量：4（同一上游 JS 的 4 个入口：Core / Settings / H5 / Card）
-// 来源：https://raw.githubusercontent.com/idodo777/Me/main/JDpure/JDPure.sgmodule
-//       https://raw.githubusercontent.com/idodo777/Me/main/JDpure/JDPure.v31.js
+// 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/JDPure.sgmodule
 
 export const meta = {
   name: "Hey京东！",
-  desc: "京东与京东外卖去广告、界面精简 0.1",
-  version: "0.1",
+  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 0.2",
+  version: "0.2",
   author: "Hey-sayiwanna",
+  homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["routing", "mitm", "network"],
   mitm: [
     "api.m.jd.com",

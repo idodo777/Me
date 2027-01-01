@@ -1,20 +1,19 @@
 // Hey拼多多！（Pipe 新规范原生 .pmod 版）
-// 上游作者：Hey-sayiwanna（sgmodule 文件头 #!author=Hey-sayi）
+// 上游作者：Hey-sayiwanna
 // 上游更新时间：2026-12-17（sgmodule v19，脚本 PDDPure.v15.js，支持拼多多 8.36.0）
 // 拦截数量：77（规则拦截 71 条 + 本地应答 6 条；另直连规则 5 条，规则共 76 条）
 // 脚本数量：2（同一上游 JS 两处挂载：去广告设置页 http-request + 核心净化 http-response；
 //            Map Local 6 条转为 request handler 本地应答，不占脚本数）
-// 来源：https://github.com/Hey-sayiwanna/Surge-Modules（仓库内现行文件
-//       https://raw.githubusercontent.com/idodo777/Me/main/PDDpure/PDDPure.sgmodule 与 PDDPure.v15.js）
+// 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/PDDPure.sgmodule
 // 2027-01-01 按 Pipe 新手册原生规范移植：具名导出 meta/layer/handlers，handler url 为正则；
 // [Rule] 原样进 layer.rules，[Map Local] 转 request handler 返回 Response，
 // [Script] 上游 JS 原文内嵌、Surge 全局由垫片提供，[MITM] 进 meta.mitm。
 
 export const meta = {
   name: "Hey拼多多！",
-  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。0.1",
+  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.2",
   author: "Hey-sayiwanna",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],
@@ -25,7 +24,7 @@ export const meta = {
       key: "scriptEngine",
       type: "select",
       title: "脚本引擎",
-      desc: "开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。jsc=极速低内存（默认推荐），webview=兼容备用。Pipe 无脚本引擎选择，此项只保留上游参数，选哪个都不改变运行方式。",
+      desc: "开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用",
       options: ["jsc", "webview"],
       default: "jsc",
     },

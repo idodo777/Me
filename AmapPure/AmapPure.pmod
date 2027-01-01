@@ -1,16 +1,16 @@
-// 上游作者: Hey-sayiwanna
-// 上游更新时间: 2026-12-26（模块 v7、脚本 v8，适配高德地图 17.06.0）
+// 上游作者：Hey-sayiwanna
+// 上游更新时间：2026-12-26（模块 v7、脚本 v8，适配高德地图 17.06.0）
 // 拦截数量: 7（规则拒绝 2 条 + 本地答复 5 条）；脚本数量: 1（上游 JS 1 件，response handler 2 个；本地答复另用 request handler 5 个）
-// 来源: https://github.com/Hey-sayiwanna/Surge-Modules ；仓库现行件 idodo777/Me AmapPure/AmapPure.sgmodule + AmapPure.v8.js
+// 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/Amap/AmapPure.sgmodule
 // 2027-01-01 按 Pipe 新手册原生规范转换: 具名导出 meta/layer/handlers，handler url 为正则，
 // 上游 JS 原文内嵌，Surge 全局（$request/$response/$persistentStore/$done）由垫片提供。
 // [Map Local] 5 条改 request handler 返回本地 Response（手册笔记未给 layer.http.map_local 条目字段，handler 等价且字段确定）。
 
 export const meta = {
   name: "Hey高德地图！",
-  desc: "高德地图去广告：开屏、首页信息流、打车页与我的页推广清理，启动提速 0.1",
+  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.2",
   author: "Hey-sayiwanna",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],

@@ -1,11 +1,10 @@
 // Hey腾讯视频！（Pipe 新规范原生 .pmod 版）
-// 上游作者：Hey-sayiwanna（基于 TG@ZenMoFiShi 的腾讯视频去广告修改）
-// 上游更新时间：sgmodule 文件头未注明（desc 与脚本均标注 v1.35，支持腾讯视频 9.05.06、兼容 9.04.66）
+// 上游作者：Hey-sayiwanna
+// 上游更新时间：2026-12-20（v1.35，支持腾讯视频 9.05.06、兼容 9.04.66）
 // 拦截数量：33（规则 30 + 本地回复 3）；脚本数量：1（handler 3 个：请求 1 + 响应 2）
 // 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/TencentVideoAdBlock.sgmodule
-//       idodo777/Me 仓库 TencentVideoAdBlock/TencentVideoAdBlock.sgmodule + Txvideoad.surge.v1.35.js
 // 移植说明：[Rule] 原样进 layer.rules；[Map Local] 进 layer.http.map_local（l.qq.com 那条
-//   原正则的 (?!fairplay\.) 前瞻去掉，fairplay.l.qq.com 靠 meta.mitm 排除不解密）；
+//   原正则 (?!fairplay\.) 前瞻原样保留）；
 //   [Script] 三条改 handlers（url 正则、maxSize/timeoutMs 数值），上游 JS 原文内嵌在
 //   txScript() 里，$request/$response/$argument/$persistentStore/$done 由垫片提供；
 //   脚本无对外请求（好片图标 URL 是写进底栏数据让 App 自己拉），connects 为空、无 network 权限；
@@ -14,9 +13,9 @@
 
 export const meta = {
   name: "Hey腾讯视频！",
-  desc: "去除腾讯视频开屏/贴片/暂停广告，底栏可自定义（上游 v1.35）0.1",
-  author: "Hey-sayiwanna（基于 TG@ZenMoFiShi）",
-  version: "0.1",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.2",
+  author: "Hey-sayiwanna",
+  version: "0.2",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],
@@ -39,7 +38,7 @@ export const meta = {
       key: "tabbar",
       type: "select",
       title: "底栏",
-      desc: "自动（默认）：按腾讯视频版本选——9.04.66 及以前底栏只有「首页 · 会员 · 我的」，之后的版本把「好物」换成「好片」；好片：只把「好物」换成「好片」；首页+会员+我的：底栏只有这三个（只在 9.04.66 及以前有效）；全部：底栏原样。",
+      desc: "tabbar＝底栏：\n· 自动（默认）：按腾讯视频版本自动选——9.04.66 及以前冷启动两次后，底栏只有「首页 · 会员 · 我的」三个图标，之后的版本把「好物」换成「好片」；\n· 好片：只把「好物」换成「好片」；\n· 首页+会员+我的：底栏只有这三个图标（只在 9.04.66 及以前有效）；\n· 全部：底栏原样。\n（参数名只能用英文，这是 Surge 的规定，值照样写中文。）",
       options: ["自动", "好片", "首页+会员+我的", "全部"],
       default: "自动",
     },
@@ -85,9 +84,9 @@ export const layer = {
   ],
   http: {
     map_local: [
-      // 暂停/贴片/开屏兜底上报域名本地返回空 JSON（fairplay.l.qq.com 已在 meta.mitm 排除，不解密）
+      // 暂停/贴片/开屏兜底上报域名本地返回空 JSON（原版正则排除 fairplay.l.qq.com）
       {
-        pattern: "^https?://[^/]+\\.l\\.qq\\.com/",
+        pattern: "^https?://(?!fairplay\\.)[^/]+\\.l\\.qq\\.com/",
         status: 200,
         headers: [["Content-Type", "application/json"]],
         body: "{}",
