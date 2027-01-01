@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
 // 源 JS: 上游 Scripts/NSFW/haijiao.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 1 条。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-haijiao",
   name: "海角社区",
-  desc: "浥轻尘私密专区 · 海角社区，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · 海角社区，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["*haijiao.com"],
+  mitm: ["*.haijiao.com", "haijiao.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -171,7 +173,7 @@ const _0x15e456=_0x26dba8(0x1d66),_0xe9e0e0=_0x26dba8(0xfb),_0x5693ac=_0x4d297e(
 export const handlers = {
   "haijiao1_1": {
     type: "response",
-    host: "*haijiao.com",
+    host: "*.haijiao.com",
     url: "^https?:\\/\\/.*haijiao\\.com\\/api\\/(?:topic\\/\\d+|login\\/signin|user\\/(?:current|info\\/\\d+)|banner\\/banner_list|comment\\/reply_list|video-center\\/video\\/(?:list|detail))",
     body: "buffered",
     maxSize: 8388608,
@@ -180,7 +182,7 @@ export const handlers = {
   },
   "haijiao2_1": {
     type: "request",
-    host: "*haijiao.com",
+    host: "*.haijiao.com",
     url: "^https?:\\/\\/.*haijiao\\.com\\/api\\/attachment(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,

@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
 // 源 JS: 上游 Scripts/SFW/jianying.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 1 条。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-jianying",
   name: "剪映",
-  desc: "浥轻尘常用专区 · 剪映，填会员密钥。 0.7",
+  desc: "浥轻尘常用专区 · 剪映，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["lv*api*.ulikecam.com"],
+  mitm: ["*.ulikecam.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -165,7 +167,7 @@ function YQC_PREMIUM_0x3002(_0x1c837c,_0x3205a0){_0x1c837c=_0x1c837c-0x1d9;var _
 export const handlers = {
   "jianying1_1": {
     type: "request",
-    host: "lv*api*.ulikecam.com",
+    host: "*.ulikecam.com",
     url: "^https?:\\/\\/lv(-biz)?-api-\\w+\\.ulikecam\\.com\\/commerce\\/v1\\/(subscription\\/user_info|purchase\\/draft_unlock|effect\\/check_effects)",
     body: "buffered",
     maxSize: 8388608,

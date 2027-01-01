@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
 // 源 JS: 上游 Scripts/NSFW/javdb.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 4 条。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-javdb",
   name: "JAVDB",
-  desc: "浥轻尘私密专区 · JAVDB，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · JAVDB，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["api.pxxgg.xyz", "api.ujvnmkx.cn", "jdforrepam.com", "api.yijingluowangluo.xyz", "api.wwwuh5.cn", "api.hechuangxinxi.xyz", "api.aliycloud.com", "api.ffaoa.com", "api*.btyjscl.com", "api*.thucul.com", "api*.spthgb.com", "api*.czssdgz.com"],
+  mitm: ["api.pxxgg.xyz", "api.ujvnmkx.cn", "jdforrepam.com", "api.yijingluowangluo.xyz", "api.wwwuh5.cn", "api.hechuangxinxi.xyz", "api.aliycloud.com", "api.ffaoa.com", "*.btyjscl.com", "*.thucul.com", "*.spthgb.com", "*.czssdgz.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -237,7 +239,7 @@ export const handlers = {
   },
   "javdb1_9": {
     type: "response",
-    host: "api*.btyjscl.com",
+    host: "*.btyjscl.com",
     url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
@@ -246,7 +248,7 @@ export const handlers = {
   },
   "javdb1_10": {
     type: "response",
-    host: "api*.thucul.com",
+    host: "*.thucul.com",
     url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
@@ -255,7 +257,7 @@ export const handlers = {
   },
   "javdb1_11": {
     type: "response",
-    host: "api*.spthgb.com",
+    host: "*.spthgb.com",
     url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
@@ -264,7 +266,7 @@ export const handlers = {
   },
   "javdb1_12": {
     type: "response",
-    host: "api*.czssdgz.com",
+    host: "*.czssdgz.com",
     url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,

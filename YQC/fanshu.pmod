@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
 // 源 JS: 上游 Scripts/SFW/fanshu.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 1 条。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-fanshu",
   name: "帆书",
-  desc: "浥轻尘常用专区 · 帆书，填会员密钥。 0.7",
+  desc: "浥轻尘常用专区 · 帆书，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["g*.dushu365.com"],
+  mitm: ["*.dushu365.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -165,7 +167,7 @@ function YQC_PREMIUM_0x4143(_0x357ff6,_0x3077e2){_0x357ff6=_0x357ff6-0x1d6;var _
 export const handlers = {
   "fanshu1_1": {
     type: "response",
-    host: "g*.dushu365.com",
+    host: "*.dushu365.com",
     url: "^https?:\\/\\/g.*\\.dushu365\\.com\\/(chief-orch\\/home\\/bookPortal\\/v111\\/forApp|resource-orchestration-system\\/book\\/channel\\/v100\\/info|retain-orch\\/ugs\\/v100\\/level|fs-member\\/user\\/profile\\/v100\\/detail|sns-orchestration-system\\/homePage\\/api\\/v\\d+\\/myPage|smart-orch\\/(course|program)\\/(v100\\/(info|list)|programList))",
     body: "buffered",
     maxSize: 8388608,
@@ -174,7 +176,7 @@ export const handlers = {
   },
   "fanshu2_1": {
     type: "request",
-    host: "g*.dushu365.com",
+    host: "*.dushu365.com",
     url: "^https?:\\/\\/g.*\\.dushu365\\.com\\/resource-orchestration-system\\/book\\/v\\d+\\/content",
     body: "buffered",
     maxSize: 8388608,
