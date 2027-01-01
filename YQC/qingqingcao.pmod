@@ -7,13 +7,18 @@
 
 // 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 0 条，无法表达的通配删 20 条及对应 handler 60 个（*2265*.*.com, *4155*.*.com, *4156*.*.com, *48538*.*.com, *7111*.*.com, *7141*.*.com, *7143*.*.com, *d41d.*.com, *d98f.*.com, cc577.*.com, j35.*.com, j35.*.top, j36.*.com, j36.*.top, jk*.*.com, jk3212.*.com, qcfc*.*.com, qj62f.*.com, qqcapi.*.com, qsd*.*.com）。
 
+// 2027-01-01 0.11: 青青草域名加显式分流规则（DOMAIN/DOMAIN-SUFFIX/IP-CIDR -> 分流策略设置），
+// 避免落到 GEOIP/ChinaMax 本地解析被污染成 sinkhole（new.4dcb5cb.com 实证）；
+// www.um7qjmuv.com/www.xcz7prgc.com/www.nj5byj6j.com 是 API 域名，服务器拒 HTTPS 握手、只通 HTTP，
+// www.3hd9uat9.com 已 NXDOMAIN，这几个根路径打不开是域名本身问题，模块改不了。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-qingqingcao",
   name: "青青草",
-  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.10",
+  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.11",
   author: "浥轻尘",
-  version: "0.10",
+  version: "0.11",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -22,12 +27,57 @@ export const meta = {
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
     { key: "yqcPolicyGroup", type: "policy", title: "策略组", desc: "上游脚本的策略组参数。", default: "DIRECT" },
+    { key: "yqcWebPolicy", type: "policy", title: "分流策略", desc: "青青草域名走哪个策略组。网页/API 打不开（sinkhole/TLS 失败）时选圣何塞等代理组，不要直连。", default: "DIRECT" },
   ],
 };
 
 export const layer = {
   decrypt: ["www.nj5byj6j.com", "new.4dcb5cb.com", "www.xcz7prgc.com", "www.um7qjmuv.com", "www.3hd9uat9.com", "cfjk.4ghg56.top", "d36.skr6z4.com", "sd36.tmh8cr.com", "sd36.4ghg56.top", "akjk1.ssst64.com", "ydjk.tmh8cr.com", "ydjk.wmwy9d.top", "50.18.191.69", "54.177.110.145", "38.55.16.151", "38.55.16.152", "38.55.16.107", "akjk2.ssst64.com", "sd36.pdg85p.top", "*.sj9cfmzp.com", "*.g6xhyusy.com", "c1294.g6xhyusy.com", "*.qak2d32y.com", "*.upm8rpvc.com", "*.kdt8t5ub.com", "*.8hw6pj2n3.com", "*.28jtn2pg.com", "*.tz6nwq2h.com", "*.r6nn3wpr.com", "*.mef4zyt2.com", "*.hxv7y6yh.com", "*.9sf7w74c.top", "*.ke4fshda.top", "*.7g3g4zev.top", "*.72gzk5sf.top", "*.ddpzxucg.top", "*.grhanqha.top", "*.w9vh7a6.com", "*.z3v47zv.com", "*.wrj5wtdv.top", "*.gsaksp67.top", "*.83ykkggy.top"],
-  rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
+  rules: [
+    "DOMAIN-SUFFIX,yqc-premium.com,DIRECT",
+    { match: "DOMAIN,www.nj5byj6j.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,new.4dcb5cb.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,www.xcz7prgc.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,www.um7qjmuv.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,www.3hd9uat9.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,cfjk.4ghg56.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,d36.skr6z4.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,sd36.tmh8cr.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,sd36.4ghg56.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,akjk1.ssst64.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,ydjk.tmh8cr.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,ydjk.wmwy9d.top", to: { setting: "yqcWebPolicy" } },
+    { match: "IP-CIDR,50.18.191.69/32,no-resolve", to: { setting: "yqcWebPolicy" } },
+    { match: "IP-CIDR,54.177.110.145/32,no-resolve", to: { setting: "yqcWebPolicy" } },
+    { match: "IP-CIDR,38.55.16.151/32,no-resolve", to: { setting: "yqcWebPolicy" } },
+    { match: "IP-CIDR,38.55.16.152/32,no-resolve", to: { setting: "yqcWebPolicy" } },
+    { match: "IP-CIDR,38.55.16.107/32,no-resolve", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,akjk2.ssst64.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,sd36.pdg85p.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,sj9cfmzp.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,g6xhyusy.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN,c1294.g6xhyusy.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,qak2d32y.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,upm8rpvc.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,kdt8t5ub.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,8hw6pj2n3.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,28jtn2pg.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,tz6nwq2h.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,r6nn3wpr.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,mef4zyt2.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,hxv7y6yh.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,9sf7w74c.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,ke4fshda.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,7g3g4zev.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,72gzk5sf.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,ddpzxucg.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,grhanqha.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,w9vh7a6.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,z3v47zv.com", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,wrj5wtdv.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,gsaksp67.top", to: { setting: "yqcWebPolicy" } },
+    { match: "DOMAIN-SUFFIX,83ykkggy.top", to: { setting: "yqcWebPolicy" } },
+  ],
 };
 
 // Surge 全局垫片：上游脚本原文内嵌，只补 $request/$response/$argument/
