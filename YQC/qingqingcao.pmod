@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-qingqingcao",
   name: "青青草",
-  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.8",
+  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.9",
   author: "浥轻尘",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -26,6 +26,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["www.nj5byj6j.com", "new.4dcb5cb.com", "www.xcz7prgc.com", "www.um7qjmuv.com", "www.3hd9uat9.com", "cfjk.4ghg56.top", "d36.skr6z4.com", "sd36.tmh8cr.com", "sd36.4ghg56.top", "akjk1.ssst64.com", "ydjk.tmh8cr.com", "ydjk.wmwy9d.top", "50.18.191.69", "54.177.110.145", "38.55.16.151", "38.55.16.152", "38.55.16.107", "akjk2.ssst64.com", "sd36.pdg85p.top", "*.sj9cfmzp.com", "*.g6xhyusy.com", "c1294.g6xhyusy.com", "*.qak2d32y.com", "*.upm8rpvc.com", "*.kdt8t5ub.com", "*.8hw6pj2n3.com", "*.28jtn2pg.com", "*.tz6nwq2h.com", "*.r6nn3wpr.com", "*.mef4zyt2.com", "*.hxv7y6yh.com", "*.9sf7w74c.top", "*.ke4fshda.top", "*.7g3g4zev.top", "*.72gzk5sf.top", "*.ddpzxucg.top", "*.grhanqha.top", "*.w9vh7a6.com", "*.z3v47zv.com", "*.wrj5wtdv.top", "*.gsaksp67.top", "*.83ykkggy.top"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 

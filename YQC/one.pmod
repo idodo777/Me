@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-one",
   name: "One",
-  desc: "浥轻尘私密专区 · One，填会员密钥。 0.8",
+  desc: "浥轻尘私密专区 · One，填会员密钥。 0.9",
   author: "浥轻尘",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -26,6 +26,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["*.3459381.com", "*.61c76a0.com", "*.87735d5.com", "*.afe9a49.com", "*.c6dd5cc.com", "*.2b37894.com", "*.35a46dd.com", "*.43b8477.com", "*.5ce3771.com", "*.632d809.com", "*.a9a2bc4.com", "*.8eb269a.com", "*.979bb9e.com", "*.988068b.com", "*.9cbd862.com", "*.c2e777b.com", "*.b676039.com", "*.ab1e7ee.com", "*.5ed249d.com", "*.2b1daea.com", "*.4934430.com", "*.645fb8d.com", "*.53cuk7g.com", "*.em1oifd0.com", "*.k55n2r.com", "*.zbdk8ws.com", "*.vf5x3hv.com", "*.ec53y2t.com", "*.j7y675.com", "*.pjq6he.com", "*.f38khx.com", "*.apubis.com", "*.einhn4.com", "*.fexsqz.com", "*.b675211.com", "*.7z8gt8pp.com", "*.uq5qvx4w.com", "*.deyhhc3.com", "*.ecmxb7e.com", "*.5ebd5d.com", "*.4c86d03.com", "*.26bb4xt.com", "*.santiyu.com"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 
