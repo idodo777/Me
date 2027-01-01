@@ -8,13 +8,15 @@
 // 注意: 上游脚本含 eval/new Function，Pipe 新手册无 eval 条款，能否运行未真机验；
 // 脚本主动 fetch 的任意订阅/转换目标主机受 meta.connects 限制，名单外会被 Pipe 拒绝。
 
+// 2027-01-01 Pipe 格式检查: boxjs handler host "*" 拆 boxjs.com/.net 及子域四件。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.base3in1",
   name: "基础依赖 3in1",
-  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.5",
+  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.6",
   author: "ChavyLeung · sub-store-org · Script-Hub-Org",
-  version: "0.5",
+  version: "0.6",
   homepage: "https://github.com/idodo777/Me/tree/main/Base3in1",
   system: ["ios"],
   permissions: ["mitm", "network", "system"],
@@ -170,9 +172,30 @@ export const handlers = {
     body: "buffered", maxSize: 8388608, timeoutMs: 600000,
     handle: (request, pipe) => exchange(subStoreSimpleScript, pipe, request, { readBody: true }),
   },
-  boxjs: {
+  boxjsCom: {
     type: "request",
-    host: "*",
+    host: "boxjs.com",
+    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    body: "buffered", maxSize: 8388608, timeoutMs: 120000,
+    handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
+  },
+  boxjsNet: {
+    type: "request",
+    host: "boxjs.net",
+    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    body: "buffered", maxSize: 8388608, timeoutMs: 120000,
+    handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
+  },
+  boxjsSubCom: {
+    type: "request",
+    host: "*.boxjs.com",
+    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    body: "buffered", maxSize: 8388608, timeoutMs: 120000,
+    handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
+  },
+  boxjsSubNet: {
+    type: "request",
+    host: "*.boxjs.net",
     url: "^https?://(.+\\.)?boxjs\\.(com|net)",
     body: "buffered", maxSize: 8388608, timeoutMs: 120000,
     handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
