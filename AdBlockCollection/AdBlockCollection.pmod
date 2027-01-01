@@ -1,0 +1,137 @@
+// 去广告合集（Pipe 原生 .pmod 版）
+// 拦截数量：2
+// 脚本数量：1
+// 按 Pipe 新规范（具名导出 meta + handlers）重做，功能与 Surge 版一致。
+
+export const meta = {
+  name: "去广告合集",
+  desc: "拦截邮储/浦大喜奔开屏广告 0.3",
+  version: "0.3",
+  homepage: "https://github.com/idodo777/Me/tree/main/AdBlockCollection",
+  system: ["ios"],
+  permissions: ["mitm"],
+  mitm: [
+    "login-service.mobile-bank.psbc.com",
+    "image.spdbccc.com.cn",
+    "images.spdbccc.com.cn",
+  ],
+};
+
+// ==========================
+// 普大喜奔开屏尺寸拦截
+// 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
+// 支持 JPEG / JPG / PNG / GIF，其他尺寸、其他格式全部放行
+// ==========================
+
+const TARGET_WIDTH = 1125;
+const TARGET_HEIGHT = 1931;
+
+function readBE32(bytes, offset) {
+  return (
+    ((bytes[offset] << 24) >>> 0) |
+    (bytes[offset + 1] << 16) |
+    (bytes[offset + 2] << 8) |
+    bytes[offset + 3]
+  ) >>> 0;
+}
+
+function getPNGSize(bytes) {
+  if (bytes.length < 24) return null;
+  const isPNG =
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e &&
+    bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a &&
+    bytes[6] === 0x1a && bytes[7] === 0x0a;
+  if (!isPNG) return null;
+  return { type: "PNG", width: readBE32(bytes, 16), height: readBE32(bytes, 20) };
+}
+
+function getGIFSize(bytes) {
+  if (bytes.length < 10) return null;
+  const isGIF =
+    bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 &&
+    bytes[3] === 0x38 && (bytes[4] === 0x37 || bytes[4] === 0x39) &&
+    bytes[5] === 0x61;
+  if (!isGIF) return null;
+  return {
+    type: "GIF",
+    width: bytes[6] | (bytes[7] << 8),
+    height: bytes[8] | (bytes[9] << 8),
+  };
+}
+
+function getJPEGSize(bytes) {
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  let pos = 2;
+  while (pos + 8 < bytes.length) {
+    if (bytes[pos] !== 0xff) { pos++; continue; }
+    while (pos < bytes.length && bytes[pos] === 0xff) pos++;
+    if (pos >= bytes.length) break;
+    const marker = bytes[pos++];
+    if (
+      marker === 0xd8 || marker === 0xd9 || marker === 0x01 ||
+      (marker >= 0xd0 && marker <= 0xd7)
+    ) continue;
+    if (pos + 1 >= bytes.length) break;
+    const segmentLength = (bytes[pos] << 8) | bytes[pos + 1];
+    if (segmentLength < 2 || pos + segmentLength > bytes.length) break;
+    const isSOF =
+      marker === 0xc0 || marker === 0xc1 || marker === 0xc2 || marker === 0xc3 ||
+      marker === 0xc5 || marker === 0xc6 || marker === 0xc7 || marker === 0xc9 ||
+      marker === 0xca || marker === 0xcb || marker === 0xcd || marker === 0xce ||
+      marker === 0xcf;
+    if (isSOF && segmentLength >= 7) {
+      const height = (bytes[pos + 3] << 8) | bytes[pos + 4];
+      const width = (bytes[pos + 5] << 8) | bytes[pos + 6];
+      return { type: "JPEG", width, height };
+    }
+    pos += segmentLength;
+  }
+  return null;
+}
+
+export const handlers = {
+  //邮储银行
+  // 开屏广告弹窗广告
+  // 主机名 login-service.mobile-bank.psbc.com
+  psbcSplash: {
+    type: "request",
+    url: "^https://login-service\\.mobile-bank\\.psbc\\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\\?.*)?$",
+    body: "none",
+    timeoutMs: 5000,
+    handle() {
+      return new Response("{}", {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+  },
+
+  //普大喜奔
+  // 开屏广告
+  // 主机名 image.spdbccc.com.cn, images.spdbccc.com.cn
+  // 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
+  spdbSplash: {
+    type: "response",
+    url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
+    body: "buffered",
+    maxSize: 8388608,
+    timeoutMs: 20000,
+    async handle(request, response, pipe) {
+      try {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const info = getPNGSize(bytes) || getGIFSize(bytes) || getJPEGSize(bytes);
+        if (!info) return;
+        if (info.width === TARGET_WIDTH && info.height === TARGET_HEIGHT) {
+          pipe?.log?.info?.(
+            "[SPDB] 命中开屏广告 " + info.type + " " +
+            info.width + "x" + info.height + "，已拦截"
+          );
+          return new Response(null, { status: 204 });
+        }
+      } catch (error) {
+        // 出错默认放行
+        return;
+      }
+    },
+  },
+};
