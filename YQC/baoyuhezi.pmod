@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-baoyuhezi",
   name: "鲍鱼盒子",
-  desc: "浥轻尘私密专区 · 鲍鱼盒子，填会员密钥。 0.8",
+  desc: "浥轻尘私密专区 · 鲍鱼盒子，填会员密钥。 0.9",
   author: "浥轻尘",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -26,6 +26,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["42.157.129.25", "211.99.98.63", "111.180.204.11", "103.44.236.131", "211.154.21.150"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 

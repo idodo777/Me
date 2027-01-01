@@ -9,9 +9,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-duanjuone",
   name: "短剧One",
-  desc: "浥轻尘私密专区 · 短剧One，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · 短剧One，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -24,6 +24,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["duanju.one", "www.duanju.one"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 

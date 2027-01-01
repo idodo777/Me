@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-caixin",
   name: "财新",
-  desc: "浥轻尘常用专区 · 财新，填会员密钥。 0.8",
+  desc: "浥轻尘常用专区 · 财新，填会员密钥。 0.9",
   author: "浥轻尘",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -26,6 +26,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["entities.caixin.com", "*.caixin.com", "ceic.caixin.com", "cxdata.caixin.com", "deepview-dynamic.caixin.com", "stock.caixin.com", "www.caixin.com"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 
