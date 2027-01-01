@@ -9,8 +9,12 @@
 //   [Script] 三条改 handlers（url 正则、maxSize/timeoutMs 数值），上游 JS 原文内嵌在
 //   txScript() 里，$request/$response/$argument/$persistentStore/$done 由垫片提供；
 //   脚本无对外请求（好片图标 URL 是写进底栏数据让 App 自己拉），connects 为空、无 network 权限；
-//   [MITM] hostname 进 meta.mitm，layer.decrypt 与 meta.mitm 同名单纯字符串（与糖心真机通的写法对齐），
+//   [MITM] hostname 进 meta.mitm，layer.decrypt 与 meta.mitm 同名单；核心接口主机用
+//   {host,h2:true} 对齐 Surge 原版 h2 = true（2027-01-01 1.2：纯字符串时蜂窝下首页
+//   轮播广告没删、WiFi 正常，疑 h2 没开 handler 没触发；其余主机纯字符串），
 //   auto-quic-block 靠 Pipe 对解密主机默认阻断 QUIC + 规则里显式 QUIC 拦截。
+//   1.2 首页轮播广告补强：元素类型含 focus/banner/carousel 且带 AdFeedInfo 直接删；
+//   focusAdConfig/feedAdConfig 补关停字段；响应 handler 加一行诊断日志。
 //   Pipe 不认 Surge 的 -主机 排除写法，-fairplay.l.qq.com 已去掉（*.l.qq.com 保留，
 //   Map Local 正则仍排除 fairplay，只多一层解密，真机看播放是否受影响）。
 
@@ -18,9 +22,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.1",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.2",
   author: "Hey-sayiwanna",
-  version: "1.1",
+  version: "1.2",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -111,12 +115,12 @@ export const layer = {
   },
   // Surge [MITM] h2 = true：解密主机提供 HTTP/2（与 meta.mitm 同一份主机名单）
   decrypt: [
-    "i.video.qq.com",
-    "pbaccess.video.qq.com",
-    "tpbaccess.video.qq.com",
-    "iacc.qq.com",
-    "config.ab.qq.com",
-    "rdelivery.qq.com",
+    { host: "i.video.qq.com", h2: true },
+    { host: "pbaccess.video.qq.com", h2: true },
+    { host: "tpbaccess.video.qq.com", h2: true },
+    { host: "iacc.qq.com", h2: true },
+    { host: "config.ab.qq.com", h2: true },
+    { host: "rdelivery.qq.com", h2: true },
     "*.l.qq.com",
     "ossgw.alicdn.com",
     "video-mobile-tech-1258344701.shiply-cdn.qq.com",
@@ -302,6 +306,10 @@ async function exchange(pipe, request, response, read) {
       done({});
     }
   });
+  try {
+    if (response && pipe && typeof pipe.log === "function")
+      pipe.log("txvideo resp " + request.url.split("?")[0] + " in=" + (body && body.length) + " changed=" + !!(result && result.body !== undefined));
+  } catch {}
   if (!result || result.body === undefined) return;
   const out = result.body;
   // Pipe 给 handler 的 body 已解压；脚本输出若不是 gzip 就去掉 content-encoding，
@@ -769,7 +777,13 @@ function txScript() {
       if (t && id && DROP_MODULES.indexOf(t) >= 0 && /\.\d+\.\d+$/.test(id)) return true;
       if (t && id !== null && /^[a-z0-9_]+$/.test(t) && /(^ad_|_ad_|_ad$|^mod_ad|adfeed$)/.test(t) && (id === "" || /\.\d+\.\d+$/.test(id) || /^(?:ad_block_|mod_ad)/.test(id))) return true;
       if (id && /^(?:ad_block_\d+|mod_adfeed)$/.test(id) && has("AdFeedInfo", x.vs, x.e)) return true;
+      // 首页轮播（focus）广告位：类型含 focus/banner/carousel 且带 AdFeedInfo，
+      // 上游原判定要求 id 为空或 .数字.数字 尾巴，轮播位 id 不合就漏删（1.2 补）
+      if (t && /(?:focus|banner|carousel)/.test(t) && has("AdFeedInfo", x.vs, x.e)) return true;
     }
+    // 轮播广告条目本体：只带一个 AdFeedInfo、嵌套层有广告块、条目不大（防误删整模块）
+    if (x.f === 1 && x.e - x.vs < 16384 && has("AdFeedInfo", x.vs, x.e) &&
+        (MARK["AdFeedInfo"] || []).filter(p => p >= x.vs && p < x.e).length === 1 && adAtPath(b, kids)) return true;
     if ((!f1 || f1.e === f1.vs || AD_MODULE_IDS.indexOf(ascii(b, f1.vs, f1.e)) >= 0) && has("AdFeedInfo", x.vs, x.e) && adAtPath(b, kids)) return true;
     if (adOnlyAtPath(b, kids)) return true;
     if (x.f === 1 && adBlock(b, kids)) return true;
@@ -1358,11 +1372,20 @@ function txScript() {
     if (o.feedAdConfig && typeof o.feedAdConfig === "object") {
       o.feedAdConfig.enableFilterCachedFeedsAd = true;
       o.feedAdConfig.enableImmersiveAdFloatButton = false;
+      o.feedAdConfig.enable = false;
+      o.feedAdConfig.openStatus = false;
+      o.feedAdConfig.showTimesPerDay = 0;
     }
     if (o.focusAdConfig && typeof o.focusAdConfig === "object") {
       o.focusAdConfig.focusShakeFactorX = 999;
       o.focusAdConfig.focusShakeFactorY = 999;
       o.focusAdConfig.focusShakeFactorZ = 999;
+      // 首页轮播焦点广告关停（1.2 补；字段不存在时 App 忽略）
+      o.focusAdConfig.enable = false;
+      o.focusAdConfig.openStatus = false;
+      o.focusAdConfig.showTimesPerDay = 0;
+      o.focusAdConfig.focusAdEnable = false;
+      o.focusAdConfig.enableFocusAd = false;
     }
     if (o.insideVideoAdConfig && typeof o.insideVideoAdConfig === "object") {
       o.insideVideoAdConfig.enableVideoCache = false;
