@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
 // 源 JS: 上游 Scripts/SFW/caixin.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 2 条。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-caixin",
   name: "财新",
-  desc: "浥轻尘常用专区 · 财新，填会员密钥。 0.7",
+  desc: "浥轻尘常用专区 · 财新，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["entities.caixin.com", "g*.caixin.com", "mapps*.caixin.com", "ceic.caixin.com", "cxdata.caixin.com", "deepview-dynamic.caixin.com", "stock.caixin.com", "www.caixin.com"],
+  mitm: ["entities.caixin.com", "*.caixin.com", "ceic.caixin.com", "cxdata.caixin.com", "deepview-dynamic.caixin.com", "stock.caixin.com", "www.caixin.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -165,7 +167,7 @@ function YQC_PREMIUM_0x3eaf(_0x34adab,_0x207a06){_0x34adab=_0x34adab-0x175;var _
 export const handlers = {
   "caixin1_1": {
     type: "response",
-    host: "g*.caixin.com",
+    host: "*.caixin.com",
     url: "^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/app-api\\/userAuth\\/getUserPowerCard",
     body: "buffered",
     maxSize: 8388608,
@@ -183,7 +185,7 @@ export const handlers = {
   },
   "caixin3_1": {
     type: "response",
-    host: "mapps*.caixin.com",
+    host: "*.caixin.com",
     url: "^https?:\\/\\/mappsv5\\.caixin\\.com\\/articlev5\\/[\\d]{4}\\/\\d+\\.(html\\?|json)",
     body: "buffered",
     maxSize: 8388608,
@@ -201,7 +203,7 @@ export const handlers = {
   },
   "caixin5_1": {
     type: "request",
-    host: "g*.caixin.com",
+    host: "*.caixin.com",
     url: "^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/app-api\\/auth\\/(groupImageValidate|ne[wW][vV]alidate|validateAudioAuth)",
     body: "buffered",
     maxSize: 8388608,
@@ -210,7 +212,7 @@ export const handlers = {
   },
   "caixin6_1": {
     type: "request",
-    host: "g*.caixin.com",
+    host: "*.caixin.com",
     url: "^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/newauth\\/checkAuthBy(Audio)?IdJsonp",
     body: "buffered",
     maxSize: 8388608,
@@ -363,7 +365,7 @@ export const handlers = {
   },
   "caixin23_1": {
     type: "request",
-    host: "g*.caixin.com",
+    host: "*.caixin.com",
     url: "^https?:\\/\\/gateway\\.caixin\\.com\\/api\\/purchase\\/auth\\/validateV3\\?",
     body: "buffered",
     maxSize: 8388608,

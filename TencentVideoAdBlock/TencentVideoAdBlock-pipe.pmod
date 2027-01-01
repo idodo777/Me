@@ -10,19 +10,20 @@
 //   脚本无对外请求（好片图标 URL 是写进底栏数据让 App 自己拉），connects 为空、无 network 权限；
 //   [MITM] hostname 进 meta.mitm，h2=true 用 layer.decrypt 的 {host,h2:true} 表达，
 //   auto-quic-block 靠 Pipe 对解密主机默认阻断 QUIC + 规则里显式 QUIC 拦截。
+//   Pipe 不认 Surge 的 -主机 排除写法，-fairplay.l.qq.com 已去掉（*.l.qq.com 保留，
+//   Map Local 正则仍排除 fairplay，只多一层解密，真机看播放是否受影响）。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.8",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.9",
   author: "Hey-sayiwanna",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
   mitm: [
-    "-fairplay.l.qq.com",
     "i.video.qq.com",
     "pbaccess.video.qq.com",
     "tpbaccess.video.qq.com",
@@ -109,7 +110,6 @@ export const layer = {
   },
   // Surge [MITM] h2 = true：解密主机提供 HTTP/2（与 meta.mitm 同一份主机名单）
   decrypt: [
-    "-fairplay.l.qq.com",
     { host: "i.video.qq.com", h2: true },
     { host: "pbaccess.video.qq.com", h2: true },
     { host: "tpbaccess.video.qq.com", h2: true },
