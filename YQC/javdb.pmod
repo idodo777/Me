@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-javdb",
   name: "JAVDB",
-  desc: "浥轻尘私密专区 · JAVDB，填会员密钥。 0.9",
+  desc: "浥轻尘私密专区 · JAVDB，填会员密钥。 0.10",
   author: "浥轻尘",
-  version: "0.9",
+  version: "0.10",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -169,7 +169,7 @@ export const handlers = {
   "javdb1_1": {
     type: "response",
     host: "api.pxxgg.xyz",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -178,7 +178,7 @@ export const handlers = {
   "javdb1_2": {
     type: "response",
     host: "api.ujvnmkx.cn",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -187,7 +187,7 @@ export const handlers = {
   "javdb1_3": {
     type: "response",
     host: "jdforrepam.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -196,7 +196,7 @@ export const handlers = {
   "javdb1_4": {
     type: "response",
     host: "api.yijingluowangluo.xyz",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -205,7 +205,7 @@ export const handlers = {
   "javdb1_5": {
     type: "response",
     host: "api.wwwuh5.cn",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -214,7 +214,7 @@ export const handlers = {
   "javdb1_6": {
     type: "response",
     host: "api.hechuangxinxi.xyz",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -223,7 +223,7 @@ export const handlers = {
   "javdb1_7": {
     type: "response",
     host: "api.aliycloud.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -232,7 +232,7 @@ export const handlers = {
   "javdb1_8": {
     type: "response",
     host: "api.ffaoa.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -241,7 +241,7 @@ export const handlers = {
   "javdb1_9": {
     type: "response",
     host: "*.btyjscl.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -250,7 +250,7 @@ export const handlers = {
   "javdb1_10": {
     type: "response",
     host: "*.thucul.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -259,7 +259,7 @@ export const handlers = {
   "javdb1_11": {
     type: "response",
     host: "*.spthgb.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -268,7 +268,7 @@ export const handlers = {
   "javdb1_12": {
     type: "response",
     host: "*.czssdgz.com",
-    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/]*\\.btyjscl\\.com|api[^/]*\\.thucul\\.com|api[^/]*\\.spthgb\\.com|api[^/]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
+    url: "^https?:\\/\\/(?:api\\.pxxgg\\.xyz|api\\.ujvnmkx\\.cn|jdforrepam\\.com|api\\.yijingluowangluo\\.xyz|api\\.wwwuh5\\.cn|api\\.hechuangxinxi\\.xyz|api\\.aliycloud\\.com|api\\.ffaoa\\.com|api[^/.]*\\.btyjscl\\.com|api[^/.]*\\.thucul\\.com|api[^/.]*\\.spthgb\\.com|api[^/.]*\\.czssdgz\\.com)(?::\\d{1,5})?\\/api\\/v\\d\\/(movies\\/\\w+(\\/play|\\?from_)|startup|users|ads)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
