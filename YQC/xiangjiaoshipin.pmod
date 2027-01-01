@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-xiangjiaoshipin",
   name: "香蕉视频",
-  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.8",
+  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.9",
   author: "浥轻尘",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -26,6 +26,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["www.xjh51.tv", "xjh51.tv", "*.1oes8.com", "*.76h1c.com", "*.bxsck.com", "*.bzfdi.com", "*.cjosx.com", "*.gjsfq.com", "*.ipajx0.cc", "*.ipajx7.cc", "*.ipajx8.cc", "*.ipajx9.cc", "*.o0hl2.com", "*.qs5kr.com", "*.upbdu.com", "*.vmekm.com", "*.wjbwapi.cc", "*.xz9q.com", "*.zorxk.com", "*.shengli13.com", "*.h5ipajxx1.cc", "*.mctiz.com", "*.htlxb.com", "*.bc7923.com"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 

@@ -9,9 +9,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-tx",
   name: "糖心VLOG",
-  desc: "浥轻尘私密专区 · 糖心VLOG，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · 糖心VLOG，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -24,6 +24,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["zm0lbbs.com", "pjcs8g.com", "w1l4yzb.com", "i2jglc1.com", "g0r4m0.com", "7sj5brz.com", "4hspu8w.com", "3ydd2b.com", "xstjzdl.com", "sekdm3w4.com", "v6wf99yx.com", "s39elo90.com", "q9hqjlr.com", "m4zz5ul.com", "n9yhub.com"],
   rules: ["DOMAIN-SUFFIX,yqc-premium.com,DIRECT"],
 };
 
