@@ -14,12 +14,12 @@ export const meta = {
   api: 1,
   id: "me.idodo777.base3in1",
   name: "基础依赖 3in1",
-  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.6",
+  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.7",
   author: "ChavyLeung · sub-store-org · Script-Hub-Org",
-  version: "0.6",
+  version: "0.7",
   homepage: "https://github.com/idodo777/Me/tree/main/Base3in1",
   system: ["ios"],
-  permissions: ["mitm", "network", "system"],
+  permissions: ["mitm", "network"],
   mitm: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net"],
   connects: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net", "raw.githubusercontent.com", "*.githubusercontent.com", "github.com", "gist.github.com"],
   settings: [
@@ -127,6 +127,10 @@ const exchange = async (script, pipe, request, { readBody = false, argument } = 
     return changed;
   }
   return undefined;
+};
+
+export const layer = {
+  decrypt: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net"],
 };
 
 export const handlers = {
