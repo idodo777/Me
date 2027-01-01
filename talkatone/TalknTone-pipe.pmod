@@ -9,14 +9,19 @@
 // 现改回规则层：TINYGIF 原样（Pipe 内置策略），REJECT-200 改 REJECT
 // （Pipe 无此策略），alt-r.my.com/imgx.jampp.com 两条 URL 重写改域名规则，
 // 不再需要 mitm/decrypt/handler。
+// 1.4 修复 1.3 仍有广告：REJECT-TINYGIF 只对明文 HTTP 回 1x1 图、HTTPS 只拒绝，
+// 且无 pre-matching 时要等连接建立才拦，子域名规则一旦没命中就落到
+// inner-active/mobilefuse/inmobi 父域名 DIRECT 放行。现广告规则全改
+// REJECT,pre-matching（DNS 查询阶段先拒绝），三个广告 SDK 父域名整域
+// REJECT,pre-matching 不再直连；crashlytics/kochava 直连保留上游原样。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.talkntone",
   name: "TalknTone",
-  desc: "Talkatone分流去广告 1.3",
+  desc: "Talkatone分流去广告 1.4",
   author: "eslco / LOWERTOP",
-  version: "1.3",
+  version: "1.4",
   homepage: "https://github.com/idodo777/Me/tree/main/talkatone",
   system: ["ios"],
   permissions: ["rules"],
@@ -33,56 +38,56 @@ export const meta = {
 
 export const layer = {
   rules: [
-    // 图片类广告资源 (REJECT-TINYGIF，上游原样)
-    "DOMAIN-SUFFIX,cdn.mobilefuse.com,REJECT-TINYGIF",
-    "DOMAIN-SUFFIX,cdn2.inner-active.mobi,REJECT-TINYGIF",
-    "DOMAIN-SUFFIX,cdn-f.adsmoloco.com,REJECT-TINYGIF",
-    "DOMAIN-SUFFIX,impression.link,REJECT-TINYGIF",
-    "DOMAIN-SUFFIX,impression-asia.liftoff.io,REJECT-TINYGIF",
-    "DOMAIN-SUFFIX,wv.inner-active.mobi,REJECT-TINYGIF",
-    "DOMAIN,imgx.jampp.com,REJECT-TINYGIF",
-    // API 接口类请求 (上游 REJECT-200，Pipe 无此策略改 REJECT)
-    "DOMAIN-SUFFIX,ads.pubmatic.com,REJECT",
-    "DOMAIN-SUFFIX,amazon-adsystem.com,REJECT",
-    "DOMAIN-SUFFIX,app-analytics-services.com,REJECT",
-    "DOMAIN-SUFFIX,appier.net,REJECT",
-    "DOMAIN-SUFFIX,appiersig.com,REJECT",
-    "DOMAIN-SUFFIX,ads.inmobi.com,REJECT",
-    "DOMAIN-SUFFIX,bidder.criteo.com,REJECT",
-    "DOMAIN-SUFFIX,config.inmobi.com,REJECT",
-    "DOMAIN-SUFFIX,cr.adsappier.com,REJECT",
-    "DOMAIN-SUFFIX,ets-ap-southeast-1.track.smaato.net,REJECT",
-    "DOMAIN-SUFFIX,exchange-b-events.inner-active.mobi,REJECT",
-    "DOMAIN-SUFFIX,ins.track.tappx.com,REJECT",
-    "DOMAIN-SUFFIX,mfx.mobilefuse.com,REJECT",
-    "DOMAIN-SUFFIX,sdk-dnt.ad.smaato.net,REJECT",
-    "DOMAIN-SUFFIX,sdk-files.smaato.net,REJECT",
-    "DOMAIN-SUFFIX,sdk-hb-cfg.smaato.net,REJECT",
-    "DOMAIN-SUFFIX,ssp.api.tappx.com,REJECT",
-    "DOMAIN-SUFFIX,tappx.com,REJECT",
-    "DOMAIN-SUFFIX,view.adjust.com,REJECT",
-    "DOMAIN,alt-r.my.com,REJECT",
-    // 完全阻止 (REJECT-DROP，上游原样)
-    "DOMAIN-KEYWORD,googleads,REJECT-DROP",
-    "DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT-DROP",
-    "DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT-DROP",
-    "DOMAIN-SUFFIX,lh3.googleadsserving.cn,REJECT-DROP",
-    "DOMAIN-SUFFIX,pagead2.googlesyndication-cn.com,REJECT-DROP",
-    "DOMAIN-SUFFIX,pubmatic.com,REJECT-DROP",
-    "DOMAIN-SUFFIX,smaato.net,REJECT-DROP",
-    "DOMAIN-SUFFIX,criteo.com,REJECT-DROP",
-    "DOMAIN-SUFFIX,au.w.inmobi.com,REJECT-DROP",
+    // 图片类广告资源 (上游 REJECT-TINYGIF，改 REJECT,pre-matching)
+    "DOMAIN-SUFFIX,cdn.mobilefuse.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,cdn2.inner-active.mobi,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,cdn-f.adsmoloco.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,impression.link,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,impression-asia.liftoff.io,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,wv.inner-active.mobi,REJECT,pre-matching",
+    "DOMAIN,imgx.jampp.com,REJECT,pre-matching",
+    // API 接口类请求 (上游 REJECT-200，改 REJECT,pre-matching)
+    "DOMAIN-SUFFIX,ads.pubmatic.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,amazon-adsystem.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,app-analytics-services.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,appier.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,appiersig.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,ads.inmobi.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,bidder.criteo.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,config.inmobi.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,cr.adsappier.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,ets-ap-southeast-1.track.smaato.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,exchange-b-events.inner-active.mobi,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,ins.track.tappx.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,mfx.mobilefuse.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,sdk-dnt.ad.smaato.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,sdk-files.smaato.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,sdk-hb-cfg.smaato.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,ssp.api.tappx.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,tappx.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,view.adjust.com,REJECT,pre-matching",
+    "DOMAIN,alt-r.my.com,REJECT,pre-matching",
+    // 完全阻止 (上游 REJECT-DROP，改 REJECT,pre-matching)
+    "DOMAIN-KEYWORD,googleads,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,lh3.googleadsserving.cn,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,pagead2.googlesyndication-cn.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,pubmatic.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,smaato.net,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,criteo.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,au.w.inmobi.com,REJECT,pre-matching",
     // 分流
     { match: "DOMAIN-SUFFIX,talkatone.com", to: { setting: "proxyPolicy" } },
     { match: "DOMAIN-SUFFIX,agkn.com", to: { setting: "proxyPolicy" } },
     { match: "DOMAIN-SUFFIX,tenor.com", to: { setting: "proxyPolicy" } },
     { match: "DOMAIN-SUFFIX,tktn.at", to: { setting: "proxyPolicy" } },
     { match: "DOMAIN-SUFFIX,tktn.be", to: { setting: "proxyPolicy" } },
-    // 直连（广告子域名已在上方先拦）
-    "DOMAIN-SUFFIX,inner-active.mobi,DIRECT",
+    // 广告 SDK 父域名整域拦截；其余直连保留上游原样
+    "DOMAIN-SUFFIX,inner-active.mobi,REJECT,pre-matching",
     "DOMAIN-SUFFIX,crashlytics.com,DIRECT",
-    "DOMAIN-SUFFIX,mobilefuse.com,DIRECT",
-    "DOMAIN-SUFFIX,inmobi.com,DIRECT",
+    "DOMAIN-SUFFIX,mobilefuse.com,REJECT,pre-matching",
+    "DOMAIN-SUFFIX,inmobi.com,REJECT,pre-matching",
     "DOMAIN-SUFFIX,kochava.com,DIRECT",
     { match: "IP-CIDR,216.172.154.0/24,no-resolve", to: { setting: "proxyPolicy" } },
     { match: "IP-CIDR,23.19.73.39/32,no-resolve", to: { setting: "proxyPolicy" } },
