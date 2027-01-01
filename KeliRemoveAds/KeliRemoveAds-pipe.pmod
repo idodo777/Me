@@ -9,15 +9,16 @@
 //   api-mifit*.huami.com 改 *.huami.com（对应 pattern host 段收窄为 [^/]+\.huami\.com），
 //   api-access.pangolin-sdk-toutiao*.com 与 lfd?-/sfd?- 三条非法通配删除（精确域名已在名单/无重写引用）；
 //   补上游 MITM 漏列但重写需要的域名：api.yangkeduo.com、client-api-v2.oray.com、app.10099.com.cn、api.flydigi.com；
-//   p.kuaidi100.com 为 http pattern，Pipe 同样要求 pattern host 在 meta.mitm 内，一并补入 mitm/decrypt。
+//   p.kuaidi100.com 为 http pattern，Pipe 同样要求 pattern host 在 meta.mitm 内，一并补入 mitm/decrypt；
+//   sfo.mddcloud.com.cn 上游 pattern 误写 http?:（少 s），Pipe host 校验认不出报 outside meta.mitm，改 https?:。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.keli-remove-ads",
   name: "可莉广告过滤器",
-  desc: "可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.3",
+  desc: "可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.4",
   author: "可莉",
-  version: "0.3",
+  version: "0.4",
   homepage: "https://hub.kelee.one",
   icon: "https://hub.kelee.one/icons/other/KeLee.png",
   system: ["ios"],
@@ -147,7 +148,7 @@ export const layer = {
       { pattern: "^https?:\\/\\/mob\\.mddcloud\\.com\\.cn\\/adApi\\/advert\\/(first|third)part\\/advertList", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },
       { pattern: "^https?:\\/\\/t-dsp\\.pinduoduo\\.com", status: 200, body: " " },
       { pattern: "^https?:\\/\\/mobads-pre-config\\.cdn\\.bcebos\\.com\\/preload\\.php", status: 200, body: " " },
-      { pattern: "^http?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },
+      { pattern: "^https?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v2\\/sfo\\/popup_displays?", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },
       { pattern: "^https?:\\/\\/tower\\.ubixioe\\.com\\/mob\\/mediation", status: 404, body: " " },
       { pattern: "^https?:\\/\\/toblog\\.ctobsnssdk\\.com", status: 200, body: " " },
       { pattern: "^https?:\\/\\/conf-darwin\\.xycdn\\.com", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },

@@ -1,5 +1,5 @@
 #!name=可莉广告过滤器
-#!desc=可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.1
+#!desc=可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.2
 #!author=可莉
 #!homepage=https://hub.kelee.one
 #!icon=https://hub.kelee.one/icons/other/KeLee.png
@@ -130,7 +130,7 @@ DOMAIN,open-pixon.ads-pixiv.net,REJECT
 ^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/t-dsp\.pinduoduo\.com data-type=text data=" " status-code=200
 ^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php data-type=text data=" " status-code=200
-^http?:\/\/sfo\.mddcloud\.com\.cn\/api\/v2\/sfo\/popup_displays? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/sfo\.mddcloud\.com\.cn\/api\/v2\/sfo\/popup_displays? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/tower\.ubixioe\.com\/mob\/mediation data-type=text data=" " status-code=404
 ^https?:\/\/toblog\.ctobsnssdk\.com data-type=text data=" " status-code=200
 ^https?:\/\/conf-darwin\.xycdn\.com data-type=text data="{}" status-code=200 header="Content-Type: application/json"
