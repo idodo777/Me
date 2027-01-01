@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
 // 源 JS: 上游 Scripts/NSFW/nana.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 0 条，无法表达的通配删 5 条及对应 handler 5 个（pwa.na*.com, pwa.naap*.cc, pwa.nah*.live, pwa.nap*.xyz, pwa.napw*.cc）。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-nana",
   name: "娜娜视频",
-  desc: "浥轻尘私密专区 · 娜娜视频，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · 娜娜视频，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["pwa.nah*.live", "pwa.nap*.xyz", "pwa.napw*.cc", "pwa.naap*.cc", "pwa.na*.com"],
+  mitm: [],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -163,49 +165,4 @@ function YQC_PREMIUM_0x2096(_0x1fcd81,_0x2a1b61){_0x1fcd81=_0x1fcd81-0xe4;var _0
 }
 
 export const handlers = {
-  "nana1_1": {
-    type: "response",
-    host: "pwa.nah*.live",
-    url: "^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_nana_vip_js, pipe, request, response, false); },
-  },
-  "nana1_2": {
-    type: "response",
-    host: "pwa.nap*.xyz",
-    url: "^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_nana_vip_js, pipe, request, response, false); },
-  },
-  "nana1_3": {
-    type: "response",
-    host: "pwa.napw*.cc",
-    url: "^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_nana_vip_js, pipe, request, response, false); },
-  },
-  "nana1_4": {
-    type: "response",
-    host: "pwa.naap*.cc",
-    url: "^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_nana_vip_js, pipe, request, response, false); },
-  },
-  "nana1_5": {
-    type: "response",
-    host: "pwa.na*.com",
-    url: "^https?:\\/\\/(?:pwa\\.nah[^/]*\\.live|pwa\\.nap[^/]*\\.xyz|pwa\\.napw[^/]*\\.cc|pwa\\.naap[^/]*\\.cc|pwa\\.na[^/]*\\.com)(?::\\d{1,5})?\\/v101\\/(?:user\\/info(?:\\?|$)|video\\/info\\/[\\w-]+|appinfo(?:\\?|$)|ad\\/poster(?:\\?|$)|(?:longs|shorts|original)\\/(?:menus|videos\\/[^/?#]+)(?:\\?|$)|videos\\/(?:foryou|similar|fresh|menu|long|short|original))",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_nana_vip_js, pipe, request, response, false); },
-  },
 };

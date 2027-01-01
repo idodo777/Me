@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/sfw.sgmodule
 // 源 JS: 上游 Scripts/SFW/mgtv.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 2 条，无法表达的通配删 1 条及对应 handler 0 个（111.31.10*.*）。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-mgtv",
   name: "芒果TV",
-  desc: "浥轻尘常用专区 · 芒果TV，填会员密钥。 0.7",
+  desc: "浥轻尘常用专区 · 芒果TV，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["*mgtv.com", "*hunantv.com", "111.31.10*.*", "60.29.233.245"],
+  mitm: ["*.mgtv.com", "*.hunantv.com", "60.29.233.245", "hunantv.com", "mgtv.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -165,7 +167,7 @@ function YQC_PREMIUM_0x2906(_0x25c21b,_0x34f364){_0x25c21b=_0x25c21b-0x194;var _
 export const handlers = {
   "mgtv1_1": {
     type: "response",
-    host: "*mgtv.com",
+    host: "*.mgtv.com",
     url: "^https?:\\/\\/mobile((-stream\\d?)|\\d|)\\.api\\.(mg|hunan)tv\\.com\\/v\\d\\/video\\/(getS|s)ource",
     body: "buffered",
     maxSize: 8388608,
@@ -174,7 +176,7 @@ export const handlers = {
   },
   "mgtv1_2": {
     type: "response",
-    host: "*hunantv.com",
+    host: "*.hunantv.com",
     url: "^https?:\\/\\/mobile((-stream\\d?)|\\d|)\\.api\\.(mg|hunan)tv\\.com\\/v\\d\\/video\\/(getS|s)ource",
     body: "buffered",
     maxSize: 8388608,
@@ -183,7 +185,7 @@ export const handlers = {
   },
   "mgtv2_1": {
     type: "response",
-    host: "*mgtv.com",
+    host: "*.mgtv.com",
     url: "^https?:\\/\\/.*mgtv.com.*(GetUserInfo|module\\/list\\?_support|app\\/bdboot|pullReleaseInfo|floor\\/detail|entry\\?_support)",
     body: "buffered",
     maxSize: 8388608,

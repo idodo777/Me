@@ -5,17 +5,19 @@
 // 来源: https://yqc-premium.pages.dev/Surge/nsfw.sgmodule
 // 源 JS: 上游 Scripts/NSFW/xjsp.vip.js 原文内嵌；会员密钥走 settings secret，装哪件填哪件，不写进模块。
 
+// 2027-01-01 Pipe 格式检查: mitm/host 非法通配转 *.域名 0 条，无法表达的通配删 1 条及对应 handler 2 个（*.xxoox*.org）。
+
 export const meta = {
   api: 1,
   id: "me.idodo777.yqc-xiangjiaoshipin",
   name: "香蕉视频",
-  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.7",
+  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.8",
   author: "浥轻尘",
-  version: "0.7",
+  version: "0.8",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
-  mitm: ["www.xjh51.tv", "xjh51.tv", "*.xxoox*.org", "*.1oes8.com", "*.76h1c.com", "*.bxsck.com", "*.bzfdi.com", "*.cjosx.com", "*.gjsfq.com", "*.ipajx0.cc", "*.ipajx7.cc", "*.ipajx8.cc", "*.ipajx9.cc", "*.o0hl2.com", "*.qs5kr.com", "*.upbdu.com", "*.vmekm.com", "*.wjbwapi.cc", "*.xz9q.com", "*.zorxk.com", "*.shengli13.com", "*.h5ipajxx1.cc", "*.mctiz.com", "*.htlxb.com", "*.bc7923.com"],
+  mitm: ["www.xjh51.tv", "xjh51.tv", "*.1oes8.com", "*.76h1c.com", "*.bxsck.com", "*.bzfdi.com", "*.cjosx.com", "*.gjsfq.com", "*.ipajx0.cc", "*.ipajx7.cc", "*.ipajx8.cc", "*.ipajx9.cc", "*.o0hl2.com", "*.qs5kr.com", "*.upbdu.com", "*.vmekm.com", "*.wjbwapi.cc", "*.xz9q.com", "*.zorxk.com", "*.shengli13.com", "*.h5ipajxx1.cc", "*.mctiz.com", "*.htlxb.com", "*.bc7923.com"],
   connects: ["api.yqc-premium.com", "yqc-premium.pages.dev", "yqc-premium.com"],
   settings: [
     { key: "yqcVipKey", type: "secret", title: "会员密钥", desc: "浥轻尘会员密钥，装哪件填哪件。" },
@@ -379,15 +381,6 @@ export const handlers = {
     timeoutMs: 60000,
     handle(request, response, pipe) { return exchange(script_NSFW_xjsp_vip_js, pipe, request, response, false); },
   },
-  "xiangjiaoshipin1_25": {
-    type: "response",
-    host: "*.xxoox*.org",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_xjsp_vip_js, pipe, request, response, false); },
-  },
   "xiangjiaoshipin2_1": {
     type: "response",
     host: "xjh51.tv",
@@ -598,15 +591,6 @@ export const handlers = {
   "xiangjiaoshipin2_24": {
     type: "response",
     host: "www.xjh51.tv",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
-    body: "buffered",
-    maxSize: 8388608,
-    timeoutMs: 60000,
-    handle(request, response, pipe) { return exchange(script_NSFW_xjsp_vip_js, pipe, request, response, false); },
-  },
-  "xiangjiaoshipin2_25": {
-    type: "response",
-    host: "*.xxoox*.org",
     url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
