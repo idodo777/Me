@@ -1,5 +1,5 @@
 // 脚本直达合集（Pipe 原生 .pmod 版）
-// 墨鱼 ddgksf2013.top/scripts/*.js：只认 Surge/Loon/Quantumult X 等客户端 UA，
+// 墨鱼 ddgksf2013.top/scripts/*.js、rewrite/*.conf：只认 Surge/Loon/Quantumult X 等客户端 UA，
 // 浏览器 UA 返回 302 跳主页。改 UA 为 Surge 直达源码。
 // 可莉 hub.kelee.one/plugins/*.lpx：返回 application/octet-stream，浏览器只下载不显示；
 // kelee.one 本站另有 UA 门（浏览器 403）。改 UA 为 Loon，响应头改 text/plain + inline 直显。
@@ -9,9 +9,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.script-direct",
   name: "脚本直达合集",
-  desc: "浏览器直达墨鱼/可莉脚本源码，不跳主页不下载 0.1",
+  desc: "浏览器直达墨鱼/可莉脚本源码，不跳主页不下载 0.2",
   author: "聪明豆",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/idodo777/Me/tree/main/ScriptDirect",
   system: ["ios"],
   permissions: ["mitm"],
@@ -62,7 +62,7 @@ const LOON_UA = "Loon/786 CFNetwork/1568.200.51 Darwin/24.1.0";
 export const handlers = {
   ddgksfUA: uaHandler(
     "ddgksf2013.top",
-    "^https://ddgksf2013\\.top/scripts/[^?#]+\\.js(?:\\?.*)?$",
+    "^https://ddgksf2013\\.top/(?:scripts/[^?#]+\\.js|rewrite/[^?#]+\\.conf)(?:\\?.*)?$",
     "Surge iOS/3374"
   ),
   keleeHubUA: uaHandler("hub.kelee.one", KELEE_HUB, LOON_UA),
