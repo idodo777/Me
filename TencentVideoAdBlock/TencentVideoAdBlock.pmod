@@ -15,16 +15,17 @@
 //   auto-quic-block 靠 Pipe 对解密主机默认阻断 QUIC + 规则里显式 QUIC 拦截。
 //   1.2 首页轮播广告补强：元素类型含 focus/banner/carousel 且带 AdFeedInfo 直接删；
 //   focusAdConfig/feedAdConfig 补关停字段；响应 handler 加一行诊断日志。
-//   Pipe 不认 Surge 的 -主机 排除写法，-fairplay.l.qq.com 已去掉（*.l.qq.com 保留，
-//   Map Local 正则仍排除 fairplay，只多一层解密，真机看播放是否受影响）。
+//   1.3 按晚间手册：排除只许写 layer.decrypt，-fairplay.l.qq.com 写回 decrypt
+//   （例外放宽模式前，排在 *.l.qq.com 之前），meta.mitm 不带排除；
+//   Map Local 正则仍排除 fairplay，fairplay 不再多一层解密。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.2",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.3",
   author: "Hey-sayiwanna",
-  version: "1.2",
+  version: "1.3",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -121,6 +122,7 @@ export const layer = {
     { host: "iacc.qq.com", h2: true },
     { host: "config.ab.qq.com", h2: true },
     { host: "rdelivery.qq.com", h2: true },
+    "-fairplay.l.qq.com",
     "*.l.qq.com",
     "ossgw.alicdn.com",
     "video-mobile-tech-1258344701.shiply-cdn.qq.com",
