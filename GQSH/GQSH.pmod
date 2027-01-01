@@ -1,54 +1,68 @@
-// @pipe-pmod 1 module
 // 锅圈食汇签到（Pipe .pmod 版）
 // 上游作者: ZenmoFeiShi
-// 上游更新时间: 2026-12-17（本地旧版为 2026-12-13，本版已同步上游新版）
+// 上游更新时间: 2026-12-17
 // 拦截数量: 1（apigw.zzgqsh.com）；脚本数量: 1（handler 2 个:抓取+定时）
 // 来源: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js
-// 上游新版变化:登录凭证保存通知 60 秒内去重（凭证未变时改为「已确认」）。
-// 每天 08:20 签到与积分任务。上游脚本原文内嵌，QX 全局由垫片提供。
-/** @satisfies {PmodSubModule} */
-export default {
-  meta: {
-    name: "锅圈食汇签到",
-    desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。",
-    author: "ZenmoFeiShi",
-    version: "0.4",
-    homepage: "https://github.com/ZenmoFeiShi/Qx",
-    platforms: ["ios"],
-  },
+// 每天按设置时间签到与积分任务（默认08:20）。上游脚本原文内嵌，QX 全局由垫片提供。
+// 2027-01-01 按 Pipe 新手册重写: 具名导出 meta/handlers，handler url 为正则。
+
+export const meta = {
+  name: "锅圈食汇签到",
+  desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。0.5",
+  author: "ZenmoFeiShi",
+  version: "0.5",
+  homepage: "https://github.com/ZenmoFeiShi/Qx",
+  system: ["ios"],
+  permissions: ["mitm", "network", "system"],
+  mitm: ["apigw.zzgqsh.com"],
   connects: ["apigw.zzgqsh.com"],
-  settings: {
-    captureCK: { type: "switch", title: "抓取CK", desc: "打开锅圈App时抓登录凭证。抓到后可关掉，定时签到不受影响。", default: true },
-    runTime: { type: "text", title: "运行时间", desc: "每天签到时间，格式 时:分，如 08:20。填错按08:20。", default: "08:20" },
-  },
-  configure(ctx) {
-    if (ctx.settings.captureCK) {
-      ctx.http({ decrypt: { hosts: ["apigw.zzgqsh.com"] } });
-      ctx.handler("gqCapture", {
-        type: "request",
-        url: "https://apigw.zzgqsh.com/mapp/req/customer.*",
-        timeout: "30s",
-      });
-    }
-    const m = /^(\d{1,2}):(\d{2})$/.exec(String(ctx.settings.runTime || "").trim());
-    const h = m && +m[1] < 24 ? +m[1] : 8;
-    const min = m && +m[2] < 60 ? +m[2] : 20;
-    ctx.handler("gqCron", { type: "cron", cron: min + " " + h + " * * *", timeout: "120s" });
-  },
-  handlers: {
-    gqCapture: {
-      async request(request, pipe) {
-        if (!/^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)/.test(request.url)) return;
-        await qxRun(gqScript, pipe, request);
-      },
+  settings: [
+    { key: "captureCK", type: "switch", title: "抓取CK", desc: "打开锅圈App时抓登录凭证。抓到后可关掉，定时签到不受影响。", default: true },
+    { key: "runTime", type: "text", title: "运行时间", desc: "每天签到时间，格式 时:分，如 08:20。填错按08:20。错过后2小时内引擎醒来会补跑。", default: "08:20", placeholder: "08:20", pattern: "^\\d{1,2}:\\d{2}$" },
+  ],
+};
+
+const parseRunTime = (value) => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(value || "").trim());
+  const h = m && +m[1] < 24 ? +m[1] : 8;
+  const min = m && +m[2] < 60 ? +m[2] : 20;
+  return h * 60 + min;
+};
+
+export const handlers = {
+  gqCapture: {
+    type: "request",
+    url: "^https://apigw\\.zzgqsh\\.com/mapp/req/customer\\.(signInList|taskGroup)",
+    body: "none",
+    timeoutMs: 30000,
+    async handle(request, pipe) {
+      if (!pipe.settings.captureCK) return;
+      await qxRun(gqScript, pipe, request);
     },
-    gqCron: { async cron(_run, pipe) { await qxRun(gqScript, pipe, null); } },
+  },
+  gqCron: {
+    type: "cron",
+    cron: "* * * * *",
+    timeoutMs: 120000,
+    async handle(_info, pipe) {
+      const now = new Date();
+      const target = parseRunTime(pipe.settings.runTime);
+      const cur = now.getHours() * 60 + now.getMinutes();
+      if (cur < target || cur >= target + 120) return;
+      const day = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+      if (pipe.storage.get("gqsh_cron_day") === day) return;
+      pipe.storage.set("gqsh_cron_day", day);
+      await qxRun(gqScript, pipe, null);
+    },
   },
 };
 
 const plain = (headers) => {
   const key = (name) => (typeof name === "string" ? name.toLowerCase() : name);
-  const all = Object.fromEntries([...headers.keys()].map((name) => [key(name), headers.get(name)]));
+  const entries = headers && typeof headers.entries === "function"
+    ? [...headers.entries()]
+    : Object.entries(headers && typeof headers.toObject === "function" ? headers.toObject() : (headers || {}));
+  const all = Object.fromEntries(entries.map(([name, value]) => [key(name), value]));
   return new Proxy(all, {
     has: (_, name) => key(name) in all,
     get: (_, name) => all[key(name)],
