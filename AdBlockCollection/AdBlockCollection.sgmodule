@@ -1,7 +1,7 @@
 #!name=去广告合集
-#!desc=拦截邮储/浦大喜奔开屏广告 0.3
-# 拦截数量：2
-# 脚本数量：1
+#!desc=拦截邮储/浦大喜奔/买单吧开屏广告 0.4
+# 拦截数量：3
+# 脚本数量：2
 
 [URL Rewrite]
 #邮储银行
@@ -16,5 +16,11 @@
 # 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
 浦大喜奔开屏尺寸拦截 = type=http-response, pattern=^https?:\/\/images?\.spdbccc\.com\.cn\/.+, requires-body=true, binary-body-mode=true, max-size=0, timeout=20, debug=true, script-path=https://raw.githubusercontent.com/idodo777/Me/main/AdBlockCollection/pdxb.js
 
+#买单吧
+# 开屏广告
+# 主机名 creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com
+# 仅拦截实际分辨率为 1242 × 2688 的图片,非苹果17手机自行修改分辨率,否则不生效.
+买单吧开屏广告 = type=http-response, pattern=^https?:\/\/creditcard\.bankcomm\.(cn|com)\/tofimg\/bucket-pj-btss-tfcn-dmz\/OSS-F\/.+, requires-body=true, binary-body-mode=true, max-size=0, timeout=20, debug=true, script-path=https://raw.githubusercontent.com/idodo777/Me/main/AdBlockCollection/maidanba.js
+
 [MITM]
-hostname = %APPEND% login-service.mobile-bank.psbc.com, image.spdbccc.com.cn, images.spdbccc.com.cn
+hostname = %APPEND% login-service.mobile-bank.psbc.com, image.spdbccc.com.cn, images.spdbccc.com.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com
