@@ -1,0 +1,20 @@
+#!name=邮储浦大喜奔去开屏
+#!desc=拦截邮储/浦大喜奔开屏广告 0.1
+# 拦截数量：2
+# 脚本数量：1
+
+[URL Rewrite]
+#邮储银行
+# 开屏广告弹窗广告
+# 主机名 login-service.mobile-bank.psbc.com
+^https://login-service\.mobile-bank\.psbc\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\?.*)?$ reject
+
+[Script]
+#普大喜奔
+# 开屏广告
+# 主机名 image.spdbccc.com.cn, images.spdbccc.com.cn
+# 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
+浦大喜奔开屏尺寸拦截 = type=http-response, pattern=^https?:\/\/images?\.spdbccc\.com\.cn\/.+, requires-body=true, binary-body-mode=true, max-size=0, timeout=20, debug=true, script-path=https://raw.githubusercontent.com/idodo777/Me/main/PSBC-SPDB/pdxb.js
+
+[MITM]
+hostname = %APPEND% login-service.mobile-bank.psbc.com, image.spdbccc.com.cn, images.spdbccc.com.cn
