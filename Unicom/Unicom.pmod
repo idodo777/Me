@@ -1,10 +1,10 @@
 // @pipe-pmod 1 module
 // 中国联通 · 净化与签到（Pipe .pmod 版）
 // 上游作者: Tag36
-// 上游更新时间: 2026-12-27（sgmodule 提交 b5d83a3，北京时间 17:49）
+// 上游更新时间: 2026-12-28（unicom_sign.js v1.0.6 提交 bbc20a4；净化脚本 v1.3.2 未变）
 // 拦截数量: 7（规则 2 + URL 拦截 1 + 本地回复 4）；脚本数量: 2（handler 5 个:净化响应/设置面板/签到抓凭证/每日签到/底栏图标）
 // 来源: https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule
-// 上游 JS 原文内嵌（unicom-ad-clean.js v1.3.2、unicom_sign.js v1.0.5），Surge 全局由垫片提供；同目录另存 JS 原文。
+// 上游 JS 原文内嵌（unicom-ad-clean.js v1.3.2、unicom_sign.js v1.0.6），Surge 全局由垫片提供；同目录另存 JS 原文。
 // 开关在模块设置里改（App 内净化设置面板保存优先）；签到每天 08:15，抓凭证开关默认开、抓完可关。
 /** Headers as the script knows them: a plain object. Here names ignore case. @param {Headers} headers */
 const plain = (headers) => {
@@ -119,7 +119,7 @@ export default {
     name: "中国联通 · 净化与签到",
     desc: "联通App去广告净化+每日多账号自动签到。开关在设置里改，App内净化设置面板也可改。",
     author: "Tag36",
-    version: "0.1",
+    version: "0.2",
     homepage: "https://github.com/Tag36/Surge",
     platforms: ["ios"],
   },
@@ -1645,14 +1645,27 @@ async function runAccount(acc, index) {
   let contData = contJson.data;
   const todaySigned = String(contData.todayIsSignIn || "").toLowerCase() === "y";
 
-  // 3. 若未签到，执行每日签到
+  // 3. 若未签到，执行每日签到（官方前端 channelFlag 为 undefined 会被 qs.stringify 省略，传空值会触发后端正则校验）
   if (!todaySigned) {
-    const signRes = await httpRequest("POST", {
+    let signRes = await httpRequest("POST", {
       url: "https://activity.10010.com/sixPalaceGridTurntableLottery/signin/daySign",
       headers: buildSignHeaders(acc, true),
-      body: "channelFlag=&shareCl=&shareCode=",
+      body: "shareCl=&shareCode=",
     });
-    const signJson = safeParse(signRes.body);
+    let signJson = safeParse(signRes.body);
+    if (
+      !signRes.err &&
+      isPlainObj(signJson) &&
+      signJson.code !== "0000" &&
+      /必须包含字母/.test(String(signJson.desc || signJson.msg || ""))
+    ) {
+      signRes = await httpRequest("POST", {
+        url: "https://activity.10010.com/sixPalaceGridTurntableLottery/signin/daySign",
+        headers: buildSignHeaders(acc, true),
+        body: "",
+      });
+      signJson = safeParse(signRes.body);
+    }
     if (!signRes.err && isPlainObj(signJson) && signJson.code === "0000") {
       const sd = signJson.data || {};
       const prizeText = [sd.prizeCount, sd.prizeName].filter(Boolean).join("") || "奖励已到账";

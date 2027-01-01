@@ -1,6 +1,6 @@
 // @pipe-pmod 1 module
 // 网络雷达（Pipe .pmod 版）
-// 上游作者: jnlaoshu（本地重设计）；上游更新时间: 2026.08.17 09:00
+// 上游作者: jnlaoshu（本地重设计）；上游更新时间: 2026.12.19 12:32
 // 拦截数量: 0；脚本数量: 1
 // 来源: https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/NetRadar.js
 // Pipe 无 Egern 小组件：改为手动 run handler，检测结果以纯文本返回并通知；无 5 分钟自动刷新、无液态玻璃排版，本地 IP/网关/WiFi 名取不到时用原脚本默认值。
@@ -18,11 +18,12 @@ function __apply(result,response){if(!result||typeof result!=='object')return un
 function __widgetText(o,lines=[]){if(!o||typeof o!=='object')return lines;if(o.type==='text'&&o.text)lines.push(String(o.text));for(const c of o.children||[])__widgetText(c,lines);return lines;}
 const radarScript = (() => {
 // 上游作者：jnlaoshu
-// 上游更新时间：2026.08.17 09:00
+// 上游更新时间：2026.12.19 12:32
 // 拦截数量：0
 // 脚本数量：1
 // 上游来源：https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/NetRadar.js
 // 只保留大号布局；深色/浅色双模式；本地与节点延迟各测 3 次取中位数；解锁地区按节点实际国家显示；节点查 IP 用 ipinfo.io（回落 ip-api）
+// 2026.12.19 上游版吸收：仅取其小/中号的崩溃兜底（异常时显示错误小组件而非空白）；上游大号与本地基底一致，小/中号布局、写死解锁地区、ip-api 单查均不回退
 
 function clean(value) {
   return String(
@@ -101,7 +102,7 @@ function normalizePlaceName(value) {
   return PLACE_NAME_FIX[out] || out;
 }
 
-return async function (ctx) {
+async function netRadarMain(ctx) {
   const TIMEOUT_MS = 3000;
   const commonHeaders = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -417,10 +418,29 @@ return async function (ctx) {
   };
 }
 
+// 崩溃兜底（吸收上游 2026.12.19 小/中号的 try/catch 错误小组件，配色沿用本地深浅双模式）
+return async function (ctx) {
+  try {
+    return await netRadarMain(ctx);
+  } catch (err) {
+    let dark = false;
+    try { dark = !!(ctx && ctx.device && ctx.device.isDarkMode); } catch (e) {}
+    return {
+      type: 'widget',
+      backgroundColor: dark ? '#0A0C10' : '#F9F9FB',
+      padding: 12,
+      children: [
+        { type: 'text', text: '网络雷达暂时不可用', textColor: dark ? '#F85149' : '#E3241B', font: { size: 13, weight: 'bold' } },
+        { type: 'spacer', length: 6 },
+        { type: 'text', text: String((err && err.message) || err || '未知错误'), textColor: dark ? '#8B949E' : '#7C7C80', font: { size: 10, weight: 'regular' }, maxLines: 4 }
+      ]
+    };
+  }
+}
 })();
 
 export default {
-  meta:{name:"网络雷达",desc:"手动运行检测本机与节点 IP、延迟及流媒体/AI 解锁，结果纯文本通知（Pipe 无小组件，无自动刷新）。",author:"jnlaoshu",version:"0.6",homepage:"https://github.com/idodo777/Me/tree/main/NetRadar",platforms:["ios"]},
+  meta:{name:"网络雷达",desc:"手动运行检测本机与节点 IP、延迟及流媒体/AI 解锁，结果纯文本通知（Pipe 无小组件，无自动刷新）。",author:"jnlaoshu",version:"0.7",homepage:"https://github.com/idodo777/Me/tree/main/NetRadar",platforms:["ios"]},
   connects:["myip.ipip.net","ipinfo.io","ip-api.com","my.ippure.com","api64.ipify.org","www.youtube.com","www.netflix.com","www.disneyplus.com","open.spotify.com","chatgpt.com","api.anthropic.com","generativelanguage.googleapis.com","grok.com"],
   configure(ctx){ctx.handler("radar",{type:"run",timeout:"30s"});},
   handlers:{radar:{run:async(input,pipe)=>{

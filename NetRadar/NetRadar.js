@@ -1,9 +1,10 @@
 // 上游作者：jnlaoshu
-// 上游更新时间：2026.08.17 09:00
+// 上游更新时间：2026.12.19 12:32
 // 拦截数量：0
 // 脚本数量：1
 // 上游来源：https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/NetRadar.js
 // 只保留大号布局；深色/浅色双模式；本地与节点延迟各测 3 次取中位数；解锁地区按节点实际国家显示；节点查 IP 用 ipinfo.io（回落 ip-api）
+// 2026.12.19 上游版吸收：仅取其小/中号的崩溃兜底（异常时显示错误小组件而非空白）；上游大号与本地基底一致，小/中号布局、写死解锁地区、ip-api 单查均不回退
 
 function clean(value) {
   return String(
@@ -82,7 +83,7 @@ function normalizePlaceName(value) {
   return PLACE_NAME_FIX[out] || out;
 }
 
-export default async function (ctx) {
+async function netRadarMain(ctx) {
   const TIMEOUT_MS = 3000;
   const commonHeaders = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -396,4 +397,24 @@ export default async function (ctx) {
       mkRow(allServices.slice(4, 8).map(ServiceBlock), { gap: 8 })
     ]
   };
+}
+
+// 崩溃兜底（吸收上游 2026.12.19 小/中号的 try/catch 错误小组件，配色沿用本地深浅双模式）
+export default async function (ctx) {
+  try {
+    return await netRadarMain(ctx);
+  } catch (err) {
+    let dark = false;
+    try { dark = !!(ctx && ctx.device && ctx.device.isDarkMode); } catch (e) {}
+    return {
+      type: 'widget',
+      backgroundColor: dark ? '#0A0C10' : '#F9F9FB',
+      padding: 12,
+      children: [
+        { type: 'text', text: '网络雷达暂时不可用', textColor: dark ? '#F85149' : '#E3241B', font: { size: 13, weight: 'bold' } },
+        { type: 'spacer', length: 6 },
+        { type: 'text', text: String((err && err.message) || err || '未知错误'), textColor: dark ? '#8B949E' : '#7C7C80', font: { size: 10, weight: 'regular' }, maxLines: 4 }
+      ]
+    };
+  }
 }

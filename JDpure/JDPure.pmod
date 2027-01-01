@@ -1,9 +1,9 @@
 // @pipe-pmod 1 module
 // Hey京东（Pipe .pmod 版）
-// 上游作者: Hey-sayiwanna；上游更新时间: 2026-12-17
-// 拦截数量: 53（规则 38 + 本地回复 14 + 头改写 1 + 体改写 0 + URL 拦截 0）；脚本数量: 3
+// 上游作者: Hey-sayiwanna；上游更新时间: 2026-12-31
+// 拦截数量: 55（规则 39 + 本地回复 15 + 头改写 1 + 体改写 0 + URL 拦截 0）；脚本数量: 4
 // 来源: https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/JDPure.sgmodule
-// 模块参数转 settings 开关；脚本无对外请求，connects 省略。IP-CIDR6 按新手册改 IP-CIDR。头改写按请求头删除（剥离加密协商头）。
+// 上游 v30 已删编辑参数，开关只留 App 内「我的 → 设置 → 去广告设置」，settings 同步删。脚本会向 storage.jd.com 下载资产模板包核对，connects 填 storage.jd.com。IP-CIDR6 按新手册改 IP-CIDR。头改写按请求头删除（剥离加密协商头，6 条合并 1 组计数）。
 /** Headers as the script knows them: a plain object. Here names ignore case. @param {Headers} headers */
 const plain = (headers) => {
   const key = (/** @type {any} */ name) => (typeof name === "string" ? name.toLowerCase() : name);
@@ -110,19 +110,15 @@ const exchange = async (script, pipe, { request, response, read, argument }) => 
 export default {
   meta: {
     "name": "Hey京东",
-    "desc": "v22：支持京东 16.2.0、京东外卖 16.1.83。去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。",
+    "desc": "v30：支持京东 16.2.0、京东外卖 16.1.83。「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。",
     "author": "Hey-sayiwanna",
-    "version": "22",
+    "version": "30",
     "homepage": "https://github.com/idodo777/Me/tree/main/JDpure",
     "platforms": [
       "ios"
     ]
   },
-  settings: {
-    keepTejia: { type: "switch", title: "顶栏保留特价", desc: "开=首页顶栏保留「特价」；关=去掉，就没有特价页。", default: true },
-    keepXinpin: { type: "switch", title: "顶栏保留新品", desc: "开=首页顶栏加上「新品」；关=不要。", default: false },
-    keepWallet: { type: "switch", title: "我的保留钱包", desc: "开=京东和京东外卖「我的」页保留钱包栏（白条/金条/银行卡/钱包）；关=去掉。", default: false },
-  },
+  connects: ["storage.jd.com"],
   configure(ctx) {
     ctx.rules([
       "AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP",
@@ -143,6 +139,7 @@ export default {
       "IP-CIDR,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching",
       "URL-REGEX,^https?:\\/\\/dns\\.jd\\.com\\/,REJECT-NO-DROP",
       "DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP,pre-matching",
+      "DOMAIN-SUFFIX,jd.local,REJECT-NO-DROP,pre-matching",
       "DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP,pre-matching",
       "DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP,pre-matching",
       "DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP,pre-matching",
@@ -165,6 +162,7 @@ export default {
       "DOMAIN-SUFFIX,jingxi.com,DIRECT"
     ]);
     ctx.host({ name: "*.jddebug.com", address: "0.0.0.0" });
+    ctx.host({ name: "*.jd.local", address: "0.0.0.0" });
     ctx.http({
       "decrypt": {
         "hosts": [
@@ -283,6 +281,14 @@ export default {
           "text": "{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}"
         },
         {
+          "match": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=personInfoAsync(?:&|$)",
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "text": "{\"code\":0,\"data\":{},\"message\":\"success\"}"
+        },
+        {
           "match": "^https?:\\/\\/storage\\.360buyimg\\.com\\/jdpure\\/blank\\.png",
           "status": 200,
           "headers": {
@@ -350,24 +356,36 @@ export default {
       "timeout": "8s",
       "maxBytes": 2097152
     }); // JDPure-H5
+    ctx.handler("h204", {
+      "type": "response",
+      "url": "https://storage.jd.com/mpaas2-public/*",
+      "timeout": "8s",
+      "maxBytes": 524288
+    }); // JDPure-Card
   },
   handlers: {
     h201: {
       response: (request, response, pipe) => {
-        if (!/^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)/.test(request.url)) return;
-        return exchange(theirScript, pipe, { request, read: "text", response , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });
+        if (!/^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)/.test(request.url)) return;
+        return exchange(theirScript, pipe, { request, read: "text", response  });
       },
     },
     h202: {
       request: (request, pipe) => {
         if (!/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(request.url)) return;
-        return exchange(theirScript, pipe, { request, read: "text" , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });
+        return exchange(theirScript, pipe, { request, read: "text"  });
       },
     },
     h203: {
       response: (request, response, pipe) => {
-        if (!/^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(request.url)) return;
-        return exchange(theirScript, pipe, { request, read: "text", response , argument: `顶栏保留特价=${pipe.settings.keepTejia ? 1 : 0}&顶栏保留新品=${pipe.settings.keepXinpin ? 1 : 0}&我的保留钱包=${pipe.settings.keepWallet ? 1 : 0}` });
+        if (!/^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\//.test(request.url)) return;
+        return exchange(theirScript, pipe, { request, read: "text", response  });
+      },
+    },
+    h204: {
+      response: (request, response, pipe) => {
+        if (!/^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$/.test(request.url)) return;
+        return exchange(theirScript, pipe, { request, read: "bytes", response });
       },
     },
   },
@@ -375,7 +393,22 @@ export default {
 
 function theirScript() {
 // ---- 上游脚本原文开始（未改） ----
-// JDPure.v23.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+// JDPure.v31.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+// v31（模块 v30）：京东「我的」页资产卡片顶上那条是新版模板写死的，数据删光了还留一块白和一个箭头，改成换回京东旧版资产模板（本来就没有顶栏）；
+//      旧模板每 7 天自己核对一次，哪天下架了就改用新版模板、下载时把顶栏收掉。脚本 v29、v30 只在测试分支用过；
+//      往上滑顶栏变成搜索框（topNavigationBar.searchEntry，2026-12-31 京东新下发的）去掉，还是显示头像昵称；
+//      「足迹 / 收藏 / 关注 / 买过 / 种草」页：收藏页「AI省钱」、关注页「百万大牌」悬浮窗用样式藏掉，「种草」分栏去掉；
+//      修正：点评接口只认两个分栏名，种草页的分栏名不一样，被删得一个不剩，页面就黑屏了；现在一个都不认识时原样放行
+// v28（模块 v27）：京东「我的」页：
+//      「足迹 / 收藏 / 关注 / 买过」那一排整排原样留下（以前整层 actionTNFloor 都删了）；
+//      资产栏（优惠券 / 京豆 / 红包 / E 卡）顶上「新到 3 元券 · 满 4 元可用下单立减」横条去掉：异步接口 personInfoAsync 本地回空（没东西可推时京东自己回的就是这个），
+//      主接口资产栏里除了资产本身，其他带跳转链接的也一起去掉。京东外卖 App 不受影响
+// v26（模块 v25）：修好秒送页往下滑停在「加载中」。京东每个接口都先走自家私有加密通道，模块必须拦它（放开广告就全回来），App 再退回 HTTPS 重发；
+//      在秒送页往下滑时这个「退回」会一直压着不发，切栏或下拉刷新才放出来（2026-12-17、12-30 抓包加录屏，最长压了 14 秒多）。
+//      v12 只是把私有通道的开关从 basicConfig 里删掉，但 App 会接着用以前存下的旧开关，等于没关；现在另外写明「关」，App 收到后，下一次冷启动起接口全部直接走 HTTPS
+//      （2026-12-30 真机：改之前连着 3 次启动都是先被拦再退回，改完下一次就全部直接发，9 秒翻了 5 页）。脚本 v25 只在测试分支用过
+// v24（模块 v23）：编辑参数全部去掉，开关只认 App 里「我的 → 设置 → 去广告设置」保存的值，没保存过就用默认值（和以前参数的默认值一样）；
+//      页面处理和 v23 完全一样，一处没动
 // v23：「我的」页资产栏（优惠券 / 京豆 / 红包 / E 卡）下面的「礼遇有你 · 超级18 · 12期免息」大促横幅去掉（资产楼层 tnData.bigSaleFloor，
 //      没有大促时服务器本来就不带这一项）；首页 welcomeHome 的 futureFloorList 清空：它让 App 在后台把以后要用的首页视频整段预下载
 //      （实测一打开首页就后台下了 21.7 MB、持续 24 秒，正好和刷商品流抢网速），清空后到时候用到再现拉
@@ -415,9 +448,8 @@ function jdpure() {
   const url = ($request && $request.url) || "";
   const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
-  // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
+  // 1. 开关：默认值 → 京东「我的 → 设置 → 去广告设置」里保存的值
   const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, ms_keep_ziti: 0, ms_keep_butie: 0 };
-  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet" };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const store = typeof $persistentStore !== "undefined" ? {
@@ -440,37 +472,6 @@ function jdpure() {
     : $done({ response: { status, headers, body: b } });
   const readStore = (k) => { try { return store ? store.read(k) : null; } catch (_) { return null; } };
   const writeStore = (v, k) => { try { if (store) store.write(v, k); } catch (_) {} };
-  const applyArgVal = (rawK, rawV) => {
-    const key = ARG_MAP[rawK];
-    if (!key || rawV === undefined || rawV === null || rawV === "") return;
-    if (typeof rawV === "boolean") { args[key] = rawV ? 1 : 0; return; }
-    const s = String(rawV).trim();
-    if (!s || s.startsWith("{{{")) return;
-    if (s === "true") { args[key] = 1; return; }
-    if (s === "false") { args[key] = 0; return; }
-    args[key] = Number(s) ? 1 : 0;
-  };
-  if (typeof $argument === "object" && $argument !== null) {
-    for (const k of Object.keys($argument)) applyArgVal(k, $argument[k]);
-  } else if (typeof $argument === "string" && $argument) {
-    const trimmed = $argument.trim();
-    if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
-      try {
-        const parsedArg = JSON.parse(trimmed);
-        if (parsedArg && typeof parsedArg === "object") {
-          for (const k of Object.keys(parsedArg)) applyArgVal(k, parsedArg[k]);
-        }
-      } catch (_) {}
-    } else {
-      for (const pair of $argument.split("&")) {
-        const eq = pair.indexOf("=");
-        if (eq <= 0) continue;
-        let k = pair.slice(0, eq).trim(), v = pair.slice(eq + 1).trim();
-        try { k = decodeURIComponent(k); v = decodeURIComponent(v); } catch (_) {}
-        applyArgVal(k, v);
-      }
-    }
-  }
   const SETTINGS_KEY = "JDPure_settings";
   let saved = null;
   try { const raw = readStore(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (_) { saved = null; }
@@ -488,15 +489,22 @@ function jdpure() {
       [/^searchBoxWord$/, '{"code":"0","data":[],"list":[]}'],
       [/^search_recommendRanking$/, '{"code":"0","result":[]}'],
       [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}'],
-      [/^obtainBffGrowingInfo$/, '{"code":0,"data":{"floorList":[]},"success":true,"message":"success"}']
+      [/^obtainBffGrowingInfo$/, '{"code":0,"data":{"floorList":[]},"success":true,"message":"success"}'],
+      [/^personInfoAsync$/, '{"code":0,"data":{},"message":"success"}']
     ];
     for (const [re, b] of LOCAL) if (re.test(lfid)) return echo(200, { "Content-Type": "application/json" }, b);
     return $done({});
   }
+  // 资产卡片的模板包：只认我们自己加了 ?hey=1 的地址，京东自己下载的一律不碰
+  if (/^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$/.test(url)) return serveTpl();
   const body = $response && typeof $response.body === "string" ? $response.body : "";
   if (body.length < 10) return $done({});
 
-  // 3. H5 活动页（秒送「购物」页 / 新品页）
+  // 3. H5 活动页（收藏页 / 关注页只插一行样式；秒送「购物」页 / 新品页）
+  if (/\/mall\/active\/(?:3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\//.test(url)) {
+    const at = body.includes("jdpure-h5") ? -1 : body.indexOf("</head>");
+    return $done(at > 0 ? { body: body.slice(0, at) + '<style id="jdpure-h5">.fl-icon,.fl-icon-list{display:none!important}</style>' + body.slice(at) } : {});
+  }
   if (/\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(url)) return h5Page();
 
   const m = url.match(/[?&]functionId=([^&#]+)/);
@@ -509,7 +517,8 @@ function jdpure() {
   }
   // v19：basicConfig 约 750 KB，整包解析再生成又慢又占内存（三个大接口同时到时 Surge 容易爆内存），只改要改的那几小段
   if (fid === "basicConfig") {
-    const out = patchBasicConfig(body);
+    let out = patchBasicConfig(body);
+    if (out !== body) out = bumpVersion(out);
     return $done(out === body ? {} : { body: out });
   }
   // v19：商品流接口只动首页 / 特价页 / 购物车 / 消息页抽屉，其余（订单页、商品页下面的推荐，常常 200 KB）看一眼就放行，不解析
@@ -536,6 +545,11 @@ function jdpure() {
   if (!obj || typeof obj !== "object") return $done({});
   let changed = false;
   try { changed = handler(obj) === true; } catch (_) { changed = false; }
+  // 资产卡片换模板要先核对（多数时候读一下存的结果就行），所以「我的」页单独收尾
+  if (fid === "personinfoBusiness" && !/JDWaimai/i.test(ua)) {
+    const eq = Array.isArray(obj.floors) ? obj.floors.find((f) => f && f.data && f.data.tnData && f.data.tnConfig && /@jdmine_equityFloor_v26@[\d.]+$/.test(String(f.data.tnConfig.templateId || ""))) : null;
+    if (eq) return cardStyle(eq, () => $done({ body: JSON.stringify(obj) }));
+  }
   return $done(changed ? { body: JSON.stringify(obj) } : {});
 
   // ───────────────────────── H5 页 ─────────────────────────
@@ -626,7 +640,7 @@ function jdpure() {
       basicConfig, start, queryMessagesV1326: queryMessages, accountButtonV714: accountButton, msgConfig, cart,
       qryAppBabelFloors: babelFloors, queryUpgradeMultiTab: babelTabs, welcomeHome,
       payFinish: payFinish, getPayFinish: payFinish, myOrderInfo, deliverLayer, orderTrackBusiness: deliverLayer,
-      personinfoBusiness: personinfo, myjdSetBusiness: myjdSet, jdDiscoveryFloorWithList: discovery, videoHb_newCustomerHbLayer: newCustomerHb,
+      personinfoBusiness: personinfo, focusFieldHome: focusTabs, myjdSetBusiness: myjdSet, jdDiscoveryFloorWithList: discovery, videoHb_newCustomerHbLayer: newCustomerHb,
       hotSearchTerms, queryWechatDomainActivity_jsf: shareBubble, queryListAsyncInfo: orderListGuide, hours_home: hoursHome, hours_feeds_page: hoursFeedsPage, wmHome, getTabHomeInfo: tabHomeInfo, queryFloorDataForColor: floorDataForColor
     };
   }
@@ -644,6 +658,12 @@ function jdpure() {
       else if (ch === 125) depth--;
     }
     return depth ? null : [start, i];
+  }
+  // v26：内容改了但版本号没变，App 可能当成旧的不收，所以给版本号（毫秒时间戳）加一点点；服务器下次发布新配置时照样比它大。以后再改 basicConfig 的内容，把 25 换成更大的数
+  function bumpVersion(text) {
+    const end = text.indexOf('"data":{');
+    const m = end > 0 ? text.slice(0, end).match(/"version":(\d{13})(?=[,}])/) : null;
+    return m ? text.slice(0, m.index + 10) + (Number(m[1]) + 25) + text.slice(m.index + 23) : text;
   }
   function patchBasicConfig(text) {
     const KEYS = ["JDHttpToolKit", "JDFoundationConfig", "JDReact", "JDCart", "JDSearch", "JDUniformRecommend", "JDMyJd", "JDPersonalTN", "JDMessage", "JDXView", "JDCronet"];
@@ -727,7 +747,12 @@ function jdpure() {
     if (d.JDXView && d.JDXView.xviewLaunchReqOptA2) d.JDXView.xviewLaunchReqOptA2.close = 1;
     // v12：私有加密通道（抓包里首字节 16 5f 58 的连接，模块一直在拦）的开关和走它的接口名单都在 JDCronet 里（加密的），删掉让请求直接走 HTTPS，
     //      省掉每次启动一百多次被拒的连接，也让秒送翻页不用先失败再等十来秒
-    if (d.JDCronet) del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
+    // v26：光删不管用（App 接着用以前存下的），要同时写明「关」
+    if (d.JDCronet) {
+      del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
+      d.JDCronet.switch = { enable: "0", switch: "0" };
+      d.JDCronet.businessTask = {};
+    }
     return true;
   }
 
@@ -918,12 +943,17 @@ function jdpure() {
       if (tc && typeof tc === "object" && (WALLET_TPL_RE.test(String(tc.templateId || "")) || WALLET_TPL_RE.test(String(tc.url || "")))) return true;
       return false;
     };
+    // v28：足迹（liulanjilu）、收藏（shangpinguanzhu）、关注（dianpuguanzhu）、买过那一排，整排原样留下
+    const isJd = !/JDWaimai/i.test(ua);
+    const KEEP_ACT = new Set(["liulanjilu", "shangpinguanzhu", "dianpuguanzhu"]);
+    const isActRow = (f) => { const t = isJd && f.data && f.data.tnData; return !!t && Array.isArray(t.behaviorList) && t.behaviorList.some((b) => !!b && KEEP_ACT.has(String(b.functionId || ""))); };
     const clean = (floors) => {
       if (!Array.isArray(floors)) return floors;
       const out = [];
       for (const f of floors) {
         if (!f || typeof f !== "object") continue;
-        if (DROP.has(String(f.mId || "")) || DROP.has(String(f.refId || ""))) { ch = true; continue; }
+        if (isActRow(f)) keepPlant(f.data.tnData.behaviorList);
+        if (!isActRow(f) && (DROP.has(String(f.mId || "")) || DROP.has(String(f.refId || "")))) { ch = true; continue; }
         if (hideWallet && isWalletFloor(f)) { ch = true; continue; }
         const d = f.data;
         if (d && typeof d === "object") {
@@ -939,9 +969,15 @@ function jdpure() {
             if (hideWallet && filt(td, "nodes", (n) => !(n && Array.isArray(n.walletList)))) ch = true;
             // v11：资产栏里的「秒送」券入口
             if (filt(td, "equityList", (q) => !(q && q.functionId === "couponMiaoSong"))) ch = true;
+            // v28：资产栏里除了资产本身和「更多」，其他带跳转链接的都是推广
+            if (isJd && Array.isArray(td.equityList) && td.equityList.length) for (const k of Object.keys(td)) {
+              if (k !== "equityList" && k !== "more" && td[k] && typeof td[k] === "object" && JSON.stringify(td[k]).includes('"jumpUrl"')) { delete td[k]; ch = true; }
+            }
           }
           // v11：右上角「设置」上冒出来的「工具」气泡
           const nav = d.topNavigationBar;
+          // v31：往上滑时顶栏变成的搜索框（京东新下发的，没有它时显示头像昵称）
+          if (isJd && nav && del(nav, ["searchEntry"])) ch = true;
           if (nav && Array.isArray(nav.settingInfos)) for (const s of nav.settingInfos) if (s && s.redDot && s.redDot.bubbleText) { delete s.redDot; ch = true; }
         }
         out.push(f);
@@ -952,6 +988,267 @@ function jdpure() {
     if (obj.others && Array.isArray(obj.others.floors)) obj.others.floors = clean(obj.others.floors);
     if (del(obj, ["titleBarIconBubble", "titleBarIconBubbleHeadGp", "equityTips", "equityWindows", "equityFloatLayer"])) ch = true;
     return ch;
+  }
+
+  // 有的账号「我的」页那一排第四个就是「种草」，点它直接进种草分栏：这种账号要留着分栏，不然会点进空页。看到一次就记下来
+  function keepPlant(list) {
+    let v = ""; try { v = JSON.stringify(list).includes("interest") ? "1" : ""; } catch (_) { return; }
+    if ((readStore("JDPure_plant") || "") !== v) writeStore(v || null, "JDPure_plant");
+  }
+  // 「足迹 / 收藏 / 关注 / 买过 / 种草」页顶上那排分栏：去掉「种草」
+  function focusTabs(obj) {
+    if (readStore("JDPure_plant") === "1" || !obj.data || !Array.isArray(obj.data.focusList) || obj.data.focusList.length < 2) return false;
+    return filt(obj.data, "focusList", (t) => !(t && t.functionId === "interest"));
+  }
+
+  // ───────────────────────── 「我的」页资产卡片：收掉顶上那一条 ─────────────────────────
+  // 京东新版模板 jdmine_equityFloor_v26 把顶上那条（左「新到 X 元券」、右「学生优惠 / PLUS」）写死了：equity_box 上边距固定 54tp，
+  // equity_top 贴在这 54tp 里，都没有显示条件，所以数据删光也会留一块白和一个箭头。
+  // 做法：还是用京东自己的模板，只在手机下载它的时候改两个数——equity_box 的上边距改成 0，equity_top 的 left:0 换成 opacity:0，别的一个字节不动。
+  // 模板的 md5 写在接口里，所以先自己下一份算好改完的 md5，再把接口里的地址加上 ?hey=1、md5 换成新的；模板换了名字（_hey1），不影响京东原来那份缓存
+  function md5(u) {
+    const K = [], S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+    const n = u.length, L = ((n + 8) >> 6) + 1, w = new Int32Array(L * 16);
+    for (let i = 0; i < n; i++) w[i >> 2] |= u[i] << ((i & 3) << 3);
+    w[n >> 2] |= 128 << ((n & 3) << 3);
+    w[L * 16 - 2] = n << 3; w[L * 16 - 1] = Math.floor(n / 536870912);
+    let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+    for (let o = 0; o < w.length; o += 16) {
+      let A = a, B = b, C = c, D = d;
+      for (let i = 0; i < 64; i++) {
+        const r = i >> 4;
+        const f = r === 0 ? (B & C) | (~B & D) : r === 1 ? (D & B) | (~D & C) : r === 2 ? B ^ C ^ D : C ^ (B | ~D);
+        const g = r === 0 ? i : r === 1 ? (5 * i + 1) & 15 : r === 2 ? (3 * i + 5) & 15 : (7 * i) & 15;
+        const t = (A + f + K[i] + w[o + g]) | 0, s = S[(r << 2) | (i & 3)];
+        A = D; D = C; C = B; B = (B + ((t << s) | (t >>> (32 - s)))) | 0;
+      }
+      a = (a + A) | 0; b = (b + B) | 0; c = (c + C) | 0; d = (d + D) | 0;
+    }
+    let h = "";
+    for (const v of [a, b, c, d]) for (let i = 0; i < 4; i++) h += ((v >>> (i << 3)) & 255).toString(16).padStart(2, "0");
+    return h;
+  }
+  function crc32(u) {
+    const T = [];
+    for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; T[i] = c; }
+    let c = -1;
+    for (let i = 0; i < u.length; i++) c = T[(c ^ u[i]) & 255] ^ (c >>> 8);
+    return (c ^ -1) >>> 0;
+  }
+  // zip 里的压缩数据（raw deflate）解开；size 是 zip 里记的原始大小
+  function inflate(src, size) {
+    const out = new Uint8Array(size);
+    let o = 0, p = 0, buf = 0, n = 0;
+    const bits = (c) => {
+      while (n < c) { if (p >= src.length) throw new Error("zip"); buf |= src[p++] << n; n += 8; }
+      const v = buf & ((1 << c) - 1); buf >>>= c; n -= c; return v;
+    };
+    const tree = (lens) => {
+      const cnt = new Uint16Array(16), at = new Uint16Array(16), sym = new Uint16Array(lens.length);
+      for (const l of lens) if (l) cnt[l]++;
+      for (let i = 1; i < 16; i++) at[i] = at[i - 1] + cnt[i - 1];
+      for (let i = 0; i < lens.length; i++) if (lens[i]) sym[at[lens[i]]++] = i;
+      return { cnt, sym };
+    };
+    const read = (t) => {
+      let code = 0, first = 0, idx = 0;
+      for (let l = 1; l < 16; l++) {
+        code |= bits(1);
+        const c = t.cnt[l];
+        if (code - c < first) return t.sym[idx + (code - first)];
+        idx += c; first = (first + c) << 1; code <<= 1;
+      }
+      throw new Error("zip");
+    };
+    const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    const LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+    const DX = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+    let last = 0;
+    while (!last) {
+      last = bits(1);
+      const type = bits(2);
+      if (type === 0) {
+        buf = 0; n = 0;
+        const len = src[p] | (src[p + 1] << 8); p += 4;
+        if (p + len > src.length || o + len > size) throw new Error("zip");
+        for (let i = 0; i < len; i++) out[o++] = src[p++];
+        continue;
+      }
+      if (type === 3) throw new Error("zip");
+      let lt, dt;
+      if (type === 1) {
+        const l = new Uint8Array(288);
+        for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+        lt = tree(l); dt = tree(new Uint8Array(30).fill(5));
+      } else {
+        const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = new Uint8Array(19);
+        const ord = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+        for (let i = 0; i < nc; i++) cl[ord[i]] = bits(3);
+        const ct = tree(cl), l = new Uint8Array(nl + nd);
+        for (let i = 0; i < nl + nd;) {
+          const s = read(ct);
+          if (s < 16) { l[i++] = s; continue; }
+          const v = s === 16 ? l[i - 1] : 0;
+          let r = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7);
+          while (r-- > 0) l[i++] = v;
+        }
+        lt = tree(l.slice(0, nl)); dt = tree(l.slice(nl));
+      }
+      for (;;) {
+        const s = read(lt);
+        if (s === 256) break;
+        if (s < 256) { if (o >= size) throw new Error("zip"); out[o++] = s; continue; }
+        const len = LB[s - 257] + bits(LX[s - 257]), ds = read(dt), dist = DB[ds] + bits(DX[ds]);
+        if (!(dist <= o) || o + len > size) throw new Error("zip");
+        for (let i = 0; i < len; i++, o++) out[o] = out[o - dist];
+      }
+    }
+    if (o !== size) throw new Error("zip");
+    return out;
+  }
+  // 模板正文 index.mpk 是 MessagePack：[版本号?, 元素树, 样式表, 函数, 字符串表, 入口]；样式是 [属性号, 值]，10 = 上边距，15 = 定位，20 = left，31 = 透明度
+  function slimMpk(b) {
+    const u16 = (p) => (b[p] << 8) | b[p + 1], u32 = (p) => ((b[p] << 24) | (b[p + 1] << 16) | (b[p + 2] << 8) | b[p + 3]) >>> 0;
+    const next = (p) => {
+      for (let left = 1; left > 0; left--) {
+        if (p >= b.length) throw new Error("mpk");
+        const c = b[p++];
+        if (c < 0x80 || c >= 0xe0 || c === 0xc0 || c === 0xc2 || c === 0xc3) continue;
+        if (c < 0x90) left += (c & 15) * 2;
+        else if (c < 0xa0) left += c & 15;
+        else if (c < 0xc0) p += c & 31;
+        else if (c === 0xc4 || c === 0xd9) p += 1 + b[p];
+        else if (c === 0xc5 || c === 0xda) p += 2 + u16(p);
+        else if (c === 0xc6 || c === 0xdb) p += 4 + u32(p);
+        else if (c === 0xcc || c === 0xd0) p += 1;
+        else if (c === 0xcd || c === 0xd1) p += 2;
+        else if (c === 0xca || c === 0xce || c === 0xd2) p += 4;
+        else if (c === 0xcb || c === 0xcf || c === 0xd3) p += 8;
+        else if (c === 0xdc) { left += u16(p); p += 2; }
+        else if (c === 0xdd) { left += u32(p); p += 4; }
+        else if (c === 0xde) { left += u16(p) * 2; p += 2; }
+        else if (c === 0xdf) { left += u32(p) * 2; p += 4; }
+        else throw new Error("mpk");
+      }
+      return p;
+    };
+    const list = (p) => {                       // 数组 / 映射里每一项的起点
+      const c = b[p]; let n, q;
+      if (c >= 0x80 && c < 0x90) { n = (c & 15) * 2; q = p + 1; } else if (c >= 0x90 && c < 0xa0) { n = c & 15; q = p + 1; }
+      else if (c === 0xdc) { n = u16(p + 1); q = p + 3; } else if (c === 0xdd) { n = u32(p + 1); q = p + 5; }
+      else if (c === 0xde) { n = u16(p + 1) * 2; q = p + 3; } else if (c === 0xdf) { n = u32(p + 1) * 2; q = p + 5; }
+      else throw new Error("mpk");
+      const r = [];
+      for (let i = 0; i < n; i++) { r.push(q); q = next(q); }
+      return r;
+    };
+    const str = (p) => {                        // 只读 ASCII 短字符串，够认名字用
+      const c = b[p]; let n, q;
+      if (c >= 0xa0 && c < 0xc0) { n = c & 31; q = p + 1; } else if (c === 0xd9) { n = b[p + 1]; q = p + 2; } else return null;
+      let s = ""; for (let i = 0; i < n; i++) s += String.fromCharCode(b[q + i]); return s;
+    };
+    let top = list(0);
+    if (str(top[0]) !== null) top = top.slice(1);
+    const names = list(top[3]), idx = {};
+    for (let i = 0; i < names.length; i++) { const s = str(names[i]); if (s === "equity_box" || s === "equity_top") { if (s in idx) return null; idx[s] = i; } }
+    if (!("equity_box" in idx) || !("equity_top" in idx)) return null;
+    const css = list(top[1]);
+    const rule = (name) => { const r = {}; for (let i = 0; i < css.length; i += 2) if (str(css[i]) === "$" + idx[name]) for (const p of list(css[i + 1])) { const kv = list(p); if (kv.length === 2 && b[kv[0]] < 0x80) r[b[kv[0]]] = { k: kv[0], v: kv[1] }; } return r; };
+    const box = rule("equity_box"), bar = rule("equity_top");
+    if (!box[10] || !bar[15] || !bar[20] || bar[31] || b[bar[20].v] !== 0) return null;
+    const val = (p) => { const s = str(p), m = s && /^\$(\d+)$/.exec(s); return m ? str(names[Number(m[1])]) : s; };
+    const pad = /^(\d+)tp$/.exec(String(val(box[10].v)));
+    if (!pad || Number(pad[1]) < 30 || Number(pad[1]) > 90 || str(bar[15].v) !== "0") return null;   // 认不准就不改
+    const a = box[10].v, z = next(a), out = new Uint8Array(b.length - (z - a) + 1);
+    const left = bar[20].k;
+    for (let i = 0, o = 0; i < b.length; i++) {
+      if (i === a) { out[o++] = 0; i = z - 1; continue; }
+      out[o++] = i === left ? 31 : b[i];
+    }
+    return out;
+  }
+  // 整个 zip：只换 index.mpk，其他文件原样搬过去
+  function slimZip(z) {
+    const r16 = (p) => z[p] | (z[p + 1] << 8), r32 = (p) => (z[p] | (z[p + 1] << 8) | (z[p + 2] << 16) | (z[p + 3] << 24)) >>> 0;
+    const w16 = (u, p, v) => { u[p] = v & 255; u[p + 1] = (v >> 8) & 255; }, w32 = (u, p, v) => { w16(u, p, v & 65535); w16(u, p + 2, v >>> 16); };
+    let e = z.length - 22;
+    while (e >= 0 && r32(e) !== 0x06054b50) e--;
+    if (e < 0) return null;
+    const n = r16(e + 10), parts = [], dir = [];
+    let c = r32(e + 16), off = 0, hit = 0;
+    for (let i = 0; i < n; i++) {
+      if (r32(c) !== 0x02014b50 || r16(c + 8) & 9) return null;
+      const end = c + 46 + r16(c + 28) + r16(c + 30) + r16(c + 32), lo = r32(c + 42), at = lo + 30 + r16(lo + 26) + r16(lo + 28), method = r16(c + 10);
+      const cen = z.slice(c, end), loc = z.slice(lo, at);
+      let name = ""; for (let k = 0; k < r16(c + 28); k++) name += String.fromCharCode(z[c + 46 + k]);
+      let data = z.slice(at, at + r32(c + 20));
+      if (name === "index.mpk") {
+        const raw = method === 8 ? inflate(data, r32(c + 24)) : method === 0 ? data : null;
+        data = raw && slimMpk(raw);
+        if (!data) return null;
+        const crc = crc32(data);
+        w16(loc, 8, 0); w32(loc, 14, crc); w32(loc, 18, data.length); w32(loc, 22, data.length);
+        w16(cen, 10, 0); w32(cen, 16, crc); w32(cen, 20, data.length); w32(cen, 24, data.length);
+        hit++;
+      }
+      w32(cen, 42, off);
+      parts.push(loc, data); dir.push(cen); off += loc.length + data.length; c = end;
+    }
+    if (hit !== 1) return null;
+    const tail = z.slice(e, e + 22);
+    let len = 0; for (const x of dir) len += x.length;
+    w32(tail, 12, len); w32(tail, 16, off); w16(tail, 20, 0);
+    const out = new Uint8Array(off + len + 22);
+    let o = 0; for (const x of parts.concat(dir, [tail])) { out.set(x, o); o += x.length; }
+    return out;
+  }
+  // 自己下一份文件，拿到的是二进制；网不通回 null
+  function fetchBin(u, cb) {
+    let once = false;
+    const got = (raw) => { if (once) return; once = true; let z = null; try { z = raw && typeof raw !== "string" ? new Uint8Array(raw) : null; } catch (_) {} cb(z); };
+    try {
+      if (IS_QX) $task.fetch({ url: u }).then((x) => got(x && x.bodyBytes), () => got(null));
+      else $httpClient.get({ url: u, timeout: IS_LOON ? 3000 : 3, "binary-mode": true }, (err, resp, data) => got(err ? null : data));
+    } catch (_) { got(null); }
+  }
+  function readJson(k) { try { const r = JSON.parse(readStore(k) || "null"); return r && typeof r === "object" ? r : null; } catch (_) { return null; } }
+  // 备用办法：新版模板收掉顶栏。o 京东原来的 md5，m 改完的 md5
+  function slimCard(eq, fin) {
+    const cfg = eq.data.tnConfig, r = readJson("JDPure_tpl");
+    const use = (m) => {
+      cfg.templateId = String(cfg.templateId).replace(/@jdmine_equityFloor_v26@/, "@jdmine_equityFloor_v26_hey1@");
+      cfg.url += "?hey=1"; cfg.md5 = m; fin();
+    };
+    if (r && r.o === cfg.md5 && r.m) return use(r.m);
+    if (!/^https:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip$/.test(String(cfg.url || ""))) return fin();
+    fetchBin(cfg.url, (z) => {
+      let m = "";
+      try { if (z && md5(z) === cfg.md5) { const o = slimZip(z); if (o) m = md5(o); } } catch (_) { m = ""; }
+      if (!m) return fin();
+      writeStore(JSON.stringify({ o: cfg.md5, m }), "JDPure_tpl"); use(m);
+    });
+  }
+  function serveTpl() {
+    const raw = $response && ($response.bodyBytes || $response.body);
+    let out = null;
+    try { if (raw && typeof raw !== "string") out = slimZip(new Uint8Array(raw)); } catch (_) { out = null; }
+    return $done(out ? (IS_QX ? { bodyBytes: out.buffer } : { body: out }) : {});
+  }
+  // 资产卡片：换回京东旧版资产模板，数据字段和新版一样。旧模板要是下架了卡片会整张空掉，所以先自己下一份核对，核对过 7 天内直接用
+  function cardStyle(eq, fin) {
+    const OLD = { moduleName: "jdmine", mId: "equityFloor", refId: "equityFloor", templateId: "taroNative:taroNativeSpace@jdmine@jdmine_simpleAssetsTN_new@15.34.0", url: "https://storage.jd.com/mpaas2-public/product/854033558/jdmine_simpleAssetsTN_new/taroNative-jdmine_simpleAssetsTN_new-20261119204953328.zip", md5: "7ca7d7d519068771032dafb71b78944f" };
+    const old = () => { eq.data.tnConfig = OLD; fin(); };
+    const r = readJson("JDPure_old"), now = Date.now(), age = r ? now - Number(r.t) : -1;
+    if (r && r.ok === 1 && age >= 0 && age < 6048e5) return old();
+    if (r && r.ok === 0 && age >= 0 && age < 864e5) return slimCard(eq, fin);
+    fetchBin(OLD.url, (z) => {
+      if (!z) return r && r.ok === 1 ? old() : slimCard(eq, fin);          // 只是没连上：以前核对过就接着用
+      let ok = 0; try { ok = md5(z) === OLD.md5 ? 1 : 0; } catch (_) { ok = 0; }
+      writeStore(JSON.stringify({ ok, t: now }), "JDPure_old");
+      if (ok) old(); else slimCard(eq, fin);
+    });
   }
 
   // 设置页：最上面加「去广告设置」入口；头像卡片里「我的生活 · 重要的人…」去掉
@@ -1128,7 +1425,8 @@ function jdpure() {
     let ch = false;
     if (d.searchDTO && del(d.searchDTO, ["searchWords"])) ch = true;
     if (d.wishlistDTO && del(d.wishlistDTO, ["bubbleTip"])) ch = true;
-    if (Array.isArray(d.tabList)) {
+    // v31：只在认得出分栏名时才筛（种草页的分栏名不一样，筛完一个不剩就黑屏了）
+    if (Array.isArray(d.tabList) && d.tabList.some((t) => t && (t.code === "recommendation" || t.code === "find_food"))) {
       d.tabList = d.tabList.filter((t) => t && (t.code === "recommendation" || t.code === "find_food")).map((t) => {
         if (t.code === "recommendation" && Array.isArray(t.dpHomeFeedTabResultDTOList)) t.dpHomeFeedTabResultDTOList = t.dpHomeFeedTabResultDTOList.slice(0, 2);
         t.dpHomeBannerResultDTOList = [];
@@ -1197,7 +1495,7 @@ function jdpure() {
       return reply(ok ? 200 : 400, "application/json", JSON.stringify({ ok, cur: clean }));
     }
     if (/\/jdpure\/reset(?:\?|$)/.test(url)) { writeStore(null, SETTINGS_KEY); return reply(200, "application/json", '{"ok":true}'); }
-    const data = JSON.stringify({ items: ITEMS, cur: args, saved: !!saved, qx: IS_QX, loon: IS_LOON }).replace(/</g, "\\u003c");
+    const data = JSON.stringify({ items: ITEMS, cur: args, saved: !!saved }).replace(/</g, "\\u003c");
     const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>去广告设置</title><style>' +
       ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30}' +
       '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--line:#38383a}}' +
@@ -1210,10 +1508,10 @@ function jdpure() {
       '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
       '.note{font-size:12px;color:var(--sub);margin:8px 4px}#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
       '</style></head><body><div class="note" id="src"></div><div class="card" id="app"></div>' +
-      '<div class="note">首页底栏左边的 AI 助手「东东」：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了（模块改不了它）。<br>其余去广告功能一直开着。保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。</div>' +
+      '<div class="note">首页底栏左边的 AI 助手「东东」：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了（模块改不了它）。<br>其余去广告功能一直开着。保存后把京东划掉重新打开生效；点「恢复默认」全部回到默认。</div>' +
       '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
       '<script>var D=' + data + ';var V={};var CBS={};D.items.forEach(function(it){V[it.k]=D.cur[it.k]?1:0});' +
-      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":(D.qx?"当前用的是默认设置":(D.loon?"当前用的是 Loon 插件参数":"当前用的是 Surge 模块参数"));' +
+      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":"当前用的是默认设置";' +
       'var app=document.getElementById("app");D.items.forEach(function(it){var r=document.createElement("div");r.className="row";' +
       'var t=document.createElement("div");t.textContent=it.n;if(it.d){var s=document.createElement("div");s.className="d";s.textContent=it.d;t.appendChild(s)}r.appendChild(t);' +
       'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
