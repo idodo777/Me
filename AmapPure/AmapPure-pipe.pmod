@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.amap-pure",
   name: "Hey高德地图！",
-  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.8",
+  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.9",
   author: "Hey-sayiwanna",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -22,6 +22,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["ai.amap.com", "m5.amap.com", "m5-zb.amap.com", "amap-aos-info-nogw.amap.com"],
   rules: [
     // 启动提速：阿里内网地址（3D 小模型），外网永远连不上，每次启动挂两次、每次干等 10 秒 → 立刻拒绝
     "DOMAIN,lnds.ossproxy.alibaba-inc.com,REJECT-NO-DROP,pre-matching",
@@ -130,8 +131,8 @@ export const handlers = {
     type: "response",
     host: "ai.amap.com",
     url: "^https?://ai\\.amap\\.com/v1/ai_rec/home_qs(?:\\?|$)",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     handle: (request, response, pipe) => respond(pipe, request, response),
   },
   // 打车页活动横幅 / 券包弹窗 / 顶部券包横条，我的页达人任务及以下，首页地图推荐气泡和顶部广告消息
@@ -139,16 +140,16 @@ export const handlers = {
     type: "response",
     host: "m5.amap.com",
     url: "^https?://m5(?:-zb)?\\.amap\\.com/ws/(?:promotion-web/resource(?:/home)?|boss/car/order/content_info|shield/dsp/profile/index/nodefaasv3|faas/amap-navigation/main-page-(?:aiqs|assets))(?:\\?|$)",
-    maxSize: 1048576,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     handle: (request, response, pipe) => respond(pipe, request, response),
   },
   amapCoreM5Zb: {
     type: "response",
     host: "m5-zb.amap.com",
     url: "^https?://m5(?:-zb)?\\.amap\\.com/ws/(?:promotion-web/resource(?:/home)?|boss/car/order/content_info|shield/dsp/profile/index/nodefaasv3|faas/amap-navigation/main-page-(?:aiqs|assets))(?:\\?|$)",
-    maxSize: 1048576,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     handle: (request, response, pipe) => respond(pipe, request, response),
   },
 };

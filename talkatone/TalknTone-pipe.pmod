@@ -17,9 +17,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.talkntone",
   name: "TalknTone",
-  desc: "Talkatone分流去广告 1.1",
+  desc: "Talkatone分流去广告 1.2",
   author: "eslco / LOWERTOP",
-  version: "1.1",
+  version: "1.2",
   homepage: "https://github.com/idodo777/Me/tree/main/talkatone",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -59,6 +59,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["alt-r.my.com", "imgx.jampp.com", "*.mobilefuse.com", "*.inner-active.mobi", "*.adsmoloco.com", "impression.link", "*.liftoff.io", "ads.pubmatic.com", "*.amazon-adsystem.com", "*.inmobi.com", "*.criteo.com", "*.appier.net", "*.appiersig.com", "app-analytics-services.com", "view.adjust.com", "*.smaato.net", "*.tappx.com", "googleads.g.doubleclick.net", "pagead2.googlesyndication-cn.com", "pubmatic.com", "smaato.net", "criteo.com"],
   rules: [
     "DOMAIN-KEYWORD,googleads,REJECT",
     "DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT",
@@ -98,7 +99,7 @@ export const handlers = {
     host: "*.mobilefuse.com",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -108,7 +109,7 @@ export const handlers = {
     host: "*.inner-active.mobi",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -118,7 +119,7 @@ export const handlers = {
     host: "*.adsmoloco.com",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -128,7 +129,7 @@ export const handlers = {
     host: "impression.link",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -138,7 +139,7 @@ export const handlers = {
     host: "*.liftoff.io",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -148,7 +149,7 @@ export const handlers = {
     host: "imgx.jampp.com",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
@@ -158,7 +159,7 @@ export const handlers = {
     host: "ads.pubmatic.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -168,7 +169,7 @@ export const handlers = {
     host: "*.amazon-adsystem.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -178,7 +179,7 @@ export const handlers = {
     host: "app-analytics-services.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -188,7 +189,7 @@ export const handlers = {
     host: "*.appier.net",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -198,7 +199,7 @@ export const handlers = {
     host: "*.appiersig.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -208,7 +209,7 @@ export const handlers = {
     host: "*.inmobi.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -218,7 +219,7 @@ export const handlers = {
     host: "*.criteo.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -228,7 +229,7 @@ export const handlers = {
     host: "*.smaato.net",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -238,7 +239,7 @@ export const handlers = {
     host: "*.inner-active.mobi",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -248,7 +249,7 @@ export const handlers = {
     host: "*.tappx.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -258,7 +259,7 @@ export const handlers = {
     host: "*.mobilefuse.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -268,7 +269,7 @@ export const handlers = {
     host: "view.adjust.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response(null, { status: 200 });
     },
@@ -278,7 +279,7 @@ export const handlers = {
     host: "alt-r.my.com",
     url: "^https?://(?:alt-r\\.my\\.com/mobile)",
     body: "none",
-    timeoutMs: 5000,
+    timeoutMs: 60000,
     handle(request, pipe) {
       return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
     },

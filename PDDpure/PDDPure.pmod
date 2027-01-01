@@ -13,12 +13,12 @@ export const meta = {
   api: 1,
   id: "me.idodo777.pdd-pure",
   name: "Hey拼多多！",
-  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.5",
+  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.9",
   author: "Hey-sayiwanna",
-  version: "0.5",
+  version: "0.9",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
-  permissions: ["mitm"],
+  permissions: ["rules", "mitm"],
   mitm: ["api.pinduoduo.com", "api.yangkeduo.com", "mobile.yangkeduo.com", "m.pinduoduo.net"],
   connects: [],
   settings: [
@@ -34,6 +34,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["api.pinduoduo.com", "api.yangkeduo.com", "mobile.yangkeduo.com", "m.pinduoduo.net"],
   rules: [
     // 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道（含裸 IP /ngrtt/ 升级），强制个人中心、聊天页与首页接口回退标准 HTTPS
     "AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT",
@@ -197,12 +198,57 @@ const toResponse = (answer, fallback) => {
 
 export const handlers = {
   // 原 [Map Local]：开屏/弹窗/推荐等 6 类接口本地秒空
-  pddLocal: {
+  pddLocalApiPdd: {
     type: "request",
-    host: "*",
+    host: "api.pinduoduo.com",
     url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
+    handle(request) {
+      for (const answer of LOCAL_ANSWERS) {
+        if (answer.url.test(request.url)) {
+          return new Response(answer.body, { status: answer.status, headers: answer.headers });
+        }
+      }
+      return undefined;
+    },
+  },
+  pddLocalApiYkd: {
+    type: "request",
+    host: "api.yangkeduo.com",
+    url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
+    body: "none",
+    timeoutMs: 60000,
+    handle(request) {
+      for (const answer of LOCAL_ANSWERS) {
+        if (answer.url.test(request.url)) {
+          return new Response(answer.body, { status: answer.status, headers: answer.headers });
+        }
+      }
+      return undefined;
+    },
+  },
+  pddLocalMobileYkd: {
+    type: "request",
+    host: "mobile.yangkeduo.com",
+    url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
+    body: "none",
+    timeoutMs: 60000,
+    handle(request) {
+      for (const answer of LOCAL_ANSWERS) {
+        if (answer.url.test(request.url)) {
+          return new Response(answer.body, { status: answer.status, headers: answer.headers });
+        }
+      }
+      return undefined;
+    },
+  },
+  pddLocalMPddNet: {
+    type: "request",
+    host: "m.pinduoduo.net",
+    url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
+    body: "none",
+    timeoutMs: 60000,
     handle(request) {
       for (const answer of LOCAL_ANSWERS) {
         if (answer.url.test(request.url)) {
@@ -213,12 +259,26 @@ export const handlers = {
     },
   },
   // 原 PDDPure-Settings：App 内「去广告设置」页面，本地生成
-  pddSettings: {
+  pddSettingsMobileYkd: {
     type: "request",
-    host: "*",
+    host: "mobile.yangkeduo.com",
     url: "^https?:\\/\\/(?:m\\.pinduoduo\\.net|mobile\\.yangkeduo\\.com)\\/pddpure\\/",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
+    async handle(request, pipe) {
+      const result = await surgeRun(pipe, {
+        $request: { url: request.url, method: request.method, headers: plain(request.headers) },
+      });
+      if (result && result.response) return toResponse(result.response);
+      return undefined;
+    },
+  },
+  pddSettingsMPddNet: {
+    type: "request",
+    host: "m.pinduoduo.net",
+    url: "^https?:\\/\\/(?:m\\.pinduoduo\\.net|mobile\\.yangkeduo\\.com)\\/pddpure\\/",
+    body: "none",
+    timeoutMs: 60000,
     async handle(request, pipe) {
       const result = await surgeRun(pipe, {
         $request: { url: request.url, method: request.method, headers: plain(request.headers) },
@@ -228,13 +288,70 @@ export const handlers = {
     },
   },
   // 原 PDDPure-Core：首页/底栏/个人中心/商品流/订单页净化
-  pddCore: {
+  pddCoreApiPdd: {
     type: "response",
-    host: "*",
+    host: "api.pinduoduo.com",
     url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 8000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
+    async handle(request, response, pipe) {
+      const body = await response.clone().text();
+      const result = await surgeRun(pipe, {
+        $request: { url: request.url, method: request.method, headers: plain(request.headers) },
+        $response: { status: response.status, headers: plain(response.headers), body },
+      });
+      if (!result) return undefined;
+      if (result.response) return toResponse(result.response, response);
+      if (result.body !== undefined) return toResponse({ body: result.body, headers: result.headers }, response);
+      return undefined;
+    },
+  },
+  pddCoreApiYkd: {
+    type: "response",
+    host: "api.yangkeduo.com",
+    url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
+    body: "buffered",
+    maxSize: 8388608,
+    timeoutMs: 60000,
+    async handle(request, response, pipe) {
+      const body = await response.clone().text();
+      const result = await surgeRun(pipe, {
+        $request: { url: request.url, method: request.method, headers: plain(request.headers) },
+        $response: { status: response.status, headers: plain(response.headers), body },
+      });
+      if (!result) return undefined;
+      if (result.response) return toResponse(result.response, response);
+      if (result.body !== undefined) return toResponse({ body: result.body, headers: result.headers }, response);
+      return undefined;
+    },
+  },
+  pddCoreMobileYkd: {
+    type: "response",
+    host: "mobile.yangkeduo.com",
+    url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
+    body: "buffered",
+    maxSize: 8388608,
+    timeoutMs: 60000,
+    async handle(request, response, pipe) {
+      const body = await response.clone().text();
+      const result = await surgeRun(pipe, {
+        $request: { url: request.url, method: request.method, headers: plain(request.headers) },
+        $response: { status: response.status, headers: plain(response.headers), body },
+      });
+      if (!result) return undefined;
+      if (result.response) return toResponse(result.response, response);
+      if (result.body !== undefined) return toResponse({ body: result.body, headers: result.headers }, response);
+      return undefined;
+    },
+  },
+  pddCoreMPddNet: {
+    type: "response",
+    host: "m.pinduoduo.net",
+    url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
+    body: "buffered",
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const body = await response.clone().text();
       const result = await surgeRun(pipe, {

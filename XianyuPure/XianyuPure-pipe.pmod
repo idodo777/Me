@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.xianyu-pure",
   name: "Hey闲鱼！",
-  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.8",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.9",
   author: "Hey-sayiwanna",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["rules", "mitm"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],
@@ -22,6 +22,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],
   rules: [
     // 1. 逼闲鱼核心 MTOP 网关走标准 HTTPS（仅限 goofish.com，不碰图片通道）
     "AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP",
@@ -71,7 +72,7 @@ export const handlers = {
     host: "acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     async handle() {
       return new Response(
         JSON.stringify({ api: "", data: {}, ret: ["SUCCESS::调用成功"], v: "1.0" }),
@@ -84,7 +85,7 @@ export const handlers = {
     host: "g-acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     async handle() {
       return new Response(
         JSON.stringify({ api: "", data: {}, ret: ["SUCCESS::调用成功"], v: "1.0" }),
@@ -98,8 +99,8 @@ export const handlers = {
     host: "h5.m.goofish.com",
     url: "^https?://h5\\.m\\.goofish\\.com/hey-xianyu-settings",
     body: "buffered",
-    maxSize: 524288,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       const result = await surgeRun(pipe, request, null);
       if (result && result.response) {
@@ -115,8 +116,8 @@ export const handlers = {
     host: "acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.(?:async\\.)?ads|taobao\\.idlehome\\.home\\.(?:nextfresh|circle\\.list)|taobao\\.idle\\.local\\.home|taobao\\.idle\\.user\\.strategy\\.(?:list|get)|idle\\.user\\.page\\.my\\.adapter|taobao\\.idle\\.item\\.buy\\.feeds|taobao\\.idle\\.awesome\\.detail\\.unit|taobao\\.idlemtopsearch\\.(?:search|search\\.shade|item\\.search\\.activate|search\\.activate\\.(?:tablist|trendlist)|search\\.discover)|taobao\\.idle\\.ai\\.apps\\.(?:buyer\\.agent\\.gray|abtest\\.buyer\\.assistant\\.hit\\.check)|taobao\\.idlemessage\\.(?:super\\.top\\.session\\.query|session\\.sync|profile\\.notice\\.list)|taobao\\.idle\\.playboy\\.recommend|taobao\\.idle\\.publish\\.button\\.list)/",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const text = await response.text();
       if (!text) return undefined;
@@ -135,8 +136,8 @@ export const handlers = {
     host: "g-acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.(?:async\\.)?ads|taobao\\.idlehome\\.home\\.(?:nextfresh|circle\\.list)|taobao\\.idle\\.local\\.home|taobao\\.idle\\.user\\.strategy\\.(?:list|get)|idle\\.user\\.page\\.my\\.adapter|taobao\\.idle\\.item\\.buy\\.feeds|taobao\\.idle\\.awesome\\.detail\\.unit|taobao\\.idlemtopsearch\\.(?:search|search\\.shade|item\\.search\\.activate|search\\.activate\\.(?:tablist|trendlist)|search\\.discover)|taobao\\.idle\\.ai\\.apps\\.(?:buyer\\.agent\\.gray|abtest\\.buyer\\.assistant\\.hit\\.check)|taobao\\.idlemessage\\.(?:super\\.top\\.session\\.query|session\\.sync|profile\\.notice\\.list)|taobao\\.idle\\.playboy\\.recommend|taobao\\.idle\\.publish\\.button\\.list)/",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const text = await response.text();
       if (!text) return undefined;

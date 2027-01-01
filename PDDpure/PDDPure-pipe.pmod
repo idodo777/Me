@@ -13,9 +13,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.pdd-pure",
   name: "Hey拼多多！",
-  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.8",
+  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.9",
   author: "Hey-sayiwanna",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -34,6 +34,7 @@ export const meta = {
 };
 
 export const layer = {
+  decrypt: ["api.pinduoduo.com", "api.yangkeduo.com", "mobile.yangkeduo.com", "m.pinduoduo.net"],
   rules: [
     // 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道（含裸 IP /ngrtt/ 升级），强制个人中心、聊天页与首页接口回退标准 HTTPS
     "AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT",
@@ -202,7 +203,7 @@ export const handlers = {
     host: "api.pinduoduo.com",
     url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     handle(request) {
       for (const answer of LOCAL_ANSWERS) {
         if (answer.url.test(request.url)) {
@@ -217,7 +218,7 @@ export const handlers = {
     host: "api.yangkeduo.com",
     url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     handle(request) {
       for (const answer of LOCAL_ANSWERS) {
         if (answer.url.test(request.url)) {
@@ -232,7 +233,7 @@ export const handlers = {
     host: "mobile.yangkeduo.com",
     url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     handle(request) {
       for (const answer of LOCAL_ANSWERS) {
         if (answer.url.test(request.url)) {
@@ -247,7 +248,7 @@ export const handlers = {
     host: "m.pinduoduo.net",
     url: "(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/)|(?:^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json))|(?:^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$))",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     handle(request) {
       for (const answer of LOCAL_ANSWERS) {
         if (answer.url.test(request.url)) {
@@ -263,7 +264,7 @@ export const handlers = {
     host: "mobile.yangkeduo.com",
     url: "^https?:\\/\\/(?:m\\.pinduoduo\\.net|mobile\\.yangkeduo\\.com)\\/pddpure\\/",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       const result = await surgeRun(pipe, {
         $request: { url: request.url, method: request.method, headers: plain(request.headers) },
@@ -277,7 +278,7 @@ export const handlers = {
     host: "m.pinduoduo.net",
     url: "^https?:\\/\\/(?:m\\.pinduoduo\\.net|mobile\\.yangkeduo\\.com)\\/pddpure\\/",
     body: "none",
-    timeoutMs: 10000,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       const result = await surgeRun(pipe, {
         $request: { url: request.url, method: request.method, headers: plain(request.headers) },
@@ -292,8 +293,8 @@ export const handlers = {
     host: "api.pinduoduo.com",
     url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 8000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const body = await response.clone().text();
       const result = await surgeRun(pipe, {
@@ -311,8 +312,8 @@ export const handlers = {
     host: "api.yangkeduo.com",
     url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 8000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const body = await response.clone().text();
       const result = await surgeRun(pipe, {
@@ -330,8 +331,8 @@ export const handlers = {
     host: "mobile.yangkeduo.com",
     url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 8000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const body = await response.clone().text();
       const result = await surgeRun(pipe, {
@@ -349,8 +350,8 @@ export const handlers = {
     host: "m.pinduoduo.net",
     url: "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 8000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       const body = await response.clone().text();
       const result = await surgeRun(pipe, {
