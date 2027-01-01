@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-xiangjiaoshipin",
   name: "香蕉视频",
-  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.9",
+  desc: "浥轻尘私密专区 · 香蕉视频，填会员密钥。 0.10",
   author: "浥轻尘",
-  version: "0.9",
+  version: "0.10",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -169,7 +169,7 @@ export const handlers = {
   "xiangjiaoshipin1_1": {
     type: "response",
     host: "xjh51.tv",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -178,7 +178,7 @@ export const handlers = {
   "xiangjiaoshipin1_2": {
     type: "response",
     host: "*.1oes8.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -187,7 +187,7 @@ export const handlers = {
   "xiangjiaoshipin1_3": {
     type: "response",
     host: "*.76h1c.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -196,7 +196,7 @@ export const handlers = {
   "xiangjiaoshipin1_4": {
     type: "response",
     host: "*.bxsck.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -205,7 +205,7 @@ export const handlers = {
   "xiangjiaoshipin1_5": {
     type: "response",
     host: "*.bzfdi.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -214,7 +214,7 @@ export const handlers = {
   "xiangjiaoshipin1_6": {
     type: "response",
     host: "*.cjosx.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -223,7 +223,7 @@ export const handlers = {
   "xiangjiaoshipin1_7": {
     type: "response",
     host: "*.gjsfq.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -232,7 +232,7 @@ export const handlers = {
   "xiangjiaoshipin1_8": {
     type: "response",
     host: "*.ipajx0.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -241,7 +241,7 @@ export const handlers = {
   "xiangjiaoshipin1_9": {
     type: "response",
     host: "*.ipajx7.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -250,7 +250,7 @@ export const handlers = {
   "xiangjiaoshipin1_10": {
     type: "response",
     host: "*.ipajx8.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -259,7 +259,7 @@ export const handlers = {
   "xiangjiaoshipin1_11": {
     type: "response",
     host: "*.ipajx9.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -268,7 +268,7 @@ export const handlers = {
   "xiangjiaoshipin1_12": {
     type: "response",
     host: "*.o0hl2.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -277,7 +277,7 @@ export const handlers = {
   "xiangjiaoshipin1_13": {
     type: "response",
     host: "*.qs5kr.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -286,7 +286,7 @@ export const handlers = {
   "xiangjiaoshipin1_14": {
     type: "response",
     host: "*.upbdu.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -295,7 +295,7 @@ export const handlers = {
   "xiangjiaoshipin1_15": {
     type: "response",
     host: "*.vmekm.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -304,7 +304,7 @@ export const handlers = {
   "xiangjiaoshipin1_16": {
     type: "response",
     host: "*.wjbwapi.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -313,7 +313,7 @@ export const handlers = {
   "xiangjiaoshipin1_17": {
     type: "response",
     host: "*.xz9q.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -322,7 +322,7 @@ export const handlers = {
   "xiangjiaoshipin1_18": {
     type: "response",
     host: "*.zorxk.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -331,7 +331,7 @@ export const handlers = {
   "xiangjiaoshipin1_19": {
     type: "response",
     host: "*.shengli13.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -340,7 +340,7 @@ export const handlers = {
   "xiangjiaoshipin1_20": {
     type: "response",
     host: "*.h5ipajxx1.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -349,7 +349,7 @@ export const handlers = {
   "xiangjiaoshipin1_21": {
     type: "response",
     host: "*.mctiz.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -358,7 +358,7 @@ export const handlers = {
   "xiangjiaoshipin1_22": {
     type: "response",
     host: "*.htlxb.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -367,7 +367,7 @@ export const handlers = {
   "xiangjiaoshipin1_23": {
     type: "response",
     host: "*.bc7923.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -376,7 +376,7 @@ export const handlers = {
   "xiangjiaoshipin1_24": {
     type: "response",
     host: "www.xjh51.tv",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*))|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:init|index|v2\\/(?:login|register)|ucp\\/(?:index|user\\/(?:index|profile|avatar)|setting\\/[a-z]+|account\\/index|affcenter|task\\/index|vippkg\\/index)|invite\\/bind|attach\\/upavatar|hgame\\/index|game\\/(?:categories|games|broadcasts|wali\\/.*|lottery\\/.*)))(?:\\?|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -385,7 +385,7 @@ export const handlers = {
   "xiangjiaoshipin2_1": {
     type: "response",
     host: "xjh51.tv",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -394,7 +394,7 @@ export const handlers = {
   "xiangjiaoshipin2_2": {
     type: "response",
     host: "*.1oes8.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -403,7 +403,7 @@ export const handlers = {
   "xiangjiaoshipin2_3": {
     type: "response",
     host: "*.76h1c.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -412,7 +412,7 @@ export const handlers = {
   "xiangjiaoshipin2_4": {
     type: "response",
     host: "*.bxsck.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -421,7 +421,7 @@ export const handlers = {
   "xiangjiaoshipin2_5": {
     type: "response",
     host: "*.bzfdi.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -430,7 +430,7 @@ export const handlers = {
   "xiangjiaoshipin2_6": {
     type: "response",
     host: "*.cjosx.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -439,7 +439,7 @@ export const handlers = {
   "xiangjiaoshipin2_7": {
     type: "response",
     host: "*.gjsfq.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -448,7 +448,7 @@ export const handlers = {
   "xiangjiaoshipin2_8": {
     type: "response",
     host: "*.ipajx0.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -457,7 +457,7 @@ export const handlers = {
   "xiangjiaoshipin2_9": {
     type: "response",
     host: "*.ipajx7.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -466,7 +466,7 @@ export const handlers = {
   "xiangjiaoshipin2_10": {
     type: "response",
     host: "*.ipajx8.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -475,7 +475,7 @@ export const handlers = {
   "xiangjiaoshipin2_11": {
     type: "response",
     host: "*.ipajx9.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -484,7 +484,7 @@ export const handlers = {
   "xiangjiaoshipin2_12": {
     type: "response",
     host: "*.o0hl2.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -493,7 +493,7 @@ export const handlers = {
   "xiangjiaoshipin2_13": {
     type: "response",
     host: "*.qs5kr.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -502,7 +502,7 @@ export const handlers = {
   "xiangjiaoshipin2_14": {
     type: "response",
     host: "*.upbdu.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -511,7 +511,7 @@ export const handlers = {
   "xiangjiaoshipin2_15": {
     type: "response",
     host: "*.vmekm.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -520,7 +520,7 @@ export const handlers = {
   "xiangjiaoshipin2_16": {
     type: "response",
     host: "*.wjbwapi.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -529,7 +529,7 @@ export const handlers = {
   "xiangjiaoshipin2_17": {
     type: "response",
     host: "*.xz9q.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -538,7 +538,7 @@ export const handlers = {
   "xiangjiaoshipin2_18": {
     type: "response",
     host: "*.zorxk.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -547,7 +547,7 @@ export const handlers = {
   "xiangjiaoshipin2_19": {
     type: "response",
     host: "*.shengli13.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -556,7 +556,7 @@ export const handlers = {
   "xiangjiaoshipin2_20": {
     type: "response",
     host: "*.h5ipajxx1.cc",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -565,7 +565,7 @@ export const handlers = {
   "xiangjiaoshipin2_21": {
     type: "response",
     host: "*.mctiz.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -574,7 +574,7 @@ export const handlers = {
   "xiangjiaoshipin2_22": {
     type: "response",
     host: "*.htlxb.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -583,7 +583,7 @@ export const handlers = {
   "xiangjiaoshipin2_23": {
     type: "response",
     host: "*.bc7923.com",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -592,7 +592,7 @@ export const handlers = {
   "xiangjiaoshipin2_24": {
     type: "response",
     host: "www.xjh51.tv",
-    url: "^https?:\\/\\/(?:(?:(?:www\\.)?xjh51\\.tv|(?:[a-z0-9-]+\\.)*xxoox[0-9]+\\.org)\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
+    url: "^https?:\\/\\/(?:(?:www\\.)?xjh51\\.tv\\/api\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+|(?:[A-Za-z0-9-]+\\.)+(?:1oes8\\.com|76h1c\\.com|bxsck\\.com|bzfdi\\.com|cjosx\\.com|gjsfq\\.com|ipajx0\\.cc|ipajx7\\.cc|ipajx8\\.cc|ipajx9\\.cc|o0hl2\\.com|qs5kr\\.com|upbdu\\.com|vmekm\\.com|wjbwapi\\.cc|xz9q\\.com|zorxk\\.com|shengli13\\.com|h5ipajxx1\\.cc|mctiz\\.com|htlxb\\.com|bc7923\\.com)\\/(?:v2\\/vod\\/reqplay|vod\\/reqplay|vod\\/reqdown|minivod\\/reqplay|minivod\\/reqdown)\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,

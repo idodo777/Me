@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.yqc-qingqingcao",
   name: "青青草",
-  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.9",
+  desc: "浥轻尘私密专区 · 青青草，填会员密钥。 0.10",
   author: "浥轻尘",
-  version: "0.9",
+  version: "0.10",
   homepage: "https://yqc-premium.pages.dev/",
   system: ["ios"],
   permissions: ["rules", "mitm", "network"],
@@ -169,7 +169,7 @@ export const handlers = {
   "qingqingcao1_2": {
     type: "response",
     host: "www.nj5byj6j.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -178,7 +178,7 @@ export const handlers = {
   "qingqingcao1_3": {
     type: "response",
     host: "new.4dcb5cb.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -187,7 +187,7 @@ export const handlers = {
   "qingqingcao1_4": {
     type: "response",
     host: "www.xcz7prgc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -196,7 +196,7 @@ export const handlers = {
   "qingqingcao1_5": {
     type: "response",
     host: "www.um7qjmuv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -205,7 +205,7 @@ export const handlers = {
   "qingqingcao1_6": {
     type: "response",
     host: "www.3hd9uat9.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -214,7 +214,7 @@ export const handlers = {
   "qingqingcao1_7": {
     type: "response",
     host: "cfjk.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -223,7 +223,7 @@ export const handlers = {
   "qingqingcao1_8": {
     type: "response",
     host: "d36.skr6z4.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -232,7 +232,7 @@ export const handlers = {
   "qingqingcao1_9": {
     type: "response",
     host: "sd36.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -241,7 +241,7 @@ export const handlers = {
   "qingqingcao1_10": {
     type: "response",
     host: "sd36.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -250,7 +250,7 @@ export const handlers = {
   "qingqingcao1_11": {
     type: "response",
     host: "akjk1.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -259,7 +259,7 @@ export const handlers = {
   "qingqingcao1_12": {
     type: "response",
     host: "ydjk.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -268,7 +268,7 @@ export const handlers = {
   "qingqingcao1_13": {
     type: "response",
     host: "ydjk.wmwy9d.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -277,7 +277,7 @@ export const handlers = {
   "qingqingcao1_14": {
     type: "response",
     host: "50.18.191.69",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -286,7 +286,7 @@ export const handlers = {
   "qingqingcao1_15": {
     type: "response",
     host: "54.177.110.145",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -295,7 +295,7 @@ export const handlers = {
   "qingqingcao1_16": {
     type: "response",
     host: "38.55.16.151",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -304,7 +304,7 @@ export const handlers = {
   "qingqingcao1_17": {
     type: "response",
     host: "38.55.16.152",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -313,7 +313,7 @@ export const handlers = {
   "qingqingcao1_18": {
     type: "response",
     host: "38.55.16.107",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -322,7 +322,7 @@ export const handlers = {
   "qingqingcao1_19": {
     type: "response",
     host: "akjk2.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -331,7 +331,7 @@ export const handlers = {
   "qingqingcao1_20": {
     type: "response",
     host: "sd36.pdg85p.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -340,7 +340,7 @@ export const handlers = {
   "qingqingcao1_39": {
     type: "response",
     host: "*.sj9cfmzp.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -349,7 +349,7 @@ export const handlers = {
   "qingqingcao1_40": {
     type: "response",
     host: "*.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -358,7 +358,7 @@ export const handlers = {
   "qingqingcao1_41": {
     type: "response",
     host: "c1294.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -367,7 +367,7 @@ export const handlers = {
   "qingqingcao1_42": {
     type: "response",
     host: "*.qak2d32y.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -376,7 +376,7 @@ export const handlers = {
   "qingqingcao1_44": {
     type: "response",
     host: "*.upm8rpvc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -385,7 +385,7 @@ export const handlers = {
   "qingqingcao1_45": {
     type: "response",
     host: "*.kdt8t5ub.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -394,7 +394,7 @@ export const handlers = {
   "qingqingcao1_46": {
     type: "response",
     host: "*.8hw6pj2n3.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -403,7 +403,7 @@ export const handlers = {
   "qingqingcao1_47": {
     type: "response",
     host: "*.28jtn2pg.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -412,7 +412,7 @@ export const handlers = {
   "qingqingcao1_48": {
     type: "response",
     host: "*.tz6nwq2h.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -421,7 +421,7 @@ export const handlers = {
   "qingqingcao1_49": {
     type: "response",
     host: "*.r6nn3wpr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -430,7 +430,7 @@ export const handlers = {
   "qingqingcao1_50": {
     type: "response",
     host: "*.mef4zyt2.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -439,7 +439,7 @@ export const handlers = {
   "qingqingcao1_51": {
     type: "response",
     host: "*.hxv7y6yh.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -448,7 +448,7 @@ export const handlers = {
   "qingqingcao1_52": {
     type: "response",
     host: "*.9sf7w74c.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -457,7 +457,7 @@ export const handlers = {
   "qingqingcao1_53": {
     type: "response",
     host: "*.ke4fshda.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -466,7 +466,7 @@ export const handlers = {
   "qingqingcao1_54": {
     type: "response",
     host: "*.7g3g4zev.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -475,7 +475,7 @@ export const handlers = {
   "qingqingcao1_55": {
     type: "response",
     host: "*.72gzk5sf.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -484,7 +484,7 @@ export const handlers = {
   "qingqingcao1_56": {
     type: "response",
     host: "*.ddpzxucg.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -493,7 +493,7 @@ export const handlers = {
   "qingqingcao1_57": {
     type: "response",
     host: "*.grhanqha.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -502,7 +502,7 @@ export const handlers = {
   "qingqingcao1_58": {
     type: "response",
     host: "*.w9vh7a6.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -511,7 +511,7 @@ export const handlers = {
   "qingqingcao1_59": {
     type: "response",
     host: "*.z3v47zv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -520,7 +520,7 @@ export const handlers = {
   "qingqingcao1_60": {
     type: "response",
     host: "*.wrj5wtdv.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -529,7 +529,7 @@ export const handlers = {
   "qingqingcao1_61": {
     type: "response",
     host: "*.gsaksp67.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -538,7 +538,7 @@ export const handlers = {
   "qingqingcao1_62": {
     type: "response",
     host: "*.83ykkggy.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(promo\\/popup|task_ad\\/list|operation\\/ads|investment|ad\\/ad_position_config|v\\d\\/activity\\/getinfo)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -547,7 +547,7 @@ export const handlers = {
   "qingqingcao2_2": {
     type: "request",
     host: "www.nj5byj6j.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -556,7 +556,7 @@ export const handlers = {
   "qingqingcao2_3": {
     type: "request",
     host: "new.4dcb5cb.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -565,7 +565,7 @@ export const handlers = {
   "qingqingcao2_4": {
     type: "request",
     host: "www.xcz7prgc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -574,7 +574,7 @@ export const handlers = {
   "qingqingcao2_5": {
     type: "request",
     host: "www.um7qjmuv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -583,7 +583,7 @@ export const handlers = {
   "qingqingcao2_6": {
     type: "request",
     host: "www.3hd9uat9.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -592,7 +592,7 @@ export const handlers = {
   "qingqingcao2_7": {
     type: "request",
     host: "cfjk.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -601,7 +601,7 @@ export const handlers = {
   "qingqingcao2_8": {
     type: "request",
     host: "d36.skr6z4.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -610,7 +610,7 @@ export const handlers = {
   "qingqingcao2_9": {
     type: "request",
     host: "sd36.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -619,7 +619,7 @@ export const handlers = {
   "qingqingcao2_10": {
     type: "request",
     host: "sd36.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -628,7 +628,7 @@ export const handlers = {
   "qingqingcao2_11": {
     type: "request",
     host: "akjk1.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -637,7 +637,7 @@ export const handlers = {
   "qingqingcao2_12": {
     type: "request",
     host: "ydjk.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -646,7 +646,7 @@ export const handlers = {
   "qingqingcao2_13": {
     type: "request",
     host: "ydjk.wmwy9d.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -655,7 +655,7 @@ export const handlers = {
   "qingqingcao2_14": {
     type: "request",
     host: "50.18.191.69",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -664,7 +664,7 @@ export const handlers = {
   "qingqingcao2_15": {
     type: "request",
     host: "54.177.110.145",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -673,7 +673,7 @@ export const handlers = {
   "qingqingcao2_16": {
     type: "request",
     host: "38.55.16.151",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -682,7 +682,7 @@ export const handlers = {
   "qingqingcao2_17": {
     type: "request",
     host: "38.55.16.152",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -691,7 +691,7 @@ export const handlers = {
   "qingqingcao2_18": {
     type: "request",
     host: "38.55.16.107",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -700,7 +700,7 @@ export const handlers = {
   "qingqingcao2_19": {
     type: "request",
     host: "akjk2.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -709,7 +709,7 @@ export const handlers = {
   "qingqingcao2_20": {
     type: "request",
     host: "sd36.pdg85p.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -718,7 +718,7 @@ export const handlers = {
   "qingqingcao2_39": {
     type: "request",
     host: "*.sj9cfmzp.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -727,7 +727,7 @@ export const handlers = {
   "qingqingcao2_40": {
     type: "request",
     host: "*.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -736,7 +736,7 @@ export const handlers = {
   "qingqingcao2_41": {
     type: "request",
     host: "c1294.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -745,7 +745,7 @@ export const handlers = {
   "qingqingcao2_42": {
     type: "request",
     host: "*.qak2d32y.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -754,7 +754,7 @@ export const handlers = {
   "qingqingcao2_44": {
     type: "request",
     host: "*.upm8rpvc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -763,7 +763,7 @@ export const handlers = {
   "qingqingcao2_45": {
     type: "request",
     host: "*.kdt8t5ub.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -772,7 +772,7 @@ export const handlers = {
   "qingqingcao2_46": {
     type: "request",
     host: "*.8hw6pj2n3.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -781,7 +781,7 @@ export const handlers = {
   "qingqingcao2_47": {
     type: "request",
     host: "*.28jtn2pg.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -790,7 +790,7 @@ export const handlers = {
   "qingqingcao2_48": {
     type: "request",
     host: "*.tz6nwq2h.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -799,7 +799,7 @@ export const handlers = {
   "qingqingcao2_49": {
     type: "request",
     host: "*.r6nn3wpr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -808,7 +808,7 @@ export const handlers = {
   "qingqingcao2_50": {
     type: "request",
     host: "*.mef4zyt2.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -817,7 +817,7 @@ export const handlers = {
   "qingqingcao2_51": {
     type: "request",
     host: "*.hxv7y6yh.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -826,7 +826,7 @@ export const handlers = {
   "qingqingcao2_52": {
     type: "request",
     host: "*.9sf7w74c.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -835,7 +835,7 @@ export const handlers = {
   "qingqingcao2_53": {
     type: "request",
     host: "*.ke4fshda.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -844,7 +844,7 @@ export const handlers = {
   "qingqingcao2_54": {
     type: "request",
     host: "*.7g3g4zev.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -853,7 +853,7 @@ export const handlers = {
   "qingqingcao2_55": {
     type: "request",
     host: "*.72gzk5sf.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -862,7 +862,7 @@ export const handlers = {
   "qingqingcao2_56": {
     type: "request",
     host: "*.ddpzxucg.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -871,7 +871,7 @@ export const handlers = {
   "qingqingcao2_57": {
     type: "request",
     host: "*.grhanqha.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -880,7 +880,7 @@ export const handlers = {
   "qingqingcao2_58": {
     type: "request",
     host: "*.w9vh7a6.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -889,7 +889,7 @@ export const handlers = {
   "qingqingcao2_59": {
     type: "request",
     host: "*.z3v47zv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -898,7 +898,7 @@ export const handlers = {
   "qingqingcao2_60": {
     type: "request",
     host: "*.wrj5wtdv.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -907,7 +907,7 @@ export const handlers = {
   "qingqingcao2_61": {
     type: "request",
     host: "*.gsaksp67.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -916,7 +916,7 @@ export const handlers = {
   "qingqingcao2_62": {
     type: "request",
     host: "*.83ykkggy.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/v\\d\\/video\\/(details|play)\\/\\d+",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -925,7 +925,7 @@ export const handlers = {
   "qingqingcao3_2": {
     type: "response",
     host: "www.nj5byj6j.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -934,7 +934,7 @@ export const handlers = {
   "qingqingcao3_3": {
     type: "response",
     host: "new.4dcb5cb.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -943,7 +943,7 @@ export const handlers = {
   "qingqingcao3_4": {
     type: "response",
     host: "www.xcz7prgc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -952,7 +952,7 @@ export const handlers = {
   "qingqingcao3_5": {
     type: "response",
     host: "www.um7qjmuv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -961,7 +961,7 @@ export const handlers = {
   "qingqingcao3_6": {
     type: "response",
     host: "www.3hd9uat9.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -970,7 +970,7 @@ export const handlers = {
   "qingqingcao3_7": {
     type: "response",
     host: "cfjk.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -979,7 +979,7 @@ export const handlers = {
   "qingqingcao3_8": {
     type: "response",
     host: "d36.skr6z4.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -988,7 +988,7 @@ export const handlers = {
   "qingqingcao3_9": {
     type: "response",
     host: "sd36.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -997,7 +997,7 @@ export const handlers = {
   "qingqingcao3_10": {
     type: "response",
     host: "sd36.4ghg56.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1006,7 +1006,7 @@ export const handlers = {
   "qingqingcao3_11": {
     type: "response",
     host: "akjk1.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1015,7 +1015,7 @@ export const handlers = {
   "qingqingcao3_12": {
     type: "response",
     host: "ydjk.tmh8cr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1024,7 +1024,7 @@ export const handlers = {
   "qingqingcao3_13": {
     type: "response",
     host: "ydjk.wmwy9d.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1033,7 +1033,7 @@ export const handlers = {
   "qingqingcao3_14": {
     type: "response",
     host: "50.18.191.69",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1042,7 +1042,7 @@ export const handlers = {
   "qingqingcao3_15": {
     type: "response",
     host: "54.177.110.145",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1051,7 +1051,7 @@ export const handlers = {
   "qingqingcao3_16": {
     type: "response",
     host: "38.55.16.151",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1060,7 +1060,7 @@ export const handlers = {
   "qingqingcao3_17": {
     type: "response",
     host: "38.55.16.152",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1069,7 +1069,7 @@ export const handlers = {
   "qingqingcao3_18": {
     type: "response",
     host: "38.55.16.107",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1078,7 +1078,7 @@ export const handlers = {
   "qingqingcao3_19": {
     type: "response",
     host: "akjk2.ssst64.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1087,7 +1087,7 @@ export const handlers = {
   "qingqingcao3_20": {
     type: "response",
     host: "sd36.pdg85p.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1096,7 +1096,7 @@ export const handlers = {
   "qingqingcao3_39": {
     type: "response",
     host: "*.sj9cfmzp.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1105,7 +1105,7 @@ export const handlers = {
   "qingqingcao3_40": {
     type: "response",
     host: "*.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1114,7 +1114,7 @@ export const handlers = {
   "qingqingcao3_41": {
     type: "response",
     host: "c1294.g6xhyusy.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1123,7 +1123,7 @@ export const handlers = {
   "qingqingcao3_42": {
     type: "response",
     host: "*.qak2d32y.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1132,7 +1132,7 @@ export const handlers = {
   "qingqingcao3_44": {
     type: "response",
     host: "*.upm8rpvc.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1141,7 +1141,7 @@ export const handlers = {
   "qingqingcao3_45": {
     type: "response",
     host: "*.kdt8t5ub.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1150,7 +1150,7 @@ export const handlers = {
   "qingqingcao3_46": {
     type: "response",
     host: "*.8hw6pj2n3.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1159,7 +1159,7 @@ export const handlers = {
   "qingqingcao3_47": {
     type: "response",
     host: "*.28jtn2pg.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1168,7 +1168,7 @@ export const handlers = {
   "qingqingcao3_48": {
     type: "response",
     host: "*.tz6nwq2h.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1177,7 +1177,7 @@ export const handlers = {
   "qingqingcao3_49": {
     type: "response",
     host: "*.r6nn3wpr.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1186,7 +1186,7 @@ export const handlers = {
   "qingqingcao3_50": {
     type: "response",
     host: "*.mef4zyt2.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1195,7 +1195,7 @@ export const handlers = {
   "qingqingcao3_51": {
     type: "response",
     host: "*.hxv7y6yh.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1204,7 +1204,7 @@ export const handlers = {
   "qingqingcao3_52": {
     type: "response",
     host: "*.9sf7w74c.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1213,7 +1213,7 @@ export const handlers = {
   "qingqingcao3_53": {
     type: "response",
     host: "*.ke4fshda.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1222,7 +1222,7 @@ export const handlers = {
   "qingqingcao3_54": {
     type: "response",
     host: "*.7g3g4zev.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1231,7 +1231,7 @@ export const handlers = {
   "qingqingcao3_55": {
     type: "response",
     host: "*.72gzk5sf.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1240,7 +1240,7 @@ export const handlers = {
   "qingqingcao3_56": {
     type: "response",
     host: "*.ddpzxucg.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1249,7 +1249,7 @@ export const handlers = {
   "qingqingcao3_57": {
     type: "response",
     host: "*.grhanqha.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1258,7 +1258,7 @@ export const handlers = {
   "qingqingcao3_58": {
     type: "response",
     host: "*.w9vh7a6.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1267,7 +1267,7 @@ export const handlers = {
   "qingqingcao3_59": {
     type: "response",
     host: "*.z3v47zv.com",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1276,7 +1276,7 @@ export const handlers = {
   "qingqingcao3_60": {
     type: "response",
     host: "*.wrj5wtdv.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1285,7 +1285,7 @@ export const handlers = {
   "qingqingcao3_61": {
     type: "response",
     host: "*.gsaksp67.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1294,7 +1294,7 @@ export const handlers = {
   "qingqingcao3_62": {
     type: "response",
     host: "*.83ykkggy.top",
-    url: "^(?:https?:\\/\\/)?(?:www\\.)?([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
+    url: "^https?:\\/\\/(?:www\\.nj5byj6j\\.com|new\\.4dcb5cb\\.com|www\\.xcz7prgc\\.com|www\\.um7qjmuv\\.com|www\\.3hd9uat9\\.com|cfjk\\.4ghg56\\.top|d36\\.skr6z4\\.com|sd36\\.tmh8cr\\.com|sd36\\.4ghg56\\.top|akjk1\\.ssst64\\.com|ydjk\\.tmh8cr\\.com|ydjk\\.wmwy9d\\.top|50\\.18\\.191\\.69|54\\.177\\.110\\.145|38\\.55\\.16\\.151|38\\.55\\.16\\.152|38\\.55\\.16\\.107|akjk2\\.ssst64\\.com|sd36\\.pdg85p\\.top|[^/.]+\\.sj9cfmzp\\.com|[^/.]+\\.g6xhyusy\\.com|c1294\\.g6xhyusy\\.com|[^/.]+\\.qak2d32y\\.com|[^/.]+\\.upm8rpvc\\.com|[^/.]+\\.kdt8t5ub\\.com|[^/.]+\\.8hw6pj2n3\\.com|[^/.]+\\.28jtn2pg\\.com|[^/.]+\\.tz6nwq2h\\.com|[^/.]+\\.r6nn3wpr\\.com|[^/.]+\\.mef4zyt2\\.com|[^/.]+\\.hxv7y6yh\\.com|[^/.]+\\.9sf7w74c\\.top|[^/.]+\\.ke4fshda\\.top|[^/.]+\\.7g3g4zev\\.top|[^/.]+\\.72gzk5sf\\.top|[^/.]+\\.ddpzxucg\\.top|[^/.]+\\.grhanqha\\.top|[^/.]+\\.w9vh7a6\\.com|[^/.]+\\.z3v47zv\\.com|[^/.]+\\.wrj5wtdv\\.top|[^/.]+\\.gsaksp67\\.top|[^/.]+\\.83ykkggy\\.top)(?::\\d{1,5})?\\/api\\/(v2\\/bootstrap|module\\/list|user\\/read|bottom_nav|navs\\/top|rich_new\\/index|user\\/privilege|v3\\/shortvideo\\/view\\/\\d+)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
