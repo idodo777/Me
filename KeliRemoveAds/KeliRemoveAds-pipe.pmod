@@ -8,20 +8,21 @@
 //   [MitM] hostname 进 meta.mitm，layer.decrypt 同名单开启解密。Pipe mitm 只认 *.域名 通配：
 //   api-mifit*.huami.com 改 *.huami.com（对应 pattern host 段收窄为 [^/]+\.huami\.com），
 //   api-access.pangolin-sdk-toutiao*.com 与 lfd?-/sfd?- 三条非法通配删除（精确域名已在名单/无重写引用）；
-//   补上游 MITM 漏列但 https 重写需要的域名：api.yangkeduo.com、client-api-v2.oray.com、app.10099.com.cn、api.flydigi.com。
+//   补上游 MITM 漏列但重写需要的域名：api.yangkeduo.com、client-api-v2.oray.com、app.10099.com.cn、api.flydigi.com；
+//   p.kuaidi100.com 为 http pattern，Pipe 同样要求 pattern host 在 meta.mitm 内，一并补入 mitm/decrypt。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.keli-remove-ads",
   name: "可莉广告过滤器",
-  desc: "可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.2",
+  desc: "可莉自用的广告过滤器，拦截开屏/弹窗等广告。0.3",
   author: "可莉",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://hub.kelee.one",
   icon: "https://hub.kelee.one/icons/other/KeLee.png",
   system: ["ios"],
   permissions: ["rules", "mitm"],
-  mitm: ["api.zcool.com.cn", "acs.m.goofish.com", "acs.m.taobao.com", "api-access.pangolin-sdk-toutiao.com", "*.huami.com", "api-mifit-cn2.huami.com", "api-mifit.huami.com", "api-overmind.youdao.com", "api.ahmobile.cn", "api.angkeduo.com", "api.jr.mi.com", "api.m.mi.com", "api.pinduoduo.com", "api.wfdata.club", "apiwz.midukanshu.com", "app.zhoudamozi.com", "cdke.youdao.com", "conf-darwin.xycdn.com", "dict.youdao.com", "ecard.shenzhentong.com", "ether-pack.pangolin-sdk-toutiao.com", "gromore.pangolin-sdk-toutiao.com", "gw.alicdn.com", "gw.chuangkit.com", "hfapp-service.qweather.net", "home.mi.com", "home.umetrip.com", "img.allahall.com", "img.dailmo.com", "iyes.youku.com", "m.qianbao.qq.com", "mercury-gateway.ixiaochuan.cn", "mob.mddcloud.com.cn", "mobads-pre-config.cdn.bcebos.com", "p0.pipi.cn", "qiye.gaoding.com", "sdk1xyajs.data.kuiniuca.com", "sfo.mddcloud.com.cn", "shopapi.io.mi.com", "shealthyapi.senssun.com", "t-dsp.pinduoduo.com", "toblog.ctobsnssdk.com", "tower.ubixioe.com", "umerp.umetrip.com", "us.l.qq.com", "lanfanapp.com", "api.xiachufang.com", "api.xiangji.qq.com", "video-dsp.pddpic.com", "images.pinduoduo.com", "client.app.coc.10086.cn", "cdn.cmgadx.com", "qadx.qinlinad.com", "watch.iot.mi.com", "cdn.web.chelaile.net.cn", "d.socdm.com", "m.client.10010.com", "cmds.omesoft.com", "api.fenxianglife.com", "api.yangkeduo.com", "client-api-v2.oray.com", "app.10099.com.cn", "api.flydigi.com"],
+  mitm: ["api.zcool.com.cn", "acs.m.goofish.com", "acs.m.taobao.com", "api-access.pangolin-sdk-toutiao.com", "*.huami.com", "api-mifit-cn2.huami.com", "api-mifit.huami.com", "api-overmind.youdao.com", "api.ahmobile.cn", "api.angkeduo.com", "api.jr.mi.com", "api.m.mi.com", "api.pinduoduo.com", "api.wfdata.club", "apiwz.midukanshu.com", "app.zhoudamozi.com", "cdke.youdao.com", "conf-darwin.xycdn.com", "dict.youdao.com", "ecard.shenzhentong.com", "ether-pack.pangolin-sdk-toutiao.com", "gromore.pangolin-sdk-toutiao.com", "gw.alicdn.com", "gw.chuangkit.com", "hfapp-service.qweather.net", "home.mi.com", "home.umetrip.com", "img.allahall.com", "img.dailmo.com", "iyes.youku.com", "m.qianbao.qq.com", "mercury-gateway.ixiaochuan.cn", "mob.mddcloud.com.cn", "mobads-pre-config.cdn.bcebos.com", "p0.pipi.cn", "qiye.gaoding.com", "sdk1xyajs.data.kuiniuca.com", "sfo.mddcloud.com.cn", "shopapi.io.mi.com", "shealthyapi.senssun.com", "t-dsp.pinduoduo.com", "toblog.ctobsnssdk.com", "tower.ubixioe.com", "umerp.umetrip.com", "us.l.qq.com", "lanfanapp.com", "api.xiachufang.com", "api.xiangji.qq.com", "video-dsp.pddpic.com", "images.pinduoduo.com", "client.app.coc.10086.cn", "cdn.cmgadx.com", "qadx.qinlinad.com", "watch.iot.mi.com", "cdn.web.chelaile.net.cn", "d.socdm.com", "m.client.10010.com", "cmds.omesoft.com", "api.fenxianglife.com", "api.yangkeduo.com", "client-api-v2.oray.com", "app.10099.com.cn", "api.flydigi.com", "p.kuaidi100.com"],
   connects: [],
 };
 
@@ -193,7 +194,7 @@ export const layer = {
       { pattern: "^https:\\/\\/d\\.socdm\\.com\\/adsv\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },
     ],
   },
-  decrypt: ["api.zcool.com.cn", "acs.m.goofish.com", "acs.m.taobao.com", "api-access.pangolin-sdk-toutiao.com", "*.huami.com", "api-mifit-cn2.huami.com", "api-mifit.huami.com", "api-overmind.youdao.com", "api.ahmobile.cn", "api.angkeduo.com", "api.jr.mi.com", "api.m.mi.com", "api.pinduoduo.com", "api.wfdata.club", "apiwz.midukanshu.com", "app.zhoudamozi.com", "cdke.youdao.com", "conf-darwin.xycdn.com", "dict.youdao.com", "ecard.shenzhentong.com", "ether-pack.pangolin-sdk-toutiao.com", "gromore.pangolin-sdk-toutiao.com", "gw.alicdn.com", "gw.chuangkit.com", "hfapp-service.qweather.net", "home.mi.com", "home.umetrip.com", "img.allahall.com", "img.dailmo.com", "iyes.youku.com", "m.qianbao.qq.com", "mercury-gateway.ixiaochuan.cn", "mob.mddcloud.com.cn", "mobads-pre-config.cdn.bcebos.com", "p0.pipi.cn", "qiye.gaoding.com", "sdk1xyajs.data.kuiniuca.com", "sfo.mddcloud.com.cn", "shopapi.io.mi.com", "shealthyapi.senssun.com", "t-dsp.pinduoduo.com", "toblog.ctobsnssdk.com", "tower.ubixioe.com", "umerp.umetrip.com", "us.l.qq.com", "lanfanapp.com", "api.xiachufang.com", "api.xiangji.qq.com", "video-dsp.pddpic.com", "images.pinduoduo.com", "client.app.coc.10086.cn", "cdn.cmgadx.com", "qadx.qinlinad.com", "watch.iot.mi.com", "cdn.web.chelaile.net.cn", "d.socdm.com", "m.client.10010.com", "cmds.omesoft.com", "api.fenxianglife.com", "api.yangkeduo.com", "client-api-v2.oray.com", "app.10099.com.cn", "api.flydigi.com"],
+  decrypt: ["api.zcool.com.cn", "acs.m.goofish.com", "acs.m.taobao.com", "api-access.pangolin-sdk-toutiao.com", "*.huami.com", "api-mifit-cn2.huami.com", "api-mifit.huami.com", "api-overmind.youdao.com", "api.ahmobile.cn", "api.angkeduo.com", "api.jr.mi.com", "api.m.mi.com", "api.pinduoduo.com", "api.wfdata.club", "apiwz.midukanshu.com", "app.zhoudamozi.com", "cdke.youdao.com", "conf-darwin.xycdn.com", "dict.youdao.com", "ecard.shenzhentong.com", "ether-pack.pangolin-sdk-toutiao.com", "gromore.pangolin-sdk-toutiao.com", "gw.alicdn.com", "gw.chuangkit.com", "hfapp-service.qweather.net", "home.mi.com", "home.umetrip.com", "img.allahall.com", "img.dailmo.com", "iyes.youku.com", "m.qianbao.qq.com", "mercury-gateway.ixiaochuan.cn", "mob.mddcloud.com.cn", "mobads-pre-config.cdn.bcebos.com", "p0.pipi.cn", "qiye.gaoding.com", "sdk1xyajs.data.kuiniuca.com", "sfo.mddcloud.com.cn", "shopapi.io.mi.com", "shealthyapi.senssun.com", "t-dsp.pinduoduo.com", "toblog.ctobsnssdk.com", "tower.ubixioe.com", "umerp.umetrip.com", "us.l.qq.com", "lanfanapp.com", "api.xiachufang.com", "api.xiangji.qq.com", "video-dsp.pddpic.com", "images.pinduoduo.com", "client.app.coc.10086.cn", "cdn.cmgadx.com", "qadx.qinlinad.com", "watch.iot.mi.com", "cdn.web.chelaile.net.cn", "d.socdm.com", "m.client.10010.com", "cmds.omesoft.com", "api.fenxianglife.com", "api.yangkeduo.com", "client-api-v2.oray.com", "app.10099.com.cn", "api.flydigi.com", "p.kuaidi100.com"],
 };
 
 
