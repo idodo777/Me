@@ -11,13 +11,13 @@ export const meta = {
   api: 1,
   id: "me.idodo777.xianyu-pure",
   name: "Hey闲鱼！",
-  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.9",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 1.0",
   author: "Hey-sayiwanna",
-  version: "0.9",
+  version: "1.0",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
-  permissions: ["rules", "mitm"],
+  permissions: ["rules", "mitm", "network"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],
-  connects: [],
+  connects: ["h5.m.goofish.com"],
   settings: [],
 };
 
@@ -72,6 +72,7 @@ export const handlers = {
     host: "acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
+    maxSize: 8388608,
     timeoutMs: 60000,
     async handle() {
       return new Response(
@@ -85,6 +86,7 @@ export const handlers = {
     host: "g-acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
+    maxSize: 8388608,
     timeoutMs: 60000,
     async handle() {
       return new Response(

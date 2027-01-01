@@ -9,7 +9,7 @@
 //   [Script] 三条改 handlers（url 正则、maxSize/timeoutMs 数值），上游 JS 原文内嵌在
 //   txScript() 里，$request/$response/$argument/$persistentStore/$done 由垫片提供；
 //   脚本无对外请求（好片图标 URL 是写进底栏数据让 App 自己拉），connects 为空、无 network 权限；
-//   [MITM] hostname 进 meta.mitm，h2=true 用 layer.decrypt 的 {host,h2:true} 表达，
+//   [MITM] hostname 进 meta.mitm，layer.decrypt 与 meta.mitm 同名单纯字符串（与糖心真机通的写法对齐），
 //   auto-quic-block 靠 Pipe 对解密主机默认阻断 QUIC + 规则里显式 QUIC 拦截。
 //   Pipe 不认 Surge 的 -主机 排除写法，-fairplay.l.qq.com 已去掉（*.l.qq.com 保留，
 //   Map Local 正则仍排除 fairplay，只多一层解密，真机看播放是否受影响）。
@@ -18,9 +18,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.0",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 1.1",
   author: "Hey-sayiwanna",
-  version: "1.0",
+  version: "1.1",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["rules", "mitm"],
@@ -90,7 +90,7 @@ export const layer = {
     map_local: [
       // 暂停/贴片/开屏兜底上报域名本地返回空 JSON（原版正则排除 fairplay.l.qq.com）
       {
-        pattern: "^https?://(?!fairplay\\.)[^/]+\\.l\\.qq\\.com/",
+        pattern: "^https?://(?!fairplay\\.)[^/.]+\\.l\\.qq\\.com/",
         status: 200,
         headers: [["Content-Type", "application/json"]],
         body: "{}",
@@ -111,16 +111,16 @@ export const layer = {
   },
   // Surge [MITM] h2 = true：解密主机提供 HTTP/2（与 meta.mitm 同一份主机名单）
   decrypt: [
-    { host: "i.video.qq.com", h2: true },
-    { host: "pbaccess.video.qq.com", h2: true },
-    { host: "tpbaccess.video.qq.com", h2: true },
-    { host: "iacc.qq.com", h2: true },
-    { host: "config.ab.qq.com", h2: true },
-    { host: "rdelivery.qq.com", h2: true },
-    { host: "*.l.qq.com", h2: true },
-    { host: "ossgw.alicdn.com", h2: true },
-    { host: "video-mobile-tech-1258344701.shiply-cdn.qq.com", h2: true },
-    { host: "video-public-1258344701.shiply-cdn.qq.com", h2: true },
+    "i.video.qq.com",
+    "pbaccess.video.qq.com",
+    "tpbaccess.video.qq.com",
+    "iacc.qq.com",
+    "config.ab.qq.com",
+    "rdelivery.qq.com",
+    "*.l.qq.com",
+    "ossgw.alicdn.com",
+    "video-mobile-tech-1258344701.shiply-cdn.qq.com",
+    "video-public-1258344701.shiply-cdn.qq.com",
   ],
 };
 
@@ -131,8 +131,8 @@ export const handlers = {
     desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
     url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 524288,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       return exchange(pipe, request, null, "bytes");
     },
@@ -143,8 +143,8 @@ export const handlers = {
     desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
     url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 524288,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       return exchange(pipe, request, null, "bytes");
     },
@@ -155,8 +155,8 @@ export const handlers = {
     desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
     url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 524288,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, pipe) {
       return exchange(pipe, request, null, "bytes");
     },
@@ -167,8 +167,8 @@ export const handlers = {
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "bytes");
     },
@@ -179,8 +179,8 @@ export const handlers = {
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "bytes");
     },
@@ -191,8 +191,8 @@ export const handlers = {
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "bytes");
     },
@@ -203,8 +203,8 @@ export const handlers = {
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "bytes");
     },
@@ -215,8 +215,8 @@ export const handlers = {
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 2097152,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "bytes");
     },
@@ -227,8 +227,8 @@ export const handlers = {
     desc: "TxVideo-RDelivery-Resp：rdelivery 远程配置里关 tab_gray（底栏裁剪配套）",
     url: "^https://rdelivery\\.qq\\.com/v1/sdkconfig/get(?:\\?.*)?$",
     body: "buffered",
-    maxSize: 262144,
-    timeoutMs: 10000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       return exchange(pipe, request, response, "text");
     },
