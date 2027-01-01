@@ -17,9 +17,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.talkntone",
   name: "TalknTone",
-  desc: "Talkatone分流去广告 0.5",
+  desc: "Talkatone分流去广告 0.6",
   author: "eslco / LOWERTOP",
-  version: "0.5",
+  version: "0.6",
   homepage: "https://github.com/idodo777/Me/tree/main/talkatone",
   system: ["ios"],
   permissions: ["mitm"],
@@ -95,6 +95,7 @@ export const layer = {
 export const handlers = {
   rejectImg: {
     type: "request",
+    host: "*",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
     timeoutMs: 5000,
@@ -104,6 +105,7 @@ export const handlers = {
   },
   reject200: {
     type: "request",
+    host: "*",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
     timeoutMs: 5000,
@@ -113,6 +115,7 @@ export const handlers = {
   },
   rejectDict: {
     type: "request",
+    host: "alt-r.my.com",
     url: "^https?://(?:alt-r\\.my\\.com/mobile)",
     body: "none",
     timeoutMs: 5000,

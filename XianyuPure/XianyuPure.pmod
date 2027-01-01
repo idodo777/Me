@@ -11,9 +11,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.xianyu-pure",
   name: "Hey闲鱼！",
-  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.4",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.5",
   author: "Hey-sayiwanna",
-  version: "0.4",
+  version: "0.5",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["mitm"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],
@@ -68,6 +68,7 @@ export const handlers = {
   // 原 [Map Local]：两个广告/推荐接口直接本地答复成功空数据
   xianyuMapLocal: {
     type: "request",
+    host: "*.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
     timeoutMs: 10000,
@@ -81,6 +82,7 @@ export const handlers = {
   // 原 XianyuPure-UI（http-request）：去广告设置页与保存接口
   xianyuUI: {
     type: "request",
+    host: "h5.m.goofish.com",
     url: "^https?://h5\\.m\\.goofish\\.com/hey-xianyu-settings",
     body: "buffered",
     maxSize: 524288,
@@ -97,6 +99,7 @@ export const handlers = {
   // 原 XianyuPure-Core（http-response）：MTOP 响应去广告
   xianyuCore: {
     type: "response",
+    host: "*.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.(?:async\\.)?ads|taobao\\.idlehome\\.home\\.(?:nextfresh|circle\\.list)|taobao\\.idle\\.local\\.home|taobao\\.idle\\.user\\.strategy\\.(?:list|get)|idle\\.user\\.page\\.my\\.adapter|taobao\\.idle\\.item\\.buy\\.feeds|taobao\\.idle\\.awesome\\.detail\\.unit|taobao\\.idlemtopsearch\\.(?:search|search\\.shade|item\\.search\\.activate|search\\.activate\\.(?:tablist|trendlist)|search\\.discover)|taobao\\.idle\\.ai\\.apps\\.(?:buyer\\.agent\\.gray|abtest\\.buyer\\.assistant\\.hit\\.check)|taobao\\.idlemessage\\.(?:super\\.top\\.session\\.query|session\\.sync|profile\\.notice\\.list)|taobao\\.idle\\.playboy\\.recommend|taobao\\.idle\\.publish\\.button\\.list)/",
     body: "buffered",
     maxSize: 2097152,

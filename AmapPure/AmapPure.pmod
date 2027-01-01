@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.amap-pure",
   name: "Hey高德地图！",
-  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.4",
+  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.5",
   author: "Hey-sayiwanna",
-  version: "0.4",
+  version: "0.5",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["mitm"],
@@ -88,6 +88,7 @@ export const handlers = {
   // 开屏广告：固定回「没有开屏」（和没投放时服务器回的一模一样）
   amapLocalSplash: {
     type: "request",
+    host: "m5.amap.com",
     url: "^https?://m5\\.amap\\.com/ws/valueadded/alimama/splash_screen",
     body: "none",
     handle: localJSON(SPLASH_NONE),
@@ -95,6 +96,7 @@ export const handlers = {
   // 实时开屏广告
   amapLocalSplashRt: {
     type: "request",
+    host: "amap-aos-info-nogw.amap.com",
     url: "^https?://amap-aos-info-nogw\\.amap\\.com/ws/aos/alimama/splash_screen_rt",
     body: "none",
     handle: localJSON("{}"),
@@ -102,6 +104,7 @@ export const handlers = {
   // 订单详情底部「目的地附近好店推荐」、搜索结果里的营销位、搜索联想里的广告、导航路线页底部签到推荐
   amapLocalMarketing: {
     type: "request",
+    host: "m5.amap.com",
     url: "^https?://m5\\.amap\\.com/ws/(?:info_bff/rankingCard|shield/search_business/process/marketingOperationStructured|shield/search_poi/tips_adv|aos/activity/bus/sign/task)",
     body: "none",
     handle: localJSON("{}"),
@@ -109,6 +112,7 @@ export const handlers = {
   // 驾车 / 公交路线页的打车、顺风车推广
   amapLocalDiversion: {
     type: "request",
+    host: "m5-zb.amap.com",
     url: "^https?://m5-zb\\.amap\\.com/ws/boss/transportation/diversion/resource/(?:driving|bus_only_refresh)",
     body: "none",
     handle: localJSON("{}"),
@@ -116,6 +120,7 @@ export const handlers = {
   // 导航路线详情底部的附近推荐
   amapLocalNavStart: {
     type: "request",
+    host: "ai.amap.com",
     url: "^https?://ai\\.amap\\.com/v1/ai_rec/nav_start",
     body: "none",
     handle: localJSON("{}"),
@@ -123,6 +128,7 @@ export const handlers = {
   // 首页卡片推送流：去打车卡、天气 / 优惠券双列卡、扫街榜信息流，留「设置家 / 单位 / 常去地点」
   amapHome: {
     type: "response",
+    host: "ai.amap.com",
     url: "^https?://ai\\.amap\\.com/v1/ai_rec/home_qs(?:\\?|$)",
     maxSize: 2097152,
     timeoutMs: 10000,
@@ -131,6 +137,7 @@ export const handlers = {
   // 打车页活动横幅 / 券包弹窗 / 顶部券包横条，我的页达人任务及以下，首页地图推荐气泡和顶部广告消息
   amapCore: {
     type: "response",
+    host: "*.amap.com",
     url: "^https?://m5(?:-zb)?\\.amap\\.com/ws/(?:promotion-web/resource(?:/home)?|boss/car/order/content_info|shield/dsp/profile/index/nodefaasv3|faas/amap-navigation/main-page-(?:aiqs|assets))(?:\\?|$)",
     maxSize: 1048576,
     timeoutMs: 10000,

@@ -7,8 +7,8 @@ export const meta = {
   api: 1,
   id: "me.idodo777.ad-block-collection",
   name: "去广告合集",
-  desc: "拦截邮储/浦大喜奔开屏广告 0.4",
-  version: "0.4",
+  desc: "拦截邮储/浦大喜奔开屏广告 0.5",
+  version: "0.5",
   homepage: "https://github.com/idodo777/Me/tree/main/AdBlockCollection",
   system: ["ios"],
   permissions: ["mitm"],
@@ -97,6 +97,7 @@ export const handlers = {
   // 主机名 login-service.mobile-bank.psbc.com
   psbcSplash: {
     type: "request",
+    host: "login-service.mobile-bank.psbc.com",
     url: "^https://login-service\\.mobile-bank\\.psbc\\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\\?.*)?$",
     body: "none",
     timeoutMs: 5000,
@@ -114,6 +115,7 @@ export const handlers = {
   // 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
   spdbSplash: {
     type: "response",
+    host: "*.spdbccc.com.cn",
     url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
     body: "buffered",
     maxSize: 8388608,

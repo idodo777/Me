@@ -15,9 +15,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.4",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.5",
   author: "Hey-sayiwanna",
-  version: "0.4",
+  version: "0.5",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["mitm"],
@@ -126,6 +126,7 @@ export const layer = {
 export const handlers = {
   txTrpcRequest: {
     type: "request",
+    host: "*.video.qq.com",
     desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
     url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
     body: "buffered",
@@ -137,6 +138,7 @@ export const handlers = {
   },
   txBinaryResponse: {
     type: "response",
+    host: "*",
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",
@@ -148,6 +150,7 @@ export const handlers = {
   },
   txRdeliveryResponse: {
     type: "response",
+    host: "rdelivery.qq.com",
     desc: "TxVideo-RDelivery-Resp：rdelivery 远程配置里关 tab_gray（底栏裁剪配套）",
     url: "^https://rdelivery\\.qq\\.com/v1/sdkconfig/get(?:\\?.*)?$",
     body: "buffered",
