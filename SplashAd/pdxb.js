@@ -1,5 +1,5 @@
 // ======================================================
-// 浦大喜奔开屏广告尺寸拦截（Egern 版）
+// 浦大喜奔开屏广告尺寸拦截（Surge 版）
 //
 // 目标：
 // 仅拦截实际分辨率为 1125 x 1931 的图片。
@@ -11,9 +11,9 @@
 //
 // 其他尺寸、其他格式全部放行；任何异常一律放行（fail-open）。
 //
-// 必须配合（已在模块的 scripting 条目中设置）：
-// body_required = true
-// binary_body = true
+// 必须配合（已在模块的 [Script] 条目中设置）：
+// requires-body=true
+// binary-body-mode=true
 // ======================================================
 
 const TARGET_WIDTH = 1125;
@@ -197,27 +197,22 @@ function getJPEGSize(bytes) {
 
 
 // ==========================
-// 主逻辑（Egern http_response）
+// 主逻辑（Surge http-response）
 // ==========================
 
-export default async function (ctx) {
-
+(function () {
     try {
-
         console.log("[SPDB] =========================");
         console.log("[SPDB] 脚本进入");
-        console.log("[SPDB] URL = " + ctx.request.url);
+        console.log("[SPDB] URL = " + $request.url);
 
-        const buf = await ctx.response.arrayBuffer();
+        const body = $response.body;
 
-        if (!buf || buf.byteLength === 0) {
-
+        if (!body || body.length === 0) {
             console.log("[SPDB] Body 为空 → 放行");
+            $done({});
             return;
-
         }
-
-        const body = new Uint8Array(buf);
 
         console.log("[SPDB] Body 大小 = " + body.length + " bytes");
 
@@ -227,10 +222,9 @@ export default async function (ctx) {
             getJPEGSize(body);
 
         if (!info) {
-
             console.log("[SPDB] 未识别图片格式 → 放行");
+            $done({});
             return;
-
         }
 
         console.log(
@@ -246,7 +240,6 @@ export default async function (ctx) {
             info.width === TARGET_WIDTH &&
             info.height === TARGET_HEIGHT
         ) {
-
             console.log(
                 "[SPDB] ★★★ 命中开屏广告 " +
                 TARGET_WIDTH +
@@ -256,8 +249,8 @@ export default async function (ctx) {
             );
 
             // 直接终止响应，不向 App 返回原始广告图片
-            return ctx.abort();
-
+            $done({ abort: true });
+            return;
         }
 
         console.log(
@@ -268,14 +261,11 @@ export default async function (ctx) {
             " → 放行"
         );
 
-        return;
-
+        $done({});
     } catch (error) {
-
         console.log("[SPDB] ❌ ERROR = " + error);
 
         // 出错默认放行
-        return;
-
+        $done({});
     }
-}
+})();

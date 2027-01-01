@@ -1,0 +1,17 @@
+#!name=去开屏广告合集
+#!desc=拦截邮储/浦大喜奔开屏广告 0.1
+#!author=豆豆大人
+# 上游作者: 豆豆大人（邮储银行）、idodo777（浦大喜奔）
+# 上游更新时间: 2026-12-19（邮储）、2026-11-05（浦大喜奔）；2027-01-01 合并
+# 来源: https://github.com/idodo777/Me/tree/main/PSBC 、https://github.com/idodo777/Me/tree/main/pdxb
+# 拦截数量: 2
+# 脚本数量: 1
+
+[URL Rewrite]
+^https://login-service\.mobile-bank\.psbc\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\?.*)?$ _ reject-dict
+
+[Script]
+浦大喜奔开屏尺寸拦截 = type=http-response,pattern=^https?://images?\.spdbccc\.com\.cn/.+,script-path=https://raw.githubusercontent.com/idodo777/Me/main/SplashAd/pdxb.js,requires-body=true,binary-body-mode=true,max-size=-1,timeout=20
+
+[MITM]
+hostname = %APPEND% login-service.mobile-bank.psbc.com, image.spdbccc.com.cn, images.spdbccc.com.cn
