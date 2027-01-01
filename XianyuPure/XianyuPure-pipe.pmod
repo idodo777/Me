@@ -11,11 +11,11 @@ export const meta = {
   api: 1,
   id: "me.idodo777.xianyu-pure",
   name: "Hey闲鱼！",
-  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.6",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.8",
   author: "Hey-sayiwanna",
-  version: "0.6",
+  version: "0.8",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
-  permissions: ["mitm"],
+  permissions: ["rules", "mitm"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],
   connects: [],
   settings: [],
@@ -66,9 +66,22 @@ export const layer = {
 
 export const handlers = {
   // 原 [Map Local]：两个广告/推荐接口直接本地答复成功空数据
-  xianyuMapLocal: {
+  xianyuMapLocalAcs: {
     type: "request",
-    host: "*.m.goofish.com",
+    host: "acs.m.goofish.com",
+    url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
+    body: "none",
+    timeoutMs: 10000,
+    async handle() {
+      return new Response(
+        JSON.stringify({ api: "", data: {}, ret: ["SUCCESS::调用成功"], v: "1.0" }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    },
+  },
+  xianyuMapLocalGAcs: {
+    type: "request",
+    host: "g-acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:idle\\.idleadv\\.scene\\.restore|idle\\.mini\\.game\\.recommend\\.user\\.profile)/",
     body: "none",
     timeoutMs: 10000,
@@ -97,9 +110,29 @@ export const handlers = {
     },
   },
   // 原 XianyuPure-Core（http-response）：MTOP 响应去广告
-  xianyuCore: {
+  xianyuCoreAcs: {
     type: "response",
-    host: "*.m.goofish.com",
+    host: "acs.m.goofish.com",
+    url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.(?:async\\.)?ads|taobao\\.idlehome\\.home\\.(?:nextfresh|circle\\.list)|taobao\\.idle\\.local\\.home|taobao\\.idle\\.user\\.strategy\\.(?:list|get)|idle\\.user\\.page\\.my\\.adapter|taobao\\.idle\\.item\\.buy\\.feeds|taobao\\.idle\\.awesome\\.detail\\.unit|taobao\\.idlemtopsearch\\.(?:search|search\\.shade|item\\.search\\.activate|search\\.activate\\.(?:tablist|trendlist)|search\\.discover)|taobao\\.idle\\.ai\\.apps\\.(?:buyer\\.agent\\.gray|abtest\\.buyer\\.assistant\\.hit\\.check)|taobao\\.idlemessage\\.(?:super\\.top\\.session\\.query|session\\.sync|profile\\.notice\\.list)|taobao\\.idle\\.playboy\\.recommend|taobao\\.idle\\.publish\\.button\\.list)/",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 10000,
+    async handle(request, response, pipe) {
+      const text = await response.text();
+      if (!text) return undefined;
+      const result = await surgeRun(pipe, request, { status: response.status, headers: response.headers, body: text });
+      if (result && typeof result.body === "string") {
+        const headers = new Headers(response.headers);
+        headers.delete("content-length");
+        headers.delete("content-encoding");
+        return new Response(result.body, { status: response.status, headers });
+      }
+      return undefined;
+    },
+  },
+  xianyuCoreGAcs: {
+    type: "response",
+    host: "g-acs.m.goofish.com",
     url: "^https?://(?:g-)?acs\\.m\\.goofish\\.com/gw/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.(?:async\\.)?ads|taobao\\.idlehome\\.home\\.(?:nextfresh|circle\\.list)|taobao\\.idle\\.local\\.home|taobao\\.idle\\.user\\.strategy\\.(?:list|get)|idle\\.user\\.page\\.my\\.adapter|taobao\\.idle\\.item\\.buy\\.feeds|taobao\\.idle\\.awesome\\.detail\\.unit|taobao\\.idlemtopsearch\\.(?:search|search\\.shade|item\\.search\\.activate|search\\.activate\\.(?:tablist|trendlist)|search\\.discover)|taobao\\.idle\\.ai\\.apps\\.(?:buyer\\.agent\\.gray|abtest\\.buyer\\.assistant\\.hit\\.check)|taobao\\.idlemessage\\.(?:super\\.top\\.session\\.query|session\\.sync|profile\\.notice\\.list)|taobao\\.idle\\.playboy\\.recommend|taobao\\.idle\\.publish\\.button\\.list)/",
     body: "buffered",
     maxSize: 2097152,

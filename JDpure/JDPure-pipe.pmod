@@ -8,11 +8,11 @@ export const meta = {
   api: 1,
   id: "me.idodo777.jd-pure",
   name: "Hey京东！",
-  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 0.6",
-  version: "0.6",
+  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 0.8",
+  version: "0.8",
   author: "Hey-sayiwanna",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
-  permissions: ["mitm", "network"],
+  permissions: ["rules", "mitm", "network"],
   mitm: [
     "api.m.jd.com",
     "beta-api.m.jd.com",
@@ -1391,9 +1391,42 @@ async function handleUpstreamRequest(request, pipe) {
 
 export const handlers = {
   // v11：只认 URL 里带 functionId 的目标接口（京东主接口、api-ai、秒送的 color.jddj.com 都算），startup / strategy 这类不带 functionId 的请求不再进脚本
-  "JDPure-Core": {
+  "JDPure-CoreApi": {
     type: "response",
-    host: "*",
+    host: "api.m.jd.com",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 8000,
+    handle(request, response, pipe) {
+      return handleUpstreamResponse(request, response, pipe, false);
+    },
+  },
+  "JDPure-CoreBetaApi": {
+    type: "response",
+    host: "beta-api.m.jd.com",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 8000,
+    handle(request, response, pipe) {
+      return handleUpstreamResponse(request, response, pipe, false);
+    },
+  },
+  "JDPure-CoreApiAi": {
+    type: "response",
+    host: "api-ai.jd.com",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 8000,
+    handle(request, response, pipe) {
+      return handleUpstreamResponse(request, response, pipe, false);
+    },
+  },
+  "JDPure-CoreColor": {
+    type: "response",
+    host: "color.jddj.com",
     url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
     body: "buffered",
     maxSize: 2097152,
@@ -1415,9 +1448,20 @@ export const handlers = {
     },
   },
   // v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流；v30：收藏页、关注页藏悬浮窗
-  "JDPure-H5": {
+  "JDPure-H5Pro": {
     type: "response",
-    host: "*.m.jd.com",
+    host: "pro.m.jd.com",
+    url: "^https?:\\/\\/(?:pro|h5static)\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 8000,
+    handle(request, response, pipe) {
+      return handleUpstreamResponse(request, response, pipe, false);
+    },
+  },
+  "JDPure-H5H5Static": {
+    type: "response",
+    host: "h5static.m.jd.com",
     url: "^https?:\\/\\/(?:pro|h5static)\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
     body: "buffered",
     maxSize: 2097152,

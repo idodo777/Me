@@ -15,12 +15,12 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.6",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.8",
   author: "Hey-sayiwanna",
-  version: "0.6",
+  version: "0.8",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
-  permissions: ["mitm"],
+  permissions: ["rules", "mitm"],
   mitm: [
     "-fairplay.l.qq.com",
     "i.video.qq.com",
@@ -124,9 +124,9 @@ export const layer = {
 };
 
 export const handlers = {
-  txTrpcRequest: {
+  txTrpcRequestI: {
     type: "request",
-    host: "*.video.qq.com",
+    host: "i.video.qq.com",
     desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
     url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
     body: "buffered",
@@ -136,9 +136,81 @@ export const handlers = {
       return exchange(pipe, request, null, "bytes");
     },
   },
-  txBinaryResponse: {
+  txTrpcRequestPb: {
+    type: "request",
+    host: "pbaccess.video.qq.com",
+    desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
+    url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 524288,
+    timeoutMs: 10000,
+    async handle(request, pipe) {
+      return exchange(pipe, request, null, "bytes");
+    },
+  },
+  txTrpcRequestTpb: {
+    type: "request",
+    host: "tpbaccess.video.qq.com",
+    desc: "TxVideo-tRPC-Req：改写 i/pbaccess tRPC 请求体（关开屏预下载等）",
+    url: "^https?://(?:i|t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 524288,
+    timeoutMs: 10000,
+    async handle(request, pipe) {
+      return exchange(pipe, request, null, "bytes");
+    },
+  },
+  txBinaryResponseI: {
     type: "response",
-    host: "*",
+    host: "i.video.qq.com",
+    desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
+    url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 10000,
+    async handle(request, response, pipe) {
+      return exchange(pipe, request, response, "bytes");
+    },
+  },
+  txBinaryResponsePb: {
+    type: "response",
+    host: "pbaccess.video.qq.com",
+    desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
+    url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 10000,
+    async handle(request, response, pipe) {
+      return exchange(pipe, request, response, "bytes");
+    },
+  },
+  txBinaryResponseTpb: {
+    type: "response",
+    host: "tpbaccess.video.qq.com",
+    desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
+    url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 10000,
+    async handle(request, response, pipe) {
+      return exchange(pipe, request, response, "bytes");
+    },
+  },
+  txBinaryResponseIacc: {
+    type: "response",
+    host: "iacc.qq.com",
+    desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
+    url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
+    body: "buffered",
+    maxSize: 2097152,
+    timeoutMs: 10000,
+    async handle(request, response, pipe) {
+      return exchange(pipe, request, response, "bytes");
+    },
+  },
+  txBinaryResponseConfig: {
+    type: "response",
+    host: "config.ab.qq.com",
     desc: "TxVideo-Binary-Resp：清洗 i/pbaccess/iacc/config.ab 二进制响应里的广告与底栏",
     url: "^https?://(?:i\\.video\\.qq\\.com/|(?:t?pbaccess)\\.video\\.qq\\.com/(?:$|trpc\\.[^?]*)|iacc\\.qq\\.com/|config\\.ab\\.qq\\.com/tab/(?:GetTabRemoteConfig|GetTabToggle))(?:\\?.*)?$",
     body: "buffered",

@@ -17,12 +17,12 @@ export const meta = {
   api: 1,
   id: "me.idodo777.talkntone",
   name: "TalknTone",
-  desc: "Talkatone分流去广告 0.7",
+  desc: "Talkatone分流去广告 0.9",
   author: "eslco / LOWERTOP",
-  version: "0.7",
+  version: "0.9",
   homepage: "https://github.com/idodo777/Me/tree/main/talkatone",
   system: ["ios"],
-  permissions: ["mitm"],
+  permissions: ["rules", "mitm"],
   mitm: [
     "alt-r.my.com",
     "imgx.jampp.com",
@@ -93,9 +93,9 @@ export const layer = {
 };
 
 export const handlers = {
-  rejectImg: {
+  rejectImgMobilefuse: {
     type: "request",
-    host: "*",
+    host: "*.mobilefuse.com",
     url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
     body: "none",
     timeoutMs: 5000,
@@ -103,9 +103,169 @@ export const handlers = {
       return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
     },
   },
-  reject200: {
+  rejectImgInnerActive: {
     type: "request",
-    host: "*",
+    host: "*.inner-active.mobi",
+    url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
+    },
+  },
+  rejectImgAdsmoloco: {
+    type: "request",
+    host: "*.adsmoloco.com",
+    url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
+    },
+  },
+  rejectImgImpression: {
+    type: "request",
+    host: "impression.link",
+    url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
+    },
+  },
+  rejectImgLiftoff: {
+    type: "request",
+    host: "*.liftoff.io",
+    url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
+    },
+  },
+  rejectImgJampp: {
+    type: "request",
+    host: "imgx.jampp.com",
+    url: "^https?://(?:([^/]+\\.)*cdn\\.mobilefuse\\.com/|([^/]+\\.)*cdn2\\.inner-active\\.mobi/|([^/]+\\.)*cdn-f\\.adsmoloco\\.com/|([^/]+\\.)*impression\\.link/|([^/]+\\.)*impression-asia\\.liftoff\\.io/|([^/]+\\.)*wv\\.inner-active\\.mobi/|imgx\\.jampp\\.com/imgsrv/tn)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(TINY_GIF, { status: 200, headers: { "Content-Type": "image/gif" } });
+    },
+  },
+  reject200Pubmatic: {
+    type: "request",
+    host: "ads.pubmatic.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Amazon: {
+    type: "request",
+    host: "*.amazon-adsystem.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Analytics: {
+    type: "request",
+    host: "app-analytics-services.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Appier: {
+    type: "request",
+    host: "*.appier.net",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Appiersig: {
+    type: "request",
+    host: "*.appiersig.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Inmobi: {
+    type: "request",
+    host: "*.inmobi.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Criteo: {
+    type: "request",
+    host: "*.criteo.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Smaato: {
+    type: "request",
+    host: "*.smaato.net",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200InnerActive: {
+    type: "request",
+    host: "*.inner-active.mobi",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Tappx: {
+    type: "request",
+    host: "*.tappx.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Mobilefuse: {
+    type: "request",
+    host: "*.mobilefuse.com",
+    url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
+    body: "none",
+    timeoutMs: 5000,
+    handle(request, pipe) {
+      return new Response(null, { status: 200 });
+    },
+  },
+  reject200Adjust: {
+    type: "request",
+    host: "view.adjust.com",
     url: "^https?://(?:([^/]+\\.)*ads\\.pubmatic\\.com/|([^/]+\\.)*amazon-adsystem\\.com/|([^/]+\\.)*app-analytics-services\\.com/|([^/]+\\.)*appier\\.net/|([^/]+\\.)*appiersig\\.com/|([^/]+\\.)*ads\\.inmobi\\.com/|([^/]+\\.)*bidder\\.criteo\\.com/|([^/]+\\.)*config\\.inmobi\\.com/|([^/]+\\.)*cr\\.adsappier\\.com/|([^/]+\\.)*ets-ap-southeast-1\\.track\\.smaato\\.net/|([^/]+\\.)*exchange-b-events\\.inner-active\\.mobi/|([^/]+\\.)*ins\\.track\\.tappx\\.com/|([^/]+\\.)*mfx\\.mobilefuse\\.com/|([^/]+\\.)*sdk-dnt\\.ad\\.smaato\\.net/|([^/]+\\.)*sdk-files\\.smaato\\.net/|([^/]+\\.)*sdk-hb-cfg\\.smaato\\.net/|([^/]+\\.)*ssp\\.api\\.tappx\\.com/|([^/]+\\.)*tappx\\.com/|([^/]+\\.)*view\\.adjust\\.com/)",
     body: "none",
     timeoutMs: 5000,

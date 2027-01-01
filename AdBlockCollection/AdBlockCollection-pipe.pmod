@@ -7,8 +7,8 @@ export const meta = {
   api: 1,
   id: "me.idodo777.ad-block-collection",
   name: "去广告合集",
-  desc: "拦截邮储/浦大喜奔开屏广告 0.6",
-  version: "0.6",
+  desc: "拦截邮储/浦大喜奔开屏广告 0.7",
+  version: "0.7",
   homepage: "https://github.com/idodo777/Me/tree/main/AdBlockCollection",
   system: ["ios"],
   permissions: ["mitm"],
@@ -113,9 +113,34 @@ export const handlers = {
   // 开屏广告
   // 主机名 image.spdbccc.com.cn, images.spdbccc.com.cn
   // 仅拦截实际分辨率为 1125 x 1931 的图片,非苹果17手机自行修改分辨率,否则不生效.
-  spdbSplash: {
+  spdbSplashImage: {
     type: "response",
-    host: "*.spdbccc.com.cn",
+    host: "image.spdbccc.com.cn",
+    url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
+    body: "buffered",
+    maxSize: 8388608,
+    timeoutMs: 20000,
+    async handle(request, response, pipe) {
+      try {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const info = getPNGSize(bytes) || getGIFSize(bytes) || getJPEGSize(bytes);
+        if (!info) return;
+        if (info.width === TARGET_WIDTH && info.height === TARGET_HEIGHT) {
+          pipe?.log?.info?.(
+            "[SPDB] 命中开屏广告 " + info.type + " " +
+            info.width + "x" + info.height + "，已拦截"
+          );
+          return new Response(null, { status: 204 });
+        }
+      } catch (error) {
+        // 出错默认放行
+        return;
+      }
+    },
+  },
+  spdbSplashImages: {
+    type: "response",
+    host: "images.spdbccc.com.cn",
     url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
     body: "buffered",
     maxSize: 8388608,
