@@ -8,10 +8,12 @@
 // sgmodule 无 #!arguments，故无 settings；自定义在闲鱼「我的 → 去广告设置」，配置存 pipe.storage。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.xianyu-pure",
   name: "Hey闲鱼！",
-  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.2",
+  desc: "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 0.3",
   author: "Hey-sayiwanna",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["routing", "mitm"],
   mitm: ["acs.m.goofish.com", "g-acs.m.goofish.com", "h5.m.goofish.com"],

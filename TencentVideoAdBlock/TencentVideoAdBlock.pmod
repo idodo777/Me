@@ -12,10 +12,12 @@
 //   auto-quic-block 靠 Pipe 对解密主机默认阻断 QUIC + 规则里显式 QUIC 拦截。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.tencent-video",
   name: "Hey腾讯视频！",
-  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.2",
+  desc: "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。 0.3",
   author: "Hey-sayiwanna",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],

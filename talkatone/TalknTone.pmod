@@ -14,10 +14,12 @@ const TINY_GIF = new Uint8Array([
 ]);
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.talkntone",
   name: "TalknTone",
-  desc: "Talkatone分流去广告 0.3",
+  desc: "Talkatone分流去广告 0.4",
   author: "eslco / LOWERTOP",
-  version: "0.3",
+  version: "0.4",
   homepage: "https://github.com/idodo777/Me/tree/main/talkatone",
   system: ["ios"],
   permissions: ["routing", "mitm"],

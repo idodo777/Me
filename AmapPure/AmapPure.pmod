@@ -7,10 +7,12 @@
 // [Map Local] 5 条改 request handler 返回本地 Response（手册笔记未给 layer.http.map_local 条目字段，handler 等价且字段确定）。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.amap-pure",
   name: "Hey高德地图！",
-  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.2",
+  desc: "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 0.3",
   author: "Hey-sayiwanna",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],

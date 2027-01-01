@@ -5,9 +5,11 @@
 // 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/JDPure.sgmodule
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.jd-pure",
   name: "Hey京东！",
-  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 0.2",
-  version: "0.2",
+  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 0.3",
+  version: "0.3",
   author: "Hey-sayiwanna",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["routing", "mitm", "network"],

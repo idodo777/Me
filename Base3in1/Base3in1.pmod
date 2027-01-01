@@ -9,10 +9,12 @@
 // 脚本主动 fetch 的任意订阅/转换目标主机受 meta.connects 限制，名单外会被 Pipe 拒绝。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.base3in1",
   name: "基础依赖 3in1",
-  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.3",
+  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.4",
   author: "ChavyLeung · sub-store-org · Script-Hub-Org",
-  version: "0.3",
+  version: "0.4",
   homepage: "https://github.com/idodo777/Me/tree/main/Base3in1",
   system: ["ios"],
   permissions: ["mitm", "network", "system"],

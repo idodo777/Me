@@ -10,10 +10,12 @@
 // [Script] 上游 JS 原文内嵌、Surge 全局由垫片提供，[MITM] 进 meta.mitm。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.pdd-pure",
   name: "Hey拼多多！",
-  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.2",
+  desc: "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 0.3",
   author: "Hey-sayiwanna",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   system: ["ios"],
   permissions: ["routing", "mitm"],

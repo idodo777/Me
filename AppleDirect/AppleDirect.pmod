@@ -5,11 +5,13 @@
 // 来源：https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/AppleDirect.sgmodule
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.apple-direct",
   name: "Hey苹果直连！",
-  desc: "v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。 0.2",
+  desc: "v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。 0.3",
   author: "Hey-sayiwanna",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
-  version: "0.2",
+  version: "0.3",
   permissions: ["routing"],
   mitm: [],
   connects: [],

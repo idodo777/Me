@@ -4,9 +4,11 @@
 // 按 Pipe 新规范（具名导出 meta + handlers）重做，功能与 Surge 版一致。
 
 export const meta = {
+  api: 1,
+  id: "me.idodo777.ad-block-collection",
   name: "去广告合集",
-  desc: "拦截邮储/浦大喜奔开屏广告 0.3",
-  version: "0.3",
+  desc: "拦截邮储/浦大喜奔开屏广告 0.4",
+  version: "0.4",
   homepage: "https://github.com/idodo777/Me/tree/main/AdBlockCollection",
   system: ["ios"],
   permissions: ["mitm"],
