@@ -3,22 +3,24 @@
 // 上游更新时间: 2026-12-15
 // 拦截数量: 2（api.m.jd.com、mars.jd.com）；脚本数量: 1（handler 2 个:我的页校验抓取+mars抓取）
 // 来源: 无（用户直接发的文件，无上游链接）
-// 无抓取开关，默认抓取；只在点「我的」校验登录态后抓，通知给完整凭证。凭证不进仓库。
+// 无抓取开关，默认抓取；只在点「我的」校验登录态后抓，完整凭证在模块面板看。凭证不进仓库。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.jd-ck",
   name: "获取京东CK",
-  desc: "获取京东CK，抓 JD_COOKIE 与 JD_WSCK，默认抓取，通知给完整凭证。0.22",
+  desc: "获取京东CK，抓 JD_COOKIE 与 JD_WSCK，默认抓取，面板给完整凭证。0.24",
   author: "用户提供，未署名",
-  version: "0.22",
+  version: "0.24",
   system: ["ios"],
-  permissions: ["mitm"],
+  permissions: ["mitm", "notify"],
   mitm: ["api.m.jd.com", "mars.jd.com"],
 };
 
 export const layer = {
   decrypt: ["api.m.jd.com", "mars.jd.com"],
+  // 通知需 notify 权限（真机实证，非手册写的 system）；通知给完整凭证，面板也可看/复制。
+  panels: [{ name: "jdCkStatus", title: "京东CK", content: "点开看已抓凭证", script: "jdCkStatus", refresh: "10m" }],
 };
 
 const cookieOf = (headers) => {
@@ -52,9 +54,8 @@ const appendAccount = (pipe, varName, keyName, entry, title, desc) => {
   const now = Date.now();
   if (now - Number(pipe.storage.get(tsKey) || 0) < 15000) return;
   pipe.storage.set(tsKey, String(now));
-  try {
-    pipe.notify({ title, subtitle: "✅ " + title + " 获取成功", body: desc + "\n点开通知长按复制整段发给豆豆同步青龙" });
-  } catch (e) {}
+  try { pipe.notify({ title: title + " 获取成功", body: desc }); } catch (e) {}
+  try { pipe.log?.info?.(title + " 获取成功，凭证已存，点模块面板复制"); } catch (e) {}
 };
 
 const capture = (pipe, cookie, pin) => {
@@ -76,6 +77,14 @@ const capture = (pipe, cookie, pin) => {
 };
 
 export const handlers = {
+  jdCkStatus: {
+    type: "run",
+    handle(_input, pipe) {
+      const wsck = pipe.storage.get("JD_WSCK") || "未抓到";
+      const cookie = pipe.storage.get("JD_COOKIE") || "未抓到";
+      return pipe.panel.info("京东CK", "JD_WSCK:\n" + wsck + "\n\nJD_COOKIE:\n" + cookie + "\n\n复制整段发给豆豆同步青龙");
+    },
+  },
   jdMyPage: {
     type: "response",
     host: "api.m.jd.com",

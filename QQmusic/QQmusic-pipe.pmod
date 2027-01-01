@@ -3,23 +3,25 @@
 // 上游更新时间: 2026-12-11
 // 拦截数量: 1（u6.y.qq.com）；脚本数量: 1（handler 1 个:抓取）
 // 来源: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js
-// 无抓取开关，默认抓取；通知给完整凭证，手动发给豆豆同步青龙。凭证不进仓库。
+// 无抓取开关，默认抓取；完整凭证在模块面板看，手动发给豆豆同步青龙。凭证不进仓库。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.qqmusic-ck",
   name: "获取QQ音乐CK",
-  desc: "获取QQ音乐CK，默认抓取，通知给完整凭证。0.20",
+  desc: "获取QQ音乐CK，默认抓取，面板给完整凭证。0.22",
   author: "MaYIHEI",
-  version: "0.20",
+  version: "0.22",
   homepage: "https://github.com/MaYIHEI/paperclip",
   system: ["ios"],
-  permissions: ["mitm"],
+  permissions: ["mitm", "notify"],
   mitm: ["u6.y.qq.com"],
 };
 
 export const layer = {
   decrypt: ["u6.y.qq.com"],
+  // 通知需 notify 权限（真机实证，非手册写的 system）；通知给完整凭证，面板也可看/复制。
+  panels: [{ name: "qqCkStatus", title: "QQ音乐CK", content: "点开看已抓凭证", script: "qqCkStatus", refresh: "10m" }],
 };
 
 const cookieOf = (headers) => {
@@ -35,6 +37,15 @@ const cookieOf = (headers) => {
 };
 
 export const handlers = {
+  qqCkStatus: {
+    type: "run",
+    handle(_input, pipe) {
+      let snap = null;
+      try { snap = JSON.parse(pipe.storage.get("qqmusic_ck_snap") || "null"); } catch (e) {}
+      if (!snap) return pipe.panel.info("QQ音乐CK", "未抓到，打开QQ音乐触发签到接口后回来看");
+      return pipe.panel.info("QQ音乐CK", "uin: " + snap.uin + "\nauthst: " + snap.authst + "\nrefresh_key: " + (snap.refresh_key || "") + "\nlogin_type: " + snap.login_type + "\n\n复制整段发给豆豆同步青龙");
+    },
+  },
   qqCapture: {
     type: "request",
     host: "u6.y.qq.com",
@@ -61,13 +72,8 @@ export const handlers = {
         const now = Date.now();
         if (now - Number(pipe.storage.get(tsKey) || 0) >= 15000) {
           pipe.storage.set(tsKey, String(now));
-          try {
-            pipe.notify({
-              title: "获取QQ音乐CK",
-              subtitle: "✅ QQ音乐 Cookie 获取成功",
-              body: "uin: " + uin + "\nauthst: " + authst + "\nrefresh_key: " + saved.refresh_key + "\nlogin_type: " + loginType + "\n点开通知长按复制整段发给豆豆同步青龙",
-            });
-          } catch (e) {}
+          try { pipe.notify({ title: "QQ音乐 Cookie 获取成功", body: "uin: " + uin + "\nauthst: " + authst + "\nrefresh_key: " + saved.refresh_key + "\nlogin_type: " + loginType }); } catch (e) {}
+          try { pipe.log?.info?.("QQ音乐 Cookie 获取成功，凭证已存，点模块面板复制"); } catch (e) {}
         }
       } catch (e) {}
       return undefined;
