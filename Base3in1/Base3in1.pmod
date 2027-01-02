@@ -9,19 +9,23 @@
 // 脚本主动 fetch 的任意订阅/转换目标主机受 meta.connects 限制，名单外会被 Pipe 拒绝。
 
 // 2027-01-01 Pipe 格式检查: boxjs handler host "*" 拆 boxjs.com/.net 及子域四件。
+// 2027-01-02 0.9: boxjs.net 打不开(连接被关)多路修: connects 补 cdn.jsdelivr.net(BoxJS 页面源码来源,
+//   名单外 fetch 被拒只回 "BoxJs" 白字); boxjs 四 handler url 收窄字面域名(pattern host 正则查 mitm);
+//   读体 clone().text() 改 text() 兜底; fetch 优先 pipe.fetch、二进制 arrayBuffer 兜底;
+//   通知 try/catch; handler 抛错回 502 诊断文本不再关连接。3.4MB 内存爆仍未解, 未真机验。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.base3in1",
   name: "基础依赖 3in1",
-  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.8",
+  desc: "BoxJS、Sub-Store、Script Hub 基础依赖三合一。0.9",
   author: "ChavyLeung · sub-store-org · Script-Hub-Org",
-  version: "0.8",
+  version: "0.9",
   homepage: "https://github.com/idodo777/Me/tree/main/Base3in1",
   system: ["ios"],
   permissions: ["mitm", "network", "notify", "device-info"],
   mitm: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net"],
-  connects: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net", "raw.githubusercontent.com", "*.githubusercontent.com", "github.com", "gist.github.com"],
+  connects: ["script.hub", "*.script.hub", "sub.store", "boxjs.com", "boxjs.net", "*.boxjs.com", "*.boxjs.net", "raw.githubusercontent.com", "*.githubusercontent.com", "github.com", "gist.github.com", "cdn.jsdelivr.net"],
   settings: [
     { key: "notify", type: "select", title: "Script Hub 通知", desc: "Script Hub 转换完成后的通知方式", options: ["开启通知", "关闭通知", "跟随链接"], default: "开启通知" },
   ],
@@ -58,13 +62,14 @@ const surgeRun = (script, pipe, given) =>
       let answer;
       try {
         const { url, headers, body, policy, timeout = 30, ...rest } = typeof asked === "string" ? { url: asked } : asked;
-        const reply = await fetch(url, {
+        const doFetch = typeof pipe.fetch === "function" ? pipe.fetch.bind(pipe) : fetch;
+        const reply = await doFetch(url, {
           method, headers, policy,
           body: body && body.constructor === Object ? JSON.stringify(body) : body,
           redirect: rest["auto-redirect"] === false ? "manual" : "follow",
           signal: AbortSignal.timeout(timeout * 1000),
         });
-        const data = rest["binary-mode"] ? await reply.bytes() : await reply.text();
+        const data = rest["binary-mode"] ? new Uint8Array(await (reply.arrayBuffer ? reply.arrayBuffer() : reply.bytes())) : await reply.text();
         answer = [null, { status: reply.status, statusCode: reply.status, headers: plain(reply.headers) }, data];
       } catch (error) {
         answer = [String(error), {}, null];
@@ -95,11 +100,13 @@ const surgeRun = (script, pipe, given) =>
         removeValueForKey: (key) => pipe.storage.delete(key),
       },
       $notification: {
-        post: (title, subtitle, body, more) =>
-          pipe.notify({ title: title == null ? "" : String(title), subtitle: subtitle ? String(subtitle) : undefined, body: body == null ? "" : String(body), url: more && more.url, copy: more && more.text }),
+        post: (title, subtitle, body, more) => {
+          try { pipe.notify({ title: title == null ? "" : String(title), subtitle: subtitle ? String(subtitle) : undefined, body: body == null ? "" : String(body), url: more && more.url, copy: more && more.text }); } catch (e) { try { pipe.log("base3in1 notify failed: " + e); } catch (_) {} }
+        },
       },
-      $notify: (title, subtitle, body, more) =>
-        pipe.notify({ title: title == null ? "" : String(title), subtitle: subtitle ? String(subtitle) : undefined, body: body == null ? "" : String(body), url: more && (more["open-url"] || more.url), copy: more && (more["update-pasteboard"] || more.text) }),
+      $notify: (title, subtitle, body, more) => {
+        try { pipe.notify({ title: title == null ? "" : String(title), subtitle: subtitle ? String(subtitle) : undefined, body: body == null ? "" : String(body), url: more && (more["open-url"] || more.url), copy: more && (more["update-pasteboard"] || more.text) }); } catch (e) { try { pipe.log("base3in1 notify failed: " + e); } catch (_) {} }
+      },
       $httpClient: Object.fromEntries(
         ["get", "post", "put", "delete", "head", "options", "patch"].map((name) => [name, call(name.toUpperCase())]),
       ),
@@ -111,7 +118,8 @@ const surgeRun = (script, pipe, given) =>
   });
 
 const exchange = async (script, pipe, request, { readBody = false, argument } = {}) => {
-  const body = readBody ? await request.clone().text() : undefined;
+  try {
+  const body = readBody ? await request.text() : undefined;
   const $request = { url: request.url, method: request.method, headers: plain(request.headers), body };
   const result = await surgeRun(script, pipe, { $request, $argument: argument });
   if (!result || result.abort) return Response.error();
@@ -127,6 +135,10 @@ const exchange = async (script, pipe, request, { readBody = false, argument } = 
     return changed;
   }
   return undefined;
+  } catch (error) {
+    try { pipe.log("base3in1 handler failed " + request.url + ": " + (error && error.stack || error)); } catch (_) {}
+    return new Response("基础依赖 3in1 handler 出错: " + String(error && error.message || error) + "\n" + request.url, { status: 502, headers: { "Content-Type": "text/plain;charset=UTF-8" } });
+  }
 };
 
 export const layer = {
@@ -179,28 +191,28 @@ export const handlers = {
   boxjsCom: {
     type: "request",
     host: "boxjs.com",
-    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    url: "^https?://boxjs\\.com(/|$|\\?)",
     body: "buffered", maxSize: 8388608, timeoutMs: 120000,
     handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
   },
   boxjsNet: {
     type: "request",
     host: "boxjs.net",
-    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    url: "^https?://boxjs\\.net(/|$|\\?)",
     body: "buffered", maxSize: 8388608, timeoutMs: 120000,
     handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
   },
   boxjsSubCom: {
     type: "request",
     host: "*.boxjs.com",
-    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    url: "^https?://[^/]+\\.boxjs\\.com(/|$|\\?)",
     body: "buffered", maxSize: 8388608, timeoutMs: 120000,
     handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
   },
   boxjsSubNet: {
     type: "request",
     host: "*.boxjs.net",
-    url: "^https?://(.+\\.)?boxjs\\.(com|net)",
+    url: "^https?://[^/]+\\.boxjs\\.net(/|$|\\?)",
     body: "buffered", maxSize: 8388608, timeoutMs: 120000,
     handle: (request, pipe) => exchange(boxjsScript, pipe, request, { readBody: true }),
   },
