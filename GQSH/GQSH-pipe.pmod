@@ -1,18 +1,18 @@
 // 锅圈食汇签到（Pipe .pmod 版）
 // 上游作者: ZenmoFeiShi
 // 上游更新时间: 2026-12-17
-// 拦截数量: 1（apigw.zzgqsh.com）；脚本数量: 1（handler 2 个:抓取+定时）
+// 拦截数量: 1（apigw.zzgqsh.com）；脚本数量: 1（handler 3 个:抓取+定时+状态）
 // 来源: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js
-// 每天按设置时间签到与积分任务（默认08:20）。上游脚本原文内嵌，QX 全局由垫片提供。
+// 每天08:20签到与积分任务（也可手动点运行）。上游脚本原文内嵌，QX 全局由垫片提供。
 // 2027-01-01 按 Pipe 新手册重写: 具名导出 meta/handlers，handler url 为正则。
 
 export const meta = {
   api: 1,
   id: "me.idodo777.gqsh",
   name: "锅圈食汇签到",
-  desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。1.6",
+  desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；每天08:20签到，可手动运行。1.7",
   author: "ZenmoFeiShi",
-  version: "1.6",
+  version: "1.7",
   homepage: "https://github.com/ZenmoFeiShi/Qx",
   system: ["ios"],
   permissions: ["mitm", "network", "notify"],
@@ -20,7 +20,6 @@ export const meta = {
   connects: ["apigw.zzgqsh.com"],
   settings: [
     { key: "captureCK", type: "switch", title: "抓取CK", desc: "打开锅圈App时抓登录凭证。抓到后可关掉，定时签到不受影响。", default: true },
-    { key: "runTime", type: "text", title: "运行时间", desc: "每天签到时间，格式 时:分，如 08:20。填错按08:20。错过后2小时内引擎醒来会补跑。", default: "08:20", placeholder: "08:20", pattern: "^\\d{1,2}:\\d{2}$" },
   ],
 };
 
@@ -30,12 +29,7 @@ export const layer = {
   panels: [{ name: "gqStatus", title: "锅圈签到", content: "点开看抓CK状态", script: "gqStatus", refresh: "10m" }],
 };
 
-const parseRunTime = (value) => {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(value || "").trim());
-  const h = m && +m[1] < 24 ? +m[1] : 8;
-  const min = m && +m[2] < 60 ? +m[2] : 20;
-  return h * 60 + min;
-};
+const beijingNow = () => new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace("T", " ");
 
 export const handlers = {
   gqCapture: {
@@ -43,57 +37,65 @@ export const handlers = {
     host: "apigw.zzgqsh.com",
     // 上游只挂 signInList|taskGroup 两个接口（小程序会员/任务页才调）；
     // App 里不进那两页就永远不触发。抓 CK 只需 token 头，放宽到 /mapp/req/ 全部，
-    // handler 内先验 token + 60 秒去重，没 token/重复的直接放行不跑脚本。
+    // handler 内先验 token + 60 秒去重，没 token/重复的直接放行。
     url: "^https://apigw\\.zzgqsh\\.com/mapp/req/",
     body: "none",
     maxSize: 8388608,
     timeoutMs: 60000,
     handle(request, pipe) {
-      // 上游 QX 原版是 script-request-header：只读头、不碰 body，return undefined 原样放行。
-      // captureCK 默认开：settings 默认值没落盘时是 undefined，不能当关。
-      if (pipe.settings && pipe.settings.captureCK === false) return undefined;
       try {
-        const token = headerOf(request.headers, "token");
-        if (!token) {
-          pipe.log?.info?.("锅圈抓CK: 命中 " + request.url + " 但无 token 头");
-          return undefined;
-        }
+        // captureCK 默认开：settings 默认值没落盘时是 undefined，不能当关。
+        if (pipe.settings && pipe.settings.captureCK === false) return undefined;
+        // 抓取改垫片层直接存凭证，不再跑上游脚本：上游靠 $request 全局，
+        // 与签到并发时会互相覆盖，报 cannot read property 'url' of undefined（同腾讯视频手法）。
+        const headers = request && request.headers;
+        const token = headerOf(headers, "token");
+        if (!token) return undefined;
         let h = 0;
         for (let i = 0; i < token.length; i++) h = ((h << 5) - h + token.charCodeAt(i)) | 0;
         const seenKey = "gqsh_ck_seen_" + (h >>> 0);
         const now = Date.now();
         if (now - Number(pipe.storage.get(seenKey) || 0) < 60000) return undefined;
         pipe.storage.set(seenKey, String(now));
-        pipe.log?.info?.("锅圈抓CK: 命中 " + request.url + "，token 头存在，开始保存");
-        pipe.storage.set("gqsh_last_hit", new Date().toISOString() + " " + request.url);
-        // 脚本通知走 pipe.notify（需 notify 权限，已声明）；保存先于通知。
-        const job = qxRun(gqScript, pipe, request).then(() => {
-          pipe.storage.set("gqsh_last_saved", new Date().toISOString());
-          pipe.log?.info?.("锅圈抓CK: 脚本跑完，凭证已存 storage");
-        }).catch((e) => {
-          pipe.log?.info?.("锅圈抓CK失败: " + (e && e.message || e));
-          if (pipe.storage.get("gqsh_ck_v1")) pipe.storage.set("gqsh_last_saved", new Date().toISOString());
-        });
-        // handler 返回后靠 waitUntil 保活，避免上下文回收把通知/存储吞掉。
-        try { pipe.waitUntil(job); } catch (e) {}
+        const oldRaw = pipe.storage.get("gqsh_ck_v1") || "";
+        let old = null;
+        try { old = JSON.parse(oldRaw); } catch (e) {}
+        const auth = {
+          token: token,
+          ua: headerOf(headers, "user-agent"),
+          referer: headerOf(headers, "referer"),
+          appVersion: headerOf(headers, "appversion") || "4.3.6",
+          platform: headerOf(headers, "platform") || "1",
+          terminal: headerOf(headers, "terminal") || "2",
+          channel: headerOf(headers, "channel") || "",
+          updatedAt: now,
+        };
+        const raw = JSON.stringify(auth);
+        const changed = !old || old.token !== token;
+        // 保存先于通知；通知抛错不连带保存（notify 权限已声明，仍 try/catch）。
+        if (raw !== oldRaw) pipe.storage.set("gqsh_ck_v1", raw);
+        pipe.storage.set("gqsh_last_hit", beijingNow() + " 北京时间");
+        pipe.storage.set("gqsh_last_saved", beijingNow() + " 北京时间");
+        const lastNotice = Number(pipe.storage.get("gqsh_ck_notice_at") || 0);
+        if (changed || now - lastNotice > 60000) {
+          try { pipe.notify({ title: "锅圈积分", subtitle: changed ? "登录凭证已保存" : "登录凭证已确认", body: "CK 已保存，可手动运行或等待每日自动任务" }); } catch (e) {}
+          pipe.storage.set("gqsh_ck_notice_at", String(now));
+        }
+        try { pipe.log?.info?.("锅圈抓CK成功 北京时间 " + beijingNow()); } catch (e) {}
       } catch (e) {
-        pipe.log?.info?.("锅圈抓CK失败: " + (e && e.message || e));
+        try { pipe.log?.info?.("锅圈抓CK失败: " + String(e && e.message || e)); } catch (e2) {}
       }
       return undefined;
     },
   },
   gqCron: {
     type: "cron",
-    cron: "* * * * *",
+    // 固定08:20无条件跑：旧版每分钟触发+时间窗守卫，手动点运行也被守卫挡掉
+    // （11:44点运行，窗口08:20-10:20外直接 return，看起来无法手动运行）。
+    cron: "20 8 * * *",
     timeoutMs: 120000,
     async handle(_info, pipe) {
-      const now = new Date();
-      const target = parseRunTime(pipe.settings.runTime);
-      const cur = now.getHours() * 60 + now.getMinutes();
-      if (cur < target || cur >= target + 120) return;
-      const day = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
-      if (pipe.storage.get("gqsh_cron_day") === day) return;
-      pipe.storage.set("gqsh_cron_day", day);
+      try { pipe.log?.info?.("锅圈签到开始 北京时间 " + beijingNow()); } catch (e) {}
       await qxRun(gqScript, pipe, null);
     },
   },
@@ -103,7 +105,9 @@ export const handlers = {
       const hit = pipe.storage.get("gqsh_last_hit") || "未命中";
       const saved = pipe.storage.get("gqsh_last_saved") || "未保存";
       const hasCK = !!pipe.storage.get("gqsh_ck_v1");
-      return pipe.panel.info("锅圈签到", "凭证: " + (hasCK ? "已保存" : "未保存") + "\n最近命中: " + hit + "\n最近保存: " + saved);
+      let report = "";
+      try { report = JSON.parse(pipe.storage.get("gqsh_last_run") || "null")?.report || ""; } catch (e) {}
+      return pipe.panel.info("锅圈签到", "凭证: " + (hasCK ? "已保存" : "未保存") + "\n最近命中: " + hit + "\n最近保存: " + saved + (report ? "\n最近签到:\n" + report : ""));
     },
   },
 };
@@ -138,12 +142,22 @@ const plain = (headers) => {
   });
 };
 // Quantumult X 全局垫片: $request/$prefs/$notify/$task.fetch/$done, 上游脚本原文运行
-const qxRun = (script, pipe, request) =>
+// 串行队列：签到与抓取不再并发覆盖 $request 全局（同腾讯视频手法）。
+let qxQueue = Promise.resolve();
+const qxRun = (script, pipe, request) => {
+  const run = () => qxRunOnce(script, pipe, request);
+  const job = qxQueue.then(run, run);
+  qxQueue = job.catch(() => {});
+  return job;
+};
+const qxRunOnce = (script, pipe, request) =>
   new Promise((resolve, reject) => {
     Object.assign(globalThis, {
-      $request: request
-        ? { url: request.url, method: request.method, headers: plain(request.headers) }
-        : undefined,
+      // 签到时 $request 给无 url 占位：上游 gqMain 靠 $request.url 分流抓取/签到，
+      // 有 url 会误走抓取；undefined 又会在并发覆盖时抛 url undefined。
+      $request: request && request.url
+        ? { url: String(request.url), method: request.method || "GET", headers: plain(request.headers) }
+        : { method: "GET", headers: {} },
       $response: undefined,
       $environment: undefined,
       $loon: undefined,
@@ -165,13 +179,18 @@ const qxRun = (script, pipe, request) =>
       $task: {
         fetch: async (opts) => {
           const o = typeof opts === "string" ? { url: opts } : opts;
-          const r = await fetch(o.url, {
+          const doFetch = typeof pipe.fetch === "function" ? pipe.fetch.bind(pipe) : fetch;
+          const call = (policy) => doFetch(o.url, {
             method: o.method || "GET",
             headers: o.headers,
             body: o.body,
             redirect: o.opts?.redirection === false ? "manual" : "follow",
+            policy,
             signal: AbortSignal.timeout(30000),
           });
+          // 签到请求直连优先（手机国内IP），失败回退默认路由（同腾讯视频手法）。
+          let r;
+          try { r = await call("DIRECT"); } catch (e) { r = await call(undefined); }
           return { statusCode: r.status, status: r.status, headers: plain(r.headers), body: await r.text() };
         },
       },
