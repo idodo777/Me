@@ -108,81 +108,35 @@ export const layer = {
   http: {
     header_rewrite: [
       // 剥离京东 16.2+ 原生网关响应加密协商头（含 api-ai.jd.com，防止服务端返回密文导致 JSON 净化失效，触发客户端自动回退标准明文）
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "j-e-c" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "j-e-c" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "j-e-c" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "j-e-c" },
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "J-E-C" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "J-E-C" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "J-E-C" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "J-E-C" },
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "j-e-h" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "j-e-h" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "j-e-h" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "j-e-h" },
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "J-E-H" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "J-E-H" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "J-E-H" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "J-E-H" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "j-e-c" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "J-E-C" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "j-e-h" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "J-E-H" },
       // v13：不让服务器用字典压缩（content-encoding: dcb，商品详情已经在用）回包，Surge 解不开，脚本就处理不了
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "available-dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "available-dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "available-dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "available-dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/", action: "del", name: "Available-Dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/", action: "del", name: "Available-Dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/", action: "del", name: "Available-Dictionary" },
-      { phase: "request", pattern: "^https?:\\/\\/color\\.jddj\\.com\\/", action: "del", name: "Available-Dictionary" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "available-dictionary" },
+      { phase: "request", pattern: "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/", action: "del", name: "Available-Dictionary" },
     ],
     map_local: [
       // v14：商品曝光上报（sh.jd.com/j/…，每分钟二十来次）和广告点击计数（ccc-x.jd.com/dsp/）本地回成功，不连网
       { pattern: "^https?:\\/\\/sh\\.jd\\.com\\/j\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"state\":\"1\"}" },
       { pattern: "^https?:\\/\\/ccc-x\\.jd\\.com\\/dsp\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"state\":\"1\"}" },
       // 京东后台高频监控日志与链路追踪上报本地 0ms 秒回合法 JSON，省电防重试
-      { pattern: "^https?:\\/\\/mars\\.jd\\.com\\/log\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/uranus\\.jd\\.com\\/log\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/saturn\\.jd\\.com\\/log\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/perf\\.m\\.jd\\.com\\/app_monitor\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/perf-lite\\.m\\.jd\\.com\\/app_monitor\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/ex\\.m\\.jd\\.com\\/exception_monitor\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/cactus\\.jd\\.com\\/behavior_report", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/h5speed\\.m\\.jd\\.com\\/(?:v\\d+|event)\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/cltm\\.jd\\.com\\/event\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/anti-sdk-report\\.m\\.jd\\.com\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/dsap\\.jd\\.com\\/api\\/v\\d+\\/websdk\\/report", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/mllog\\.jd\\.com\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/policy\\.jd\\.com\\/m\\/log\\/", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/sgm-w\\.jd\\.com\\/h5", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/talos-transfer\\.jd\\.com\\/upload", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cfc_traces(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"result\":\"请求成功\",\"resultCode\":\"1\"}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cfc_traces(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"result\":\"请求成功\",\"resultCode\":\"1\"}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cfc_traces(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"result\":\"请求成功\",\"resultCode\":\"1\"}" },
+      { pattern: "^https?:\\/\\/(?:mars\\.jd\\.com\\/log\\/|uranus\\.jd\\.com\\/log\\/|saturn\\.jd\\.com\\/log\\/|perf(?:-lite)?\\.m\\.jd\\.com\\/app_monitor\\/|ex\\.m\\.jd\\.com\\/exception_monitor\\/|cactus\\.jd\\.com\\/behavior_report|h5speed\\.m\\.jd\\.com\\/(?:v\\d+|event)\\/|cltm\\.jd\\.com\\/event\\/|anti-sdk-report\\.m\\.jd\\.com\\/|dsap\\.jd\\.com\\/api\\/v\\d+\\/websdk\\/report|mllog\\.jd\\.com\\/|policy\\.jd\\.com\\/m\\/log\\/|sgm-w\\.jd\\.com\\/h5|talos-transfer\\.jd\\.com\\/upload)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=cfc_traces(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"result\":\"请求成功\",\"resultCode\":\"1\"}" },
       // 屏蔽刷视频「看视频赚现金」活动页、广告弹窗、引导气泡、秒送冷启动气泡与底栏视频角标
       { pattern: "^https?:\\/\\/pro\\.m\\.jd\\.com\\/mall\\/active\\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\\/", status: 200, headers: [["Content-Type", "text/html"]], body: "" },
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\\w*|bottomNavigationCorner\\w*)(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\\w*|bottomNavigationCorner\\w*)(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\\w*|bottomNavigationCorner\\w*)(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\\w*|bottomNavigationCorner\\w*)(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" },
       // v5：底栏图标上轮播的「待领取 7元」「国补」角标（cornerCarousel）与底栏冒出的「直播红包雨」气泡（getBubbleInfo）
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cornerCarousel(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cornerCarousel(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=cornerCarousel(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" },
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=getBubbleInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"result\":[]}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=getBubbleInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"result\":[]}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=getBubbleInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"result\":[]}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=cornerCarousel(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=getBubbleInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"result\":[]}" },
       // v20：订单页顶部「送您 500 元个人补贴金 · 去领取」横幅（订单列表的增长营销位）本地回空
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" },
       // v27：「我的」页资产栏顶上「新到 X 元券」横条和优惠券上的动画，由异步接口 personInfoAsync 推下来；没东西可推时京东自己回的就是这个
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=personInfoAsync(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{},\"message\":\"success\"}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=personInfoAsync(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{},\"message\":\"success\"}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=personInfoAsync(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{},\"message\":\"success\"}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=personInfoAsync(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":0,\"data\":{},\"message\":\"success\"}" },
       // 消息页图标靠左用的 1×1 透明图（这个地址京东上不存在，只在本地返回）
       { pattern: "^https?:\\/\\/storage\\.360buyimg\\.com\\/jdpure\\/blank\\.png", status: 200, headers: [["Content-Type", "image/png"]], body_base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" },
       // 屏蔽首页搜索框里轮播的推广词（v7：搜索页的 hotWords / hotSearchTerms 不再拦截，避免搜索页卡住；注意：uniformRecommend 承载 0.01 元红包半屏商详页与凑单商品流，绝不可在此处清空，改由下方脚本无损去广告卡）
-      { pattern: "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=searchBoxWord(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"data\":[],\"list\":[]}" },
-      { pattern: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=searchBoxWord(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"data\":[],\"list\":[]}" },
-      { pattern: "^https?:\\/\\/api-ai\\.jd\\.com\\/client\\.action\\?(?:.*&)?functionId=searchBoxWord(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"data\":[],\"list\":[]}" },
+      { pattern: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=searchBoxWord(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"data\":[],\"list\":[]}" },
       { pattern: "^https?:\\/\\/color\\.jddj\\.com\\/client\\.action\\?(?:.*&)?functionId=search_recommendRanking(?:&|$)", status: 200, headers: [["Content-Type", "application/json"]], body: "{\"code\":\"0\",\"result\":[]}" },
       // 屏蔽底栏「最高减15」4字动效角标与购物车右侧砸金蛋悬浮挂件
       { pattern: "^https?:\\/\\/storage\\.jd\\.com\\/appcms\\/\\d+homeLabel\\w*\\.json", status: 200, headers: [["Content-Type", "application/json"]], body: "{}" },
@@ -234,16 +188,12 @@ function runUpstream(ctx) {
       const url = typeof options === "string" ? options : options.url;
       const timeoutSec = options && typeof options.timeout === "number" ? options.timeout : 3;
       const doFetch = (ctx.pipe && typeof ctx.pipe.fetch === "function") ? ctx.pipe.fetch.bind(ctx.pipe) : fetch;
-      let called = false;
-      const once = (err, resp, data) => { if (!called) { called = true; callback(err, resp, data); } };
-      // pipe.fetch 的 timeout 未必生效：自己赛 4 秒，模板下载拖住也不能拖死京东页面
-      setTimeout(() => once(new Error("fetch timeout")), 4000);
       doFetch(url, { timeout: timeoutSec * 1000 })
         .then(async (res) => {
           const data = new Uint8Array(await res.arrayBuffer());
-          once(null, { status: res.status, headers: headersToObject(res.headers) }, data);
+          callback(null, { status: res.status, headers: headersToObject(res.headers) }, data);
         })
-        .catch((err) => once(err || new Error("fetch failed")));
+        .catch((err) => callback(err || new Error("fetch failed")));
     },
   };
   let settle;
@@ -1423,17 +1373,6 @@ function doneToResponse(done, originalResponse) {
 }
 
 async function handleUpstreamResponse(request, response, pipe, binary) {
-  // 兜底：上游脚本或模板下载卡住时 8 秒放行原响应，绝不让京东没网转圈
-  let timer;
-  const timeout = new Promise((resolve) => { timer = setTimeout(() => {
-    try { pipe && pipe.log && pipe.log("jd handler超时放行 " + String(request.url || "").slice(0, 120)); } catch (_) {}
-    resolve(undefined);
-  }, 8000); });
-  try { return await Promise.race([handleUpstreamResponseInner(request, response, pipe, binary), timeout]); }
-  finally { clearTimeout(timer); }
-}
-async function handleUpstreamResponseInner(request, response, pipe, binary) {
-  try { pipe && pipe.log && pipe.log("jd handler命中 " + String(request.url || "").slice(0, 120)); } catch (_) {}
   const respObj = {
     status: response.status,
     headers: headersToObject(response.headers),
@@ -1474,7 +1413,7 @@ export const handlers = {
   "JDPure-CoreApi": {
     type: "response",
     host: "api.m.jd.com",
-    url: "^https?:\\/\\/api\\.m\\.jd\\.com\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1485,7 +1424,7 @@ export const handlers = {
   "JDPure-CoreBetaApi": {
     type: "response",
     host: "beta-api.m.jd.com",
-    url: "^https?:\\/\\/beta-api\\.m\\.jd\\.com\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1496,7 +1435,7 @@ export const handlers = {
   "JDPure-CoreApiAi": {
     type: "response",
     host: "api-ai.jd.com",
-    url: "^https?:\\/\\/api-ai\\.jd\\.com\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1507,7 +1446,7 @@ export const handlers = {
   "JDPure-CoreColor": {
     type: "response",
     host: "color.jddj.com",
-    url: "^https?:\\/\\/color\\.jddj\\.com\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+    url: "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1531,7 +1470,7 @@ export const handlers = {
   "JDPure-H5Pro": {
     type: "response",
     host: "pro.m.jd.com",
-    url: "^https?:\\/\\/pro\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
+    url: "^https?:\\/\\/(?:pro|h5static)\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
@@ -1542,7 +1481,7 @@ export const handlers = {
   "JDPure-H5H5Static": {
     type: "response",
     host: "h5static.m.jd.com",
-    url: "^https?:\\/\\/h5static\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
+    url: "^https?:\\/\\/(?:pro|h5static)\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\\/",
     body: "buffered",
     maxSize: 8388608,
     timeoutMs: 60000,
