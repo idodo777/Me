@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.unicom",
   name: "中国联通 · 净化与签到",
-  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.4",
+  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.5",
   author: "Tag36",
-  version: "0.4",
+  version: "0.5",
   homepage: "https://github.com/Tag36/Surge",
   system: ["ios"],
   permissions: ["rules", "mitm", "network", "notify"],
@@ -222,14 +222,24 @@ const captureRequest = async (request, pipe) => {
     });
     const clean = (v) => (v && v !== "null" && v !== "undefined" ? v : "");
     const form = {};
-    if (isOnline) body.split("&").forEach((pair) => {
+    body.split("&").forEach((pair) => {
       const i = pair.indexOf("=");
       if (i > 0) form[pair.slice(0, i).trim()] = pair.slice(i + 1);
     });
+    const dec = (v) => { try { return decodeURIComponent(v); } catch (e) { return v; } };
+    const query = {};
+    (url.split("?")[1] || "").split("&").forEach((pair) => {
+      const i = pair.indexOf("=");
+      if (i > 0) query[pair.slice(0, i).trim()] = dec(pair.slice(i + 1));
+    });
+    const jsonTok = (body.match(/"token_online"\s*:\s*"([^"]+)"/) || [])[1] || "";
+    const jsonApp = (body.match(/"appId"\s*:\s*"([^"]+)"/) || [])[1] || "";
+    const foundToken = clean(dec(form.token_online || "")) || clean(ck.token_online) || clean(query.token_online) || clean(jsonTok);
+    const foundAppId = clean(dec(form.appId || form.appid || form.app_id || "")) || clean(ck.appId) || clean(query.appId) || clean(jsonApp);
     let deviceCode = clean(ck.d_deviceCode) || clean(ck.devicedId);
     if (!deviceCode && form.deviceCode) { try { deviceCode = decodeURIComponent(form.deviceCode); } catch (e) { deviceCode = form.deviceCode; } }
     const id = { mobile: clean(ck.c_mobile) || clean(ck.u_account), tokenUid: clean(ck.TOKEN_UID), deviceCode };
-    try { pipe.log?.info?.("联通抓CK命中 " + url.split("?")[0] + " cookie=" + (cookie ? "有" : "无") + " body=" + body.length + " 身份=" + (id.mobile || id.tokenUid || id.deviceCode ? "有" : "无")); } catch (e) {}
+    try { pipe.log?.info?.("联通抓CK命中 " + url.split("?")[0] + " cookie=" + (cookie ? "有" : "无") + " body=" + body.length + " 身份=" + (id.mobile || id.tokenUid || id.deviceCode ? "有" : "无") + " token=" + (foundToken ? "有" : "无") + " cookieKeys=" + Object.keys(ck).join(",")); } catch (e) {}
     if (isOnline && !/token_online=/.test(body) && !cookie) return undefined;
     if (!id.mobile && !id.tokenUid && !id.deviceCode) return undefined;
     let accounts = [];
@@ -259,6 +269,12 @@ const captureRequest = async (request, pipe) => {
       acc.cookie = Object.keys(merged).map((k) => k + "=" + merged[k]).join("; ");
     }
     let upgradedOnline = false;
+    if (foundToken) acc.tokenOnline = foundToken;
+    if (foundAppId) acc.appId = foundAppId;
+    if (foundToken && !acc.onlineBody && !isOnline) {
+      acc.onlineBody = "token_online=" + encodeURIComponent(foundToken) + (foundAppId ? "&appId=" + encodeURIComponent(foundAppId) : "");
+      upgradedOnline = true;
+    }
     if (isOnline && /token_online=/.test(body)) {
       acc.onlineBody = body;
       if (headers["user-agent"]) acc.appUA = headers["user-agent"];
@@ -279,8 +295,8 @@ const captureRequest = async (request, pipe) => {
         onlineForm[pair.slice(0, i).trim()] = v;
       }
     });
-    const tokenOnline = clean(onlineForm.token_online);
-    const appId = clean(onlineForm.appId) || clean(onlineForm.appid) || clean(onlineForm.app_id);
+    const tokenOnline = clean(onlineForm.token_online) || clean(acc.tokenOnline) || foundToken;
+    const appId = clean(onlineForm.appId) || clean(onlineForm.appid) || clean(onlineForm.app_id) || clean(acc.appId) || foundAppId;
     const ckText = tokenOnline
       ? tokenOnline + (appId ? "#" + appId + (acc.mobile ? "#" + acc.mobile : "") : "")
       : "";
@@ -298,7 +314,7 @@ const captureRequest = async (request, pipe) => {
         if (ckText) {
           pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + " CK获取成功，长按复制发聪明豆同步青龙", body: ckText });
         } else {
-          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（杀掉联通重开一次补抓续期凭证，抓到后通知会显示完整CK）" });
+          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（杀掉联通重开一次，或进签到页触发续期接口，抓到后通知会显示完整CK）" });
         }
         try { pipe.log?.info?.("联通通知已发 ck=" + (ckText ? "有" : "无")); } catch (e) {}
       } catch (e) {
@@ -351,6 +367,12 @@ export const handlers = {
   unicomCaptureLogin: {
     type: "request", host: "loginxx.10010.com",
     url: "^https://loginxx\\.10010\\.com/mobileService/onLine\\.htm(\\?|$)",
+    body: "buffered", maxSize: 8388608, timeoutMs: 60000,
+    handle: captureRequest,
+  },
+  unicomCaptureOnlineM: {
+    type: "request", host: "m.client.10010.com",
+    url: "^https://m\\.client\\.10010\\.com/mobileService/onLine\\.htm(\\?|$)",
     body: "buffered", maxSize: 8388608, timeoutMs: 60000,
     handle: captureRequest,
   },
