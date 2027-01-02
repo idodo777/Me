@@ -300,25 +300,21 @@ const captureRequest = async (request, pipe) => {
     const ckText = tokenOnline
       ? tokenOnline + (appId ? "#" + appId + (acc.mobile ? "#" + acc.mobile : "") : "")
       : "";
-    // 每次命中都通知（15 秒节流防刷屏）：0.3 只在新账号/升级时通知，
-    // 账号已存但还没抓到 token_online 时打开 App 完全静默，真机实证没通知。
-    let notifyState = {};
-    try { notifyState = JSON.parse(pipe.storage.get("UNICOM_CK_NOTIFY_V2") || "{}"); } catch (e) {}
-    if (!notifyState || typeof notifyState !== "object") notifyState = {};
-    const last = notifyState[idx] || {};
-    const sig = ckText || "no-ck";
-    if (last.sig !== sig || Date.now() - (last.at || 0) > 15000) {
-      notifyState[idx] = { at: Date.now(), sig };
-      try { pipe.storage.set("UNICOM_CK_NOTIFY_V2", JSON.stringify(notifyState)); } catch (e) {}
-      try {
-        if (ckText) {
+    // 没抓到 CK 不弹通知，抓到 CK 才弹（15 秒节流防刷屏，CK 变了立即再发）。
+    if (ckText) {
+      let notifyState = {};
+      try { notifyState = JSON.parse(pipe.storage.get("UNICOM_CK_NOTIFY_V2") || "{}"); } catch (e) {}
+      if (!notifyState || typeof notifyState !== "object") notifyState = {};
+      const last = notifyState[idx] || {};
+      if (last.sig !== ckText || Date.now() - (last.at || 0) > 15000) {
+        notifyState[idx] = { at: Date.now(), sig: ckText };
+        try { pipe.storage.set("UNICOM_CK_NOTIFY_V2", JSON.stringify(notifyState)); } catch (e) {}
+        try {
           pipe.notify({ title: "中国联通", subtitle: "✅ 账号 " + (idx + 1) + " CK获取成功", body: ckText + "\n点开通知直接复制整段发给豆豆同步青龙", copy: ckText });
-        } else {
-          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（杀掉联通重开一次，或进签到页触发续期接口，抓到后通知会显示完整CK）" });
+          try { pipe.log?.info?.("联通通知已发 ck=有"); } catch (e) {}
+        } catch (e) {
+          try { pipe.log?.info?.("联通通知失败: " + String(e && e.message || e)); } catch (e2) {}
         }
-        try { pipe.log?.info?.("联通通知已发 ck=" + (ckText ? "有" : "无")); } catch (e) {}
-      } catch (e) {
-        try { pipe.log?.info?.("联通通知失败: " + String(e && e.message || e)); } catch (e2) {}
       }
     }
   } catch (e) {
