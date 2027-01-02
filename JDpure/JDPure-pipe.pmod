@@ -188,12 +188,16 @@ function runUpstream(ctx) {
       const url = typeof options === "string" ? options : options.url;
       const timeoutSec = options && typeof options.timeout === "number" ? options.timeout : 3;
       const doFetch = (ctx.pipe && typeof ctx.pipe.fetch === "function") ? ctx.pipe.fetch.bind(ctx.pipe) : fetch;
+      let called = false;
+      const once = (err, resp, data) => { if (!called) { called = true; callback(err, resp, data); } };
+      // pipe.fetch 的 timeout 未必生效：自己赛 4 秒，模板下载拖住也不能拖死京东页面
+      setTimeout(() => once(new Error("fetch timeout")), 4000);
       doFetch(url, { timeout: timeoutSec * 1000 })
         .then(async (res) => {
           const data = new Uint8Array(await res.arrayBuffer());
-          callback(null, { status: res.status, headers: headersToObject(res.headers) }, data);
+          once(null, { status: res.status, headers: headersToObject(res.headers) }, data);
         })
-        .catch((err) => callback(err || new Error("fetch failed")));
+        .catch((err) => once(err || new Error("fetch failed")));
     },
   };
   let settle;
@@ -1373,6 +1377,16 @@ function doneToResponse(done, originalResponse) {
 }
 
 async function handleUpstreamResponse(request, response, pipe, binary) {
+  // 兜底：上游脚本或模板下载卡住时 8 秒放行原响应，绝不让京东没网转圈
+  let timer;
+  const timeout = new Promise((resolve) => { timer = setTimeout(() => {
+    try { pipe && pipe.log && pipe.log("jd handler超时放行 " + String(request.url || "").slice(0, 120)); } catch (_) {}
+    resolve(undefined);
+  }, 8000); });
+  try { return await Promise.race([handleUpstreamResponseInner(request, response, pipe, binary), timeout]); }
+  finally { clearTimeout(timer); }
+}
+async function handleUpstreamResponseInner(request, response, pipe, binary) {
   const respObj = {
     status: response.status,
     headers: headersToObject(response.headers),
