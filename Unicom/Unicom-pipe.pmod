@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.unicom",
   name: "中国联通 · 净化与签到",
-  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.1",
+  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.2",
   author: "Tag36",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/Tag36/Surge",
   system: ["ios"],
   permissions: ["rules", "mitm", "network", "notify"],
@@ -126,7 +126,15 @@ const argOf = (pipe) => {
 };
 
 // Surge 全局垫片: $argument/$persistentStore/$notification/$httpClient/$request/$response/$done
-const surgeRun = (script, pipe, given) =>
+// 全局变量会被并发 handler 互相覆盖（开 App 时净化/抓取同时跑），所有脚本串行排队
+let surgeChain = Promise.resolve();
+const surgeRun = (script, pipe, given) => {
+  const run = () => surgeRunNow(script, pipe, given);
+  const result = surgeChain.then(run, run);
+  surgeChain = result.then(() => {}, () => {});
+  return result;
+};
+const surgeRunNow = (script, pipe, given) =>
   new Promise((resolve) => {
     let settled = false;
     const timer = setTimeout(() => finish({}), 110000);
@@ -189,13 +197,84 @@ const cleanResponse = async (request, response, pipe) => {
   return undefined;
 };
 
+// 抓凭证在垫片层直接存，不跑上游脚本：上游靠 $request 全局，开 App 时与净化 handler
+// 并发会互相覆盖，抓取被误判成签到模式或静默丢弃（真机无通知实证）。
 const captureRequest = async (request, pipe) => {
-  let body = "";
-  try { body = await request.text(); } catch (e) {}
-  await surgeRun(signScript, pipe, {
-    request: { url: request.url, method: request.method, headers: plain(request.headers), body },
-    response: undefined,
-  });
+  try {
+    const s = pipe.settings || {};
+    if (s.SignCapture === false) return undefined;
+    try {
+      const saved = JSON.parse(pipe.storage.get("UNICOM_PURE_SETTINGS") || "null");
+      if (saved && saved.SignCapture === false) return undefined;
+    } catch (e) {}
+    let body = "";
+    try { body = await request.text(); } catch (e) {
+      try { body = new TextDecoder().decode(await request.arrayBuffer()); } catch (e2) {}
+    }
+    const headers = plain(request.headers);
+    const cookie = headers.cookie || "";
+    const url = request.url || "";
+    const isOnline = /\/mobileService\/onLine\.htm(\?|$)/.test(url);
+    const ck = {};
+    cookie.split(";").forEach((part) => {
+      const i = part.indexOf("=");
+      if (i > 0) ck[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+    });
+    const clean = (v) => (v && v !== "null" && v !== "undefined" ? v : "");
+    const form = {};
+    if (isOnline) body.split("&").forEach((pair) => {
+      const i = pair.indexOf("=");
+      if (i > 0) form[pair.slice(0, i).trim()] = pair.slice(i + 1);
+    });
+    let deviceCode = clean(ck.d_deviceCode) || clean(ck.devicedId);
+    if (!deviceCode && form.deviceCode) { try { deviceCode = decodeURIComponent(form.deviceCode); } catch (e) { deviceCode = form.deviceCode; } }
+    const id = { mobile: clean(ck.c_mobile) || clean(ck.u_account), tokenUid: clean(ck.TOKEN_UID), deviceCode };
+    try { pipe.log?.info?.("联通抓CK命中 " + url.split("?")[0] + " cookie=" + (cookie ? "有" : "无") + " body=" + body.length + " 身份=" + (id.mobile || id.tokenUid || id.deviceCode ? "有" : "无")); } catch (e) {}
+    if (isOnline && !/token_online=/.test(body) && !cookie) return undefined;
+    if (!id.mobile && !id.tokenUid && !id.deviceCode) return undefined;
+    let accounts = [];
+    try { accounts = JSON.parse(pipe.storage.get("UNICOM_SIGN_ACCOUNTS_V1") || "[]"); } catch (e) {}
+    if (!Array.isArray(accounts)) accounts = [];
+    accounts = accounts.filter((a) => a && a.v === 3 && (a.cookie || a.onlineBody));
+    let idx = -1;
+    if (id.mobile) idx = accounts.findIndex((a) => a.mobile && a.mobile === id.mobile);
+    if (idx === -1 && id.tokenUid) idx = accounts.findIndex((a) => a.tokenUid === id.tokenUid && !(id.mobile && a.mobile && a.mobile !== id.mobile));
+    if (idx === -1 && id.deviceCode) idx = accounts.findIndex((a) => a.deviceCode === id.deviceCode && (!id.mobile || !a.mobile));
+    const isNew = idx === -1;
+    if (isNew) {
+      accounts.push({ v: 3, uid: "", mobile: "", tokenUid: "", deviceCode: "", cookie: "", webUA: "", appUA: "", onlineBody: "", updatedAt: Date.now() });
+      idx = accounts.length - 1;
+    }
+    const acc = accounts[idx];
+    const prevHasOnline = Boolean(acc.onlineBody);
+    const prevCookie = acc.cookie || "";
+    if (id.mobile) acc.mobile = id.mobile;
+    if (id.tokenUid) acc.tokenUid = id.tokenUid;
+    if (id.deviceCode) acc.deviceCode = id.deviceCode;
+    acc.uid = acc.mobile || acc.tokenUid || (acc.deviceCode ? "dev:" + acc.deviceCode : "");
+    if (cookie) {
+      const merged = {};
+      (acc.cookie || "").split(";").forEach((part) => { const i = part.indexOf("="); if (i > 0) merged[part.slice(0, i).trim()] = part.slice(i + 1).trim(); });
+      Object.keys(ck).forEach((k) => { if (ck[k]) merged[k] = ck[k]; });
+      acc.cookie = Object.keys(merged).map((k) => k + "=" + merged[k]).join("; ");
+    }
+    let upgradedOnline = false;
+    if (isOnline && /token_online=/.test(body)) {
+      acc.onlineBody = body;
+      if (headers["user-agent"]) acc.appUA = headers["user-agent"];
+      if (!prevHasOnline) upgradedOnline = true;
+    } else if (headers["user-agent"] && !isOnline && !url.includes("m.client.10010.com")) {
+      acc.webUA = headers["user-agent"];
+    }
+    acc.updatedAt = Date.now();
+    pipe.storage.set("UNICOM_SIGN_ACCOUNTS_V1", JSON.stringify(accounts));
+    if (isNew || upgradedOnline || (!prevCookie && acc.cookie)) {
+      const tip = acc.onlineBody ? "（已获取自动续期凭证）" : "（建议重启一次联通以补充自动续期凭证）";
+      try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证" + (isNew ? "已保存" : "已升级"), body: "共 " + accounts.length + " 个账号" + tip }); } catch (e) {}
+    }
+  } catch (e) {
+    try { pipe.log?.info?.("联通抓CK失败: " + String(e && e.message || e)); } catch (e2) {}
+  }
   return undefined;
 };
 
@@ -251,6 +330,12 @@ export const handlers = {
   unicomCaptureActivity: {
     type: "request", host: "activity.10010.com",
     url: "^https://activity\\.10010\\.com/sixPalaceGridTurntableLottery/signin/(getIntegral|getContinuous)(\\?|$)",
+    body: "buffered", maxSize: 8388608, timeoutMs: 60000,
+    handle: captureRequest,
+  },
+  unicomCaptureM: {
+    type: "request", host: "m.client.10010.com",
+    url: "^https://m\\.client\\.10010\\.com/(mobileService/customer/(accountListData|getclientconfig)\\.htm|clientMyPage/v1/api/(getMyUnicomDate|newUserInfo|myPoints|myWallet))(\\?|$)",
     body: "buffered", maxSize: 8388608, timeoutMs: 60000,
     handle: captureRequest,
   },
