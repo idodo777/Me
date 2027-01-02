@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.unicom",
   name: "中国联通 · 净化与签到",
-  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.3",
+  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.4",
   author: "Tag36",
-  version: "0.3",
+  version: "0.4",
   homepage: "https://github.com/Tag36/Surge",
   system: ["ios"],
   permissions: ["rules", "mitm", "network", "notify"],
@@ -284,18 +284,26 @@ const captureRequest = async (request, pipe) => {
     const ckText = tokenOnline
       ? tokenOnline + (appId ? "#" + appId + (acc.mobile ? "#" + acc.mobile : "") : "")
       : "";
-    if (ckText) {
-      let notifyState = {};
-      try { notifyState = JSON.parse(pipe.storage.get("UNICOM_CK_NOTIFY_V1") || "{}"); } catch (e) {}
-      if (!notifyState || typeof notifyState !== "object") notifyState = {};
-      const last = notifyState[idx] || {};
-      if (last.ck !== ckText || Date.now() - (last.at || 0) > 60000) {
-        notifyState[idx] = { at: Date.now(), ck: ckText };
-        try { pipe.storage.set("UNICOM_CK_NOTIFY_V1", JSON.stringify(notifyState)); } catch (e) {}
-        try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + " CK获取成功，长按复制发聪明豆同步青龙", body: ckText }); } catch (e) {}
+    // 每次命中都通知（15 秒节流防刷屏）：0.3 只在新账号/升级时通知，
+    // 账号已存但还没抓到 token_online 时打开 App 完全静默，真机实证没通知。
+    let notifyState = {};
+    try { notifyState = JSON.parse(pipe.storage.get("UNICOM_CK_NOTIFY_V2") || "{}"); } catch (e) {}
+    if (!notifyState || typeof notifyState !== "object") notifyState = {};
+    const last = notifyState[idx] || {};
+    const sig = ckText || "no-ck";
+    if (last.sig !== sig || Date.now() - (last.at || 0) > 15000) {
+      notifyState[idx] = { at: Date.now(), sig };
+      try { pipe.storage.set("UNICOM_CK_NOTIFY_V2", JSON.stringify(notifyState)); } catch (e) {}
+      try {
+        if (ckText) {
+          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + " CK获取成功，长按复制发聪明豆同步青龙", body: ckText });
+        } else {
+          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（杀掉联通重开一次补抓续期凭证，抓到后通知会显示完整CK）" });
+        }
+        try { pipe.log?.info?.("联通通知已发 ck=" + (ckText ? "有" : "无")); } catch (e) {}
+      } catch (e) {
+        try { pipe.log?.info?.("联通通知失败: " + String(e && e.message || e)); } catch (e2) {}
       }
-    } else if (isNew || upgradedOnline || (!prevCookie && acc.cookie)) {
-      try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（建议重启一次联通以补充自动续期凭证，抓到后通知会显示完整CK）" }); } catch (e) {}
     }
   } catch (e) {
     try { pipe.log?.info?.("联通抓CK失败: " + String(e && e.message || e)); } catch (e2) {}
