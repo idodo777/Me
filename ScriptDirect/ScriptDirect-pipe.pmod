@@ -9,9 +9,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.script-direct",
   name: "脚本直达合集",
-  desc: "浏览器直达墨鱼/可莉脚本源码，不跳主页不下载 0.2",
+  desc: "浏览器直达墨鱼/可莉脚本源码，不跳主页不下载 0.3",
   author: "聪明豆",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/idodo777/Me/tree/main/ScriptDirect",
   system: ["ios"],
   permissions: ["mitm"],
@@ -29,7 +29,8 @@ const uaHandler = (host, url, ua) => ({
   url,
   methods: ["GET"],
   body: "none",
-  timeoutMs: 5000,
+  maxSize: 8388608,
+  timeoutMs: 60000,
   handle(request) {
     const headers = new Headers(request.headers);
     headers.set("User-Agent", ua);

@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.gqsh",
   name: "锅圈食汇签到",
-  desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。1.5",
+  desc: "锅圈签到与积分任务。抓CK开关默认开、抓到可关；运行时间可填，默认08:20。1.6",
   author: "ZenmoFeiShi",
-  version: "1.5",
+  version: "1.6",
   homepage: "https://github.com/ZenmoFeiShi/Qx",
   system: ["ios"],
   permissions: ["mitm", "network", "notify"],
@@ -185,13 +185,13 @@ function gqScript() {
 /*
 @Name：锅圈食汇
 @Author：TG@ZenMoFiShi
- [rewrite_local]
+ rewrite_local
 ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js
 
- [task_local]
+ task_local
 20 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js, tag=锅圈签到与积分任务, enabled=true
 
- [MITM]
+ MITM
 hostname = apigw.zzgqsh.com
 
 */

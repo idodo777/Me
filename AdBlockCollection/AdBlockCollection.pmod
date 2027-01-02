@@ -7,8 +7,8 @@ export const meta = {
   api: 1,
   id: "me.idodo777.ad-block-collection",
   name: "去广告合集",
-  desc: "拦截邮储/浦大喜奔/买单吧开屏广告 0.9",
-  version: "0.9",
+  desc: "拦截邮储/浦大喜奔/买单吧开屏广告 1.0",
+  version: "1.0",
   homepage: "https://github.com/idodo777/Me/tree/main/AdBlockCollection",
   system: ["ios"],
   permissions: ["mitm"],
@@ -145,7 +145,8 @@ export const handlers = {
     host: "login-service.mobile-bank.psbc.com",
     url: "^https://login-service\\.mobile-bank\\.psbc\\.com(?::443)?/sn00/api/public/v1/getStartUpAdvPicture/T020078(?:\\?.*)?$",
     body: "none",
-    timeoutMs: 5000,
+    maxSize: 8388608,
+    timeoutMs: 60000,
     handle() {
       return new Response("{}", {
         status: 200,
@@ -164,7 +165,7 @@ export const handlers = {
     url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
     body: "buffered",
     maxSize: 8388608,
-    timeoutMs: 20000,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       try {
         const bytes = new Uint8Array(await response.arrayBuffer());
@@ -190,7 +191,7 @@ export const handlers = {
     url: "^https?://images?\\.spdbccc\\.com\\.cn/.+",
     body: "buffered",
     maxSize: 8388608,
-    timeoutMs: 20000,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       try {
         const bytes = new Uint8Array(await response.arrayBuffer());
@@ -222,7 +223,7 @@ export const handlers = {
     url: "^https?://creditcard\\.bankcomm\\.cn/tofimg/bucket-pj-btss-tfcn-dmz/OSS-F/.+",
     body: "buffered",
     maxSize: 8388608,
-    timeoutMs: 20000,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       try {
         const bytes = new Uint8Array(await response.arrayBuffer());
@@ -245,7 +246,7 @@ export const handlers = {
     url: "^https?://creditcard\\.bankcomm\\.com/tofimg/bucket-pj-btss-tfcn-dmz/OSS-F/.+",
     body: "buffered",
     maxSize: 8388608,
-    timeoutMs: 20000,
+    timeoutMs: 60000,
     async handle(request, response, pipe) {
       try {
         const bytes = new Uint8Array(await response.arrayBuffer());
