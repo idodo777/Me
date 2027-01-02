@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.tenvideo",
   name: "腾讯视频签到",
-  desc: "腾讯视频 VIP 每日签到（V力值），抓 Cookie 开关默认开、抓到可关，每天00:10签到 0.1",
+  desc: "腾讯视频 VIP 每日签到（V力值），抓 Cookie 开关默认开、抓到可关，每天00:10签到 0.2",
   author: "MaYIHEI",
-  version: "0.1",
+  version: "0.2",
   homepage: "https://github.com/MaYIHEI/paperclip",
   icon: "https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png",
   system: ["ios"],
@@ -38,14 +38,19 @@ export const handlers = {
     maxSize: 8388608,
     timeoutMs: 60000,
     handle(request, pipe) {
-      if (pipe.settings && pipe.settings.captureCK === false) return undefined;
       try {
-        const cookie = headerOf(request.headers, "cookie");
-        if (!/vqq_refresh_token=/.test(cookie)) return undefined;
-        const job = surgeRun(tvScript, pipe, request).catch((e) => {
-          try { pipe.log?.info?.("腾讯视频抓Cookie失败: " + String(e && e.message || e)); } catch (e2) {}
-        });
-        try { pipe.waitUntil(job); } catch (e) {}
+        if (pipe.settings && pipe.settings.captureCK === false) return undefined;
+        const cookie = headerOf(request && request.headers, "cookie");
+        if (!cookie || cookie.indexOf("vqq_refresh_token=") < 0) return undefined;
+        const old = pipe.storage.get("tenvideo_cookie") || "";
+        const rt = (c) => ((String(c).match(/vqq_refresh_token=([^;]+)/) || [])[1] || "");
+        pipe.storage.set("tenvideo_cookie", cookie);
+        if (rt(old) !== rt(cookie)) {
+          pipe.storage.set("tenvideo_ck", String(Date.now()));
+          pipe.storage.set("tenvideo_status", "");
+          try { pipe.notify({ title: "腾讯视频", subtitle: "Cookie 获取成功", body: "可关掉抓取开关，每天00:10自动签到" }); } catch (e) {}
+        }
+        try { pipe.log?.info?.("腾讯视频抓Cookie成功 北京时间 " + beijingNow()); } catch (e) {}
       } catch (e) {
         try { pipe.log?.info?.("腾讯视频抓Cookie失败: " + String(e && e.message || e)); } catch (e2) {}
       }
@@ -57,6 +62,7 @@ export const handlers = {
     cron: "10 0 * * *",
     timeoutMs: 120000,
     async handle(_info, pipe) {
+      try { pipe.log?.info?.("腾讯视频签到开始 北京时间 " + beijingNow()); } catch (e) {}
       await surgeRun(tvScript, pipe, null);
     },
   },
@@ -71,6 +77,7 @@ export const handlers = {
   },
 };
 
+const beijingNow = () => new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace("T", " ");
 const headerOf = (headers, name) => {
   try {
     if (!headers) return "";
@@ -101,26 +108,35 @@ const plain = (headers) => {
   });
 };
 // Surge 全局垫片: $request/$persistentStore/$httpClient/$notification/$done，上游脚本原文运行
-const surgeRun = (script, pipe, request) =>
+let surgeQueue = Promise.resolve();
+const surgeRun = (script, pipe, request) => {
+  const run = () => surgeRunOnce(script, pipe, request);
+  const job = surgeQueue.then(run, run);
+  surgeQueue = job.catch(() => {});
+  return job;
+};
+const surgeRunOnce = (script, pipe, request) =>
   new Promise((resolve, reject) => {
     const doFetch = typeof pipe.fetch === "function" ? pipe.fetch.bind(pipe) : fetch;
     const httpCall = (method) => (opts, cb) => {
       const o = typeof opts === "string" ? { url: opts } : opts;
-      doFetch(o.url, {
+      const call = (policy) => doFetch(o.url, {
         method,
         headers: o.headers,
         body: o.body,
         redirect: "follow",
+        policy,
         signal: AbortSignal.timeout(30000),
-      }).then(async (r) => {
+      });
+      call("DIRECT").catch(() => call(undefined)).then(async (r) => {
         const body = await r.text();
         cb(null, { status: r.status, statusCode: r.status, headers: plain(r.headers), body }, body);
       }).catch((e) => cb(String(e && e.message || e), null, null));
     };
     Object.assign(globalThis, {
       $request: request
-        ? { url: request.url, method: request.method, headers: plain(request.headers) }
-        : undefined,
+        ? { url: String(request.url || "https://pbaccess.video.qq.com/"), method: request.method || "GET", headers: plain(request.headers) }
+        : { url: "http://1.1.1.1/checkin/tenvideo", method: "GET", headers: {} },
       $response: undefined,
       $argument: undefined,
       $environment: { "surge-version": "Pipe" },
@@ -157,25 +173,25 @@ function tvScript() {
  * @Updated: 2026-12-11
  *
  * ===== Loon =====
- * [MITM]
+ * MITM:
  * hostname = pbaccess.video.qq.com, vip.video.qq.com
- * [Script]
+ * Script:
  * request if ${url} ~= /^https:\/\/pbaccess\.video\.qq\.com\//i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js") with tag="腾讯视频 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png"
  * cron "10 0 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js") with tag="腾讯视频签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png"
  *
  * ===== Surge =====
- * [MITM]
+ * MITM:
  * hostname = pbaccess.video.qq.com, vip.video.qq.com
- * [Script]
+ * Script:
  * 腾讯视频 Cookie = type=http-request,pattern=^https:\/\/pbaccess\.video\.qq\.com\/,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png
  * 腾讯视频签到 = type=cron,cronexp=10 0 * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png
  *
  * ===== Quantumult X =====
- * [MITM]
+ * MITM:
  * hostname = pbaccess.video.qq.com, vip.video.qq.com
- * [rewrite_local]
+ * rewrite_local:
  * ^https:\/\/pbaccess\.video\.qq\.com\/ url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js
- * [task_local]
+ * task_local:
  * 10 0 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js, tag=腾讯视频签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tenvideo.png, enabled=true
  *
  * ===== Stash =====
