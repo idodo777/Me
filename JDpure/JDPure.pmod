@@ -8,8 +8,8 @@ export const meta = {
   api: 1,
   id: "me.idodo777.jd-pure",
   name: "Hey京东！",
-  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。Pipe 版不换资产卡片模板（换模板在 Pipe 里顶卡回退默认、显示登录/注册）。 1.1",
-  version: "1.1",
+  desc: "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。Pipe 版 1.2：恢复资产卡片换旧模板收掉顶上白条（1.1 跳过换模板留白条；顶卡登录态靠 equity 清理保护用户键修复）；钱包默认保留，与 Surge 版一致，开关在 Pipe 模块设置或京东去广告设置。 1.2",
+  version: "1.2",
   author: "Hey-sayiwanna",
   homepage: "https://github.com/Hey-sayiwanna/Surge-Modules",
   permissions: ["rules", "mitm", "network"],
@@ -41,7 +41,13 @@ export const meta = {
     "talos-transfer.jd.com",
   ],
   connects: ["storage.jd.com"],
-  settings: [],
+  settings: [
+    { key: "top_keep_tejia", type: "switch", title: "首页顶栏保留「特价」", default: true },
+    { key: "top_keep_new", type: "switch", title: "首页顶栏保留「新品」", default: false },
+    { key: "keep_wallet", type: "switch", title: "「我的」页保留钱包", desc: "白条、金条、银行卡、钱包那一栏（钱包/京东服务/互动游戏整卡）", default: true },
+    { key: "ms_keep_ziti", type: "switch", title: "秒送 · 保留顶部两排按钮", default: false },
+    { key: "ms_keep_butie", type: "switch", title: "秒送 · 保留超级补贴", default: false },
+  ],
 };
 
 export const layer = {
@@ -181,7 +187,8 @@ function runUpstream(ctx) {
     get(options, callback) {
       const url = typeof options === "string" ? options : options.url;
       const timeoutSec = options && typeof options.timeout === "number" ? options.timeout : 3;
-      fetch(url, { timeout: timeoutSec * 1000 })
+      const doFetch = (ctx.pipe && typeof ctx.pipe.fetch === "function") ? ctx.pipe.fetch.bind(ctx.pipe) : fetch;
+      doFetch(url, { timeout: timeoutSec * 1000 })
         .then(async (res) => {
           const data = new Uint8Array(await res.arrayBuffer());
           callback(null, { status: res.status, headers: headersToObject(res.headers) }, data);
@@ -197,7 +204,8 @@ function runUpstream(ctx) {
     settled = true;
     settle(value || {});
   };
-  // ── 上游 JDPure.v31.js 原文开始（未改）──
+  const __pipeSettings = (ctx.pipe && ctx.pipe.settings) || {};
+  // ── 上游 JDPure.v31.js 原文开始（Pipe 适配改动见各处注释）──
   // JDPure.v31.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
   // v31（模块 v30）：京东「我的」页资产卡片顶上那条是新版模板写死的，数据删光了还留一块白和一个箭头，改成换回京东旧版资产模板（本来就没有顶栏）；
   //      旧模板每 7 天自己核对一次，哪天下架了就改用新版模板、下载时把顶栏收掉。脚本 v29、v30 只在测试分支用过；
@@ -254,7 +262,13 @@ function runUpstream(ctx) {
     const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
     // 1. 开关：默认值 → 京东「我的 → 设置 → 去广告设置」里保存的值
-    const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, ms_keep_ziti: 0, ms_keep_butie: 0 };
+    const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 1, ms_keep_ziti: 0, ms_keep_butie: 0 };
+    // Pipe 适配：meta.settings 开关作默认（未落盘为 undefined 时 keep_wallet 按 !== false 保留钱包，与 Surge 版一致）；
+    // 京东「去广告设置」页保存过的值在下面覆盖它
+    try {
+      const ps = (typeof __pipeSettings !== "undefined" && __pipeSettings) || {};
+      for (const k of Object.keys(args)) if (ps[k] !== undefined) args[k] = ps[k] ? 1 : 0;
+    } catch (_) {}
     const IS_LOON = typeof $loon !== "undefined";
     const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
     const store = typeof $persistentStore !== "undefined" ? {
@@ -350,10 +364,12 @@ function runUpstream(ctx) {
     if (!obj || typeof obj !== "object") return $done({});
     let changed = false;
     try { changed = handler(obj) === true; } catch (_) { changed = false; }
-    // Pipe 适配（2027-01-01 真机）：资产卡片换模板（cardStyle）在 Pipe 里顶卡回退默认模板，
-    // 头像昵称变「登录/注册」、资产变通用文案（数据本身存活，点进去是个人主页）。
-    // Pipe 版跳过换模板，保留京东原模板绑定登录态；代价是资产卡顶上白条可能回来。
-    // if (fid === "personinfoBusiness" && !/JDWaimai/i.test(ua)) { ... cardStyle ... }
+    // Pipe 适配（2027-01-02 真机对比 Surge）：1.1 跳过换模板后资产卡顶上白条空白还在，
+    // 顶卡登录态已由 equity 清理保护用户键修复，故恢复上游换旧模板收白条。
+    if (fid === "personinfoBusiness" && !/JDWaimai/i.test(ua)) {
+      const eq = Array.isArray(obj.floors) ? obj.floors.find((f) => f && f.data && f.data.tnData && f.data.tnConfig && /@jdmine_equityFloor_v26@[\d.]+$/.test(String(f.data.tnConfig.templateId || ""))) : null;
+      if (eq) return cardStyle(eq, () => $done({ body: JSON.stringify(obj) }));
+    }
     return $done(changed ? { body: JSON.stringify(obj) } : {});
 
     // ───────────────────────── H5 页 ─────────────────────────
@@ -1362,7 +1378,9 @@ async function handleUpstreamResponse(request, response, pipe, binary) {
     headers: headersToObject(response.headers),
   };
   if (binary) {
-    respObj.bodyBytes = await response.bytes();
+    respObj.bodyBytes = typeof response.bytes === "function"
+      ? await response.bytes()
+      : new Uint8Array(await response.arrayBuffer());
     respObj.body = respObj.bodyBytes;
   } else {
     respObj.body = await response.text();
