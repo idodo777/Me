@@ -163,8 +163,8 @@ const surgeRunNow = (script, pipe, given) =>
         write: (v, k) => { if (v == null) pipe.storage.delete(k); else pipe.storage.set(k, String(v)); return true; },
       },
       $notification: {
-        post: (t, s, b) => {
-          try { pipe.notify({ title: t || "中国联通", subtitle: s || "", body: b || "" }); }
+        post: (t, s, b, more) => {
+          try { pipe.notify({ title: t || "中国联通", subtitle: s || "", body: b || "", url: more?.url, copy: more?.["update-pasteboard"] || more?.text }); }
           catch (e) { try { pipe.log?.info?.("联通通知失败: " + String(e && e.message || e)); } catch (e2) {} }
         },
       },
@@ -312,7 +312,7 @@ const captureRequest = async (request, pipe) => {
       try { pipe.storage.set("UNICOM_CK_NOTIFY_V2", JSON.stringify(notifyState)); } catch (e) {}
       try {
         if (ckText) {
-          pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + " CK获取成功，长按复制发聪明豆同步青龙", body: ckText });
+          pipe.notify({ title: "中国联通", subtitle: "✅ 账号 " + (idx + 1) + " CK获取成功", body: ckText + "\n点开通知直接复制整段发给豆豆同步青龙", copy: ckText });
         } else {
           pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（杀掉联通重开一次，或进签到页触发续期接口，抓到后通知会显示完整CK）" });
         }
