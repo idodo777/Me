@@ -10,9 +10,9 @@ export const meta = {
   api: 1,
   id: "me.idodo777.unicom",
   name: "中国联通 · 净化与签到",
-  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.2",
+  desc: "中国联通 App 去广告净化 + 每日多账号自动签到 0.3",
   author: "Tag36",
-  version: "0.2",
+  version: "0.3",
   homepage: "https://github.com/Tag36/Surge",
   system: ["ios"],
   permissions: ["rules", "mitm", "network", "notify"],
@@ -268,9 +268,34 @@ const captureRequest = async (request, pipe) => {
     }
     acc.updatedAt = Date.now();
     pipe.storage.set("UNICOM_SIGN_ACCOUNTS_V1", JSON.stringify(accounts));
-    if (isNew || upgradedOnline || (!prevCookie && acc.cookie)) {
-      const tip = acc.onlineBody ? "（已获取自动续期凭证）" : "（建议重启一次联通以补充自动续期凭证）";
-      try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证" + (isNew ? "已保存" : "已升级"), body: "共 " + accounts.length + " 个账号" + tip }); } catch (e) {}
+    // 通知显示完整 CK（青龙 chinaUnicomCookie 格式 token_online#appId#手机号），
+    // body 只放 CK 本身方便整段复制；60 秒节流，CK 变了立即再发，打开 App 即可重新复制。
+    const onlineForm = {};
+    (acc.onlineBody || "").split("&").forEach((pair) => {
+      const i = pair.indexOf("=");
+      if (i > 0) {
+        let v = pair.slice(i + 1);
+        try { v = decodeURIComponent(v); } catch (e) {}
+        onlineForm[pair.slice(0, i).trim()] = v;
+      }
+    });
+    const tokenOnline = clean(onlineForm.token_online);
+    const appId = clean(onlineForm.appId) || clean(onlineForm.appid) || clean(onlineForm.app_id);
+    const ckText = tokenOnline
+      ? tokenOnline + (appId ? "#" + appId + (acc.mobile ? "#" + acc.mobile : "") : "")
+      : "";
+    if (ckText) {
+      let notifyState = {};
+      try { notifyState = JSON.parse(pipe.storage.get("UNICOM_CK_NOTIFY_V1") || "{}"); } catch (e) {}
+      if (!notifyState || typeof notifyState !== "object") notifyState = {};
+      const last = notifyState[idx] || {};
+      if (last.ck !== ckText || Date.now() - (last.at || 0) > 60000) {
+        notifyState[idx] = { at: Date.now(), ck: ckText };
+        try { pipe.storage.set("UNICOM_CK_NOTIFY_V1", JSON.stringify(notifyState)); } catch (e) {}
+        try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + " CK获取成功，长按复制发聪明豆同步青龙", body: ckText }); } catch (e) {}
+      }
+    } else if (isNew || upgradedOnline || (!prevCookie && acc.cookie)) {
+      try { pipe.notify({ title: "中国联通签到", subtitle: "账号 " + (idx + 1) + "凭证已保存，还没抓到CK", body: "共 " + accounts.length + " 个账号（建议重启一次联通以补充自动续期凭证，抓到后通知会显示完整CK）" }); } catch (e) {}
     }
   } catch (e) {
     try { pipe.log?.info?.("联通抓CK失败: " + String(e && e.message || e)); } catch (e2) {}
